@@ -1042,6 +1042,9 @@ body.landing-body .landing-screen {
 .subject-card--scratch  { border-top-color: #ff8c00; }
 .subject-card--lego     { border-top-color: #e63946; }
 .subject-card--3dprint  { border-top-color: var(--cyan-500); }
+.subject-card--python   { border-top-color: #3b82f6; }
+.subject-card--python .subject-card-img { background: #e5efff; }
+.subject-card--python .subject-card-img code { font: 700 1.65rem 'JetBrains Mono', Consolas, monospace; color: #1d4f88; }
 
 .subject-card-stage {
   align-self: flex-start;
