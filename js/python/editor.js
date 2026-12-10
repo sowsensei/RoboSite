@@ -86,8 +86,9 @@ export function createEditor(parent, initialCode, onEdit, onLine) {
     mark(lines, active, creation, error) {
       view.dispatch({ effects: markLines.of({ lines: [...new Set(lines)], active, creation, error }) });
     },
-    insert(text, { from, to } = view.state.selection.main) {
-      const paired = text === "()" || text === '""' || text === "[]" || text === "{}";
+    insert(text, range) {
+      const { from, to } = range ?? view.state.selection.main;
+      const paired = !range && (text === "()" || text === '""' || text === "[]" || text === "{}");
       const selection = view.state.sliceDoc(from, to);
       const insert = paired ? text[0] + selection + text[1] : text;
       view.dispatch({

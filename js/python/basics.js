@@ -1,14 +1,18 @@
-import { basicLessons } from "./basics-data.js?v=8";
+import { basicLessons as foundationLessons } from "./basics-data.js?v=10";
+import { practiceLessons, functionLessons, controlLessons, sandboxLesson } from "./practice-data.js";
 import { pythonBrackets } from "./brackets.js";
-import { createEditor } from "./editor.js?v=3";
-import { explainPythonError, runPython } from "./runtime.js?v=5";
+import { createEditor } from "./editor.js?v=4";
+import { explainPythonError, runPython } from "./runtime.js?v=7";
 
 const STORAGE_KEY = "robosite.python-basics.v2";
 const REQUIRE_LESSON_ORDER = false;
 const BOX_IMAGE = "/assets/python/basics/value-box-v2.webp";
 const TRACK_LENGTH = 6;
+const MAX_SOURCE_LENGTH = 15000;
 const $ = (id) => document.getElementById(`basics-${id}`);
-const keys = basicLessons.flatMap(({ id, exercises }) => exercises.map((task) => `${id}:${task.id}`));
+const basicLessons = [...foundationLessons, ...practiceLessons, ...functionLessons, ...controlLessons];
+const pages = [...basicLessons, sandboxLesson];
+const keys = pages.flatMap(({ id, exercises }) => exercises.map((task) => `${id}:${task.id}`));
 
 function readState() {
   try {
@@ -33,7 +37,7 @@ let execution;
 let movement;
 let variablePlayback;
 
-const lessonLinks = basicLessons.map(({ title, robot }, index) => {
+const lessonLinks = basicLessons.map(({ title, robot, group }, index) => {
   const item = document.createElement("li");
   const link = document.createElement("a");
   const number = document.createElement("span");
@@ -42,7 +46,7 @@ const lessonLinks = basicLessons.map(({ title, robot }, index) => {
   number.textContent = String(index + 1);
   link.append(number, title);
   item.append(link);
-  $(robot ? "robot-lessons" : "lessons").append(item);
+  $(group ? `${group}-lessons` : robot ? "robot-lessons" : "lessons").append(item);
   return link;
 });
 
@@ -94,6 +98,11 @@ function renderProgress() {
   $("count").textContent = `Пройдено ${count} из ${basicLessons.length}`;
   $("progress").max = basicLessons.length;
   $("progress").value = count;
+  const level = activeLesson.sandbox ? "sandbox" : activeLesson.group ?? "foundations";
+  for (const link of $("levels").querySelectorAll("a")) {
+    if (link.dataset.level === level) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
   for (const [index, link] of lessonLinks.entries()) {
     const lesson = basicLessons[index];
     const locked = index > lastAvailable;
@@ -126,12 +135,14 @@ function renderProgress() {
   }
   const practicePending = activeLesson.exercises.some((exercise) => exerciseLocked(activeLesson, exercise));
   const note = activeExercise.independent
-    ? "Набери код вручную. За примерами можно вернуться к тренировочным заданиям выше."
+    ? activeLesson.group === "control"
+      ? "Набери решение вручную. К пройденным урокам можно вернуться через меню курса."
+      : "Набери код вручную. За примерами можно вернуться к тренировочным заданиям выше."
     : practicePending ? "Самостоятельная работа откроется после упражнений с образцом." : "";
   $("exercise-note").textContent = note;
   $("exercise-note").hidden = !note;
   const index = basicLessons.indexOf(activeLesson);
-  const next = basicLessons[index + 1];
+  const next = index < 0 ? undefined : basicLessons[index + 1];
   $("next").hidden = !next || index + 1 > lastAvailable;
   if (next) $("next").href = `#${next.id}`;
   const nextTask = nextExercise(activeLesson);
@@ -238,8 +249,9 @@ function selectedScenario() {
 
 function renderTrack(moves = []) {
   const scene = selectedScenario();
-  if (!scene) return;
   movement?.cancel();
+  $("field").hidden = scene?.wall === undefined;
+  if (scene?.wall === undefined) return;
   const position = moves.at(-1) ?? 0;
   const left = (cell) => `${100 * (cell + 0.5) / TRACK_LENGTH}%`;
   $("track").dataset.position = String(position);
@@ -282,7 +294,7 @@ function showExpected({ expectedOutput, mismatchLine } = {}) {
   const scene = selectedScenario();
   const output = expectedOutput ?? scene?.output ?? activeExercise.output;
   let message = "";
-  if (scene) {
+  if (scene?.moves) {
     const position = scene.moves.at(-1);
     message = position === undefined ? "Робби останется на стартовой клетке." : `Робби окажется на клетке ${position}.`;
   }
@@ -336,10 +348,19 @@ function selectExercise(exercise) {
   }
   state.exercise = key;
   saveState();
-  $("practice-heading").textContent = exercise.independent ? "Самостоятельная работа" : "Теперь твоя очередь";
-  $("insert-example").hidden = Boolean(exercise.independent);
+  const example = exercise.example ?? activeLesson.example ?? "";
+  const sandbox = Boolean(activeLesson.sandbox);
+  $("practice-heading").textContent = sandbox ? "Рабочая область" : exercise.independent ? "Самостоятельная работа" : "Теперь твоя очередь";
+  $("check").hidden = sandbox;
+  $("goal").hidden = sandbox;
+  $("workspace").classList.toggle("basics-workspace-free", sandbox);
+  $("file-actions").hidden = !sandbox && activeLesson.group !== "control";
+  $("import").hidden = !sandbox;
+  $("example-card").hidden = !example;
+  $("insert-example").hidden = exercise.independent || !example;
+  renderExample(example);
   $("task").innerHTML = exercise.task;
-  $("tools-block").hidden = Boolean(exercise.independent);
+  $("tools-block").hidden = !exercise.tools?.length;
   $("tools").replaceChildren(...(exercise.tools ?? []).map((tool) => {
     const item = document.createElement("li");
     const notation = document.createElement("code");
@@ -349,7 +370,7 @@ function selectExercise(exercise) {
   }));
   $("tools-note").hidden = !exercise.toolsNote;
   $("tools-note").innerHTML = exercise.toolsNote ?? "";
-  $("hint").hidden = Boolean(exercise.independent);
+  $("hint").hidden = !exercise.hint;
   $("hint").querySelector("p").innerHTML = exercise.hint ?? "";
   $("hint").open = false;
   $("scene").replaceChildren(...(exercise.scenarios ?? []).map(({ label }, index) => new Option(label, index)));
@@ -360,15 +381,22 @@ function selectExercise(exercise) {
 }
 
 function renderExample(source) {
+  const marks = pythonBrackets(source).map(({ from, className }) => ({ from, to: from + 1, className }));
+  if (activeLesson.indentGuide) {
+    for (const match of source.matchAll(/^ +(?=\S)/gm)) {
+      marks.push({ from: match.index, to: match.index + match[0].length, className: "basics-example-indent" });
+    }
+    marks.sort((first, second) => first.from - second.from);
+  }
   const nodes = [];
   let start = 0;
-  for (const { from, className } of pythonBrackets(source)) {
+  for (const { from, to, className } of marks) {
     if (from > start) nodes.push(document.createTextNode(source.slice(start, from)));
-    const bracket = document.createElement("span");
-    bracket.className = className;
-    bracket.textContent = source[from];
-    nodes.push(bracket);
-    start = from + 1;
+    const mark = document.createElement("span");
+    mark.className = className;
+    mark.textContent = source.slice(from, to);
+    nodes.push(mark);
+    start = to;
   }
   nodes.push(document.createTextNode(source.slice(start)));
   $("example").replaceChildren(...nodes);
@@ -379,12 +407,12 @@ function selectLesson(lesson, focus = false) {
   activeLesson = lesson;
   state.lesson = lesson.id;
   $("title").textContent = lesson.title;
-  $("figure").hidden = Boolean(lesson.robot);
-  $("field").hidden = !lesson.robot;
+  $("figure").hidden = !lesson.values && !lesson.exercises.some((exercise) => exercise.watch);
   const description = document.createElement("p");
   description.innerHTML = lesson.description;
   $("description").replaceChildren(description);
-  renderExample(lesson.example);
+  $("indent-guide").hidden = !lesson.indentGuide;
+  $("indent-note").innerHTML = lesson.indentGuide ?? "";
   $("exercises").hidden = lesson.exercises.length < 2;
   $("exercises").replaceChildren(...lesson.exercises.map((exercise) => {
     const button = document.createElement("button");
@@ -405,15 +433,15 @@ function showErrorDetails(message) {
 async function executeCode(check) {
   stopRun();
   clearResult();
-  if (editor.code.length > 15000) {
+  if (editor.code.length > MAX_SOURCE_LENGTH) {
     showStatus("Код слишком длинный для этого урока. Сократи его и попробуй снова.", "error");
     return;
   }
 
   showStatus("Загружаем Python…");
   setRunning(true);
-  const { output, require, values, scenarios, badge, textTest } = activeExercise;
-  const exercise = { output, require, values, scenarios, badge, textTest, selectedScenario: Number($("scene").value), preview: !check };
+  const { output, require, values, scenarios, badge, textTest, calls } = activeExercise;
+  const exercise = { output, require, values, scenarios, badge, textTest, calls, selectedScenario: Number($("scene").value), preview: !check };
   const run = runPython(editor.code, "course", () => showStatus("Выполняем код…"), exercise);
   execution = run;
   const response = await run.result;
@@ -472,7 +500,7 @@ const editor = createEditor($("editor"), "", (code) => {
 });
 
 function lessonFromHash() {
-  return basicLessons.find(({ id }) => location.hash === `#${id}`);
+  return pages.find(({ id }) => location.hash === `#${id}`);
 }
 
 function openLesson(requested, focus = false) {
@@ -488,7 +516,7 @@ function openLesson(requested, focus = false) {
 }
 
 $("order-note").hidden = !REQUIRE_LESSON_ORDER;
-openLesson(lessonFromHash() ?? basicLessons.find(({ id }) => id === state.lesson) ?? basicLessons[0]);
+openLesson(lessonFromHash() ?? pages.find(({ id }) => id === state.lesson) ?? basicLessons[0]);
 $("course").hidden = false;
 
 window.addEventListener("hashchange", () => {
@@ -503,15 +531,49 @@ $("run").addEventListener("click", () => {
     executeCode(false);
   }
 });
-$("check").addEventListener("click", () => executeCode(true));
+$("check").addEventListener("click", () => {
+  if (!activeLesson.sandbox) executeCode(true);
+});
 $("insert-example").addEventListener("click", () => {
   if (activeExercise.independent) return;
-  editor.insert(activeLesson.example, { from: 0, to: editor.code.length });
+  editor.insert($("example").textContent, { from: 0, to: editor.code.length });
   $("workspace").scrollIntoView({ block: "nearest" });
 });
 $("scene").addEventListener("change", () => {
   stopRun();
   clearResult();
+});
+$("import").addEventListener("click", () => $("file").click());
+let fileRead = 0;
+$("file").addEventListener("change", async () => {
+  const selection = ++fileRead;
+  const [file] = $("file").files;
+  $("file").value = "";
+  if (!file || !activeLesson.sandbox) return;
+  if (!file.name.toLowerCase().endsWith(".py") || file.size > MAX_SOURCE_LENGTH * 4 + 3) {
+    showStatus("Открой файл .py длиной до 15 000 символов.", "error");
+    return;
+  }
+  try {
+    const source = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
+    if (selection !== fileRead || !activeLesson.sandbox) return;
+    if (source.length > MAX_SOURCE_LENGTH) {
+      showStatus("Код слишком длинный. В файле должно быть до 15 000 символов.", "error");
+      return;
+    }
+    editor.insert(source.replace(/\r\n?/g, "\n"), { from: 0, to: editor.code.length });
+    queueMicrotask(() => showStatus("Файл открыт. Нажми «Запустить»."));
+  } catch {
+    if (selection === fileRead && activeLesson.sandbox) showStatus("Сохрани файл .py в UTF-8 и открой его ещё раз.", "error");
+  }
+});
+$("export").addEventListener("click", () => {
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([editor.code], { type: "text/x-python;charset=utf-8" }));
+  link.href = url;
+  link.download = `${activeLesson.id}.py`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 $("next-exercise").addEventListener("click", () => {
   const next = nextExercise(activeLesson);

@@ -8,7 +8,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/style.css?v=20">
-  <link rel="stylesheet" href="/css/python-basics.css?v=13">
+  <link rel="stylesheet" href="/css/python-basics.css?v=15">
 </head>
 <body>
 <div id="site-header"></div>
@@ -21,13 +21,20 @@
   <header class="basics-header">
     <div>
       <h1>Курс Python</h1>
-      <p>Начни с текста и чисел, затем напиши первые программы для Робби.</p>
+      <p>От первых команд до своих функций и программ для Робби.</p>
     </div>
     <div class="basics-progress">
-      <p id="basics-count">Пройдено 0 из 11</p>
-      <progress id="basics-progress" max="11" value="0" aria-label="Пройденные уроки"></progress>
+      <p id="basics-count">Пройдено 0 из 18</p>
+      <progress id="basics-progress" max="18" value="0" aria-label="Пройденные уроки"></progress>
     </div>
   </header>
+  <nav class="basics-levels" id="basics-levels" aria-label="Разделы курса">
+    <a href="#strings" data-level="foundations">Основы</a>
+    <a href="#warehouse" data-level="practice">Практикумы</a>
+    <a href="#functions" data-level="functions">Уровень 2 · Функции</a>
+    <a href="#check-workshop" data-level="control">Контроль</a>
+    <a href="#sandbox" data-level="sandbox">Песочница</a>
+  </nav>
 
   <p id="basics-lock-status" class="basics-lock-status" role="status" hidden></p>
   <noscript><p>Включи JavaScript, чтобы открыть уроки и запустить код.</p></noscript>
@@ -40,7 +47,6 @@
         </figure>
         <section class="basics-field" id="basics-field" aria-labelledby="basics-field-title" hidden>
           <h3 id="basics-field-title">Дорожка Робби</h3>
-          <label id="basics-scene-label">Площадка <select id="basics-scene"></select></label>
           <div class="basics-track" id="basics-track">
             <ol id="basics-cells" aria-label="Клетки дорожки"></ol>
             <img id="basics-robbie" src="/assets/python/robbie-base/robbie-se.webp" alt="">
@@ -50,7 +56,7 @@
         <div class="basics-explanation">
           <h2 id="basics-title" tabindex="-1"></h2>
           <div id="basics-description"></div>
-          <div class="basics-example">
+          <div class="basics-example" id="basics-example-card">
             <div class="basics-example-header">
               <h3>Пример</h3>
               <button type="button" class="basics-button" id="basics-insert-example" title="Вставит пример вместо текущего кода. Ctrl+Z вернёт черновик.">Вставить пример</button>
@@ -72,8 +78,21 @@
             <p id="basics-tools-note" class="basics-tools-note" hidden></p>
           </div>
         </div>
+        <aside class="basics-indent-guide" id="basics-indent-guide" aria-labelledby="basics-indent-heading" hidden>
+          <h4 id="basics-indent-heading">Как работают отступы</h4>
+          <p>Отступ — это пробелы в начале строки. После двоеточия нажми Enter. Редактор поставит отступ, по которому нужно выровнять команды блока. В примере пробелы выделены цветом.</p>
+          <p id="basics-indent-note"></p>
+        </aside>
+        <div class="basics-practice-controls">
+          <label id="basics-scene-label" hidden>Среда <select id="basics-scene"></select></label>
+          <div class="basics-file-actions" id="basics-file-actions" hidden>
+            <input id="basics-file" type="file" accept=".py,text/x-python" hidden>
+            <button type="button" class="basics-button" id="basics-import">Открыть .py</button>
+            <button type="button" class="basics-button" id="basics-export">Скачать .py</button>
+          </div>
+        </div>
         <div class="basics-workspace" id="basics-workspace">
-          <section class="basics-goal" aria-labelledby="basics-goal-heading">
+          <section class="basics-goal" id="basics-goal" aria-labelledby="basics-goal-heading">
             <h4 id="basics-goal-heading">Ожидаемый результат</h4>
             <p id="basics-expected-message" hidden></p>
             <pre id="basics-expected"></pre>
@@ -128,12 +147,18 @@
       <ol id="basics-lessons"></ol>
       <h3>Задачи с Робби</h3>
       <ol id="basics-robot-lessons"></ol>
+      <h3>Практикумы по основам</h3>
+      <ol id="basics-practice-lessons"></ol>
+      <h3>Уровень 2 · Функции</h3>
+      <ol id="basics-functions-lessons"></ol>
+      <h3>Контрольные задания</h3>
+      <ol id="basics-control-lessons"></ol>
     </nav>
   </div>
 </main>
 <div id="site-footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/main.js"></script>
-<script type="module" src="/js/python/basics.js?v=12"></script>
+<script type="module" src="/js/python/basics.js?v=15"></script>
 </body>
 </html>

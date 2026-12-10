@@ -105,7 +105,27 @@ def printed_names(call, mode):
     }
 
 
-def execute_lesson(source, mode, wall=None, text_test=None):
+def check_functions(namespace, calls):
+    for case in calls:
+        name, args, expected = case["name"], case["args"], case["result"]
+        function = namespace.get(name)
+        if not callable(function):
+            return f"Определи функцию {name} через def."
+        invocation = f"{name}({', '.join(map(repr, args))})"
+        printed = Output()
+        try:
+            with contextlib.redirect_stdout(printed):
+                result = function(*args)
+        except Exception as error:
+            return f"Проверь вызов {invocation}. Python сообщает: {error}"
+        if type(result) is not type(expected) or result != expected:
+            return f"Проверь вызов {invocation}. Функция должна вернуть {expected!r} через return."
+        if "output" in case and [line.rstrip() for line in printed.getvalue().splitlines()] != case["output"]:
+            return f"Проверь, что функция печатает правильный журнал при вызове {invocation}."
+    return None
+
+
+def execute_lesson(source, mode, wall=None, text_test=None, calls=None):
     namespace = {}
     steps = []
     names_by_line = {}
@@ -116,6 +136,7 @@ def execute_lesson(source, mode, wall=None, text_test=None):
     active = None
     error = None
     feedback = None
+    call_feedback = None
     track_prints = mode in ("passport", "debug", "basics-variables", "basics-lists")
     moves = []
     features = set()
@@ -172,6 +193,8 @@ def execute_lesson(source, mode, wall=None, text_test=None):
                 node.value = text_test["alternate"]
             if mode == "course":
                 features.add(type(node).__name__)
+                if isinstance(node, ast.FunctionDef):
+                    features.add(f"def:{node.name}")
                 if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
                     features.add(f"call:{node.func.id}")
                 if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
@@ -193,6 +216,8 @@ def execute_lesson(source, mode, wall=None, text_test=None):
             try:
                 sys.settrace(trace)
                 exec(code, namespace)
+                if calls:
+                    call_feedback = check_functions(namespace, calls)
             finally:
                 sys.settrace(None)
     except Exception as exc:
@@ -240,6 +265,8 @@ def execute_lesson(source, mode, wall=None, text_test=None):
     }
     if mode == "course":
         result.update(values=slots(namespace), moves=moves, features=features, outputLines=result["output"].splitlines())
+        if calls:
+            result["callFeedback"] = call_feedback
     return result
 
 
@@ -312,5 +339,9 @@ def run_lesson(source, mode, exercise_json="null"):
         alternate_output = [line.rstrip() for line in alternate["output"].splitlines()]
         if alternate["error"] or alternate_output != text_test["output"]:
             visible["feedback"] = "Программа должна работать с исходной строкой. Посчитай или преобразуй её прямо в коде."
+    calls = exercise.get("calls")
+    if calls and not visible["error"] and not visible["feedback"]:
+        trial = execute_lesson(source, mode, scenarios[primary].get("wall"), calls=calls)
+        visible["feedback"] = trial["callFeedback"] or (trial["error"] and trial["error"]["message"])
     del visible["features"]
     return json.dumps(visible)

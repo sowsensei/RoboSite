@@ -3,7 +3,12 @@ const RUNTIME_URL = new URL(import.meta.url);
 
 export function explainPythonError({ type, message }) {
   if (type === "LessonLimit" || type === "DeliveryError" || type === "RobotBlocked") return message;
-  if (type === "IndentationError" || type === "TabError") return "Проверь отступы в начале строки.";
+  if (type === "TabError") return "В отступах смешаны пробелы и табуляция. Выровняй строки блока пробелами.";
+  if (type === "IndentationError") {
+    if (message.includes("expected an indented block")) return "После строки с двоеточием начни блок на один уровень правее. Добавь пробелы перед командой.";
+    if (message.includes("unexpected indent")) return "Лишний отступ в начале строки. Если команда стоит после блока, выровняй её с if, for или while.";
+    return "Проверь начало строки. Команды одного блока должны начинаться на одном уровне.";
+  }
   if (type === "NameError") {
     const name = message.match(/name '([^']+)'/)?.[1] ?? "";
     if (name.toLowerCase() === "print") return "Команда print пишется строчными буквами.";

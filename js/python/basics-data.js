@@ -207,21 +207,22 @@ export const basicLessons = [
     id: "fstrings", title: "Делаем понятный вывод",
     values: [value("int", "5"), value("int", "12")],
     caption: "Готовый вывод может собрать несколько чисел и поясняющий текст в одной строке.",
-    description: 'У <strong>f-строки</strong> перед открывающей кавычкой стоит <code>f</code>. Внутри <code>{}</code> можно поставить имя переменной или выражение. Python вычислит его и подставит результат в текст.',
-    example: code("stock = 28", "used = 9", 'print(f"Взяли {used}. Осталось {stock - used}.")'),
+    description: 'У <strong>f-строки</strong> перед открывающей кавычкой стоит <code>f</code>. Внутри <code>{}</code> можно написать имя переменной или выражение. Python подставит значение переменной или результат вычисления.',
+    example: code("used = 6", "left = 9", 'print(f"Взяли {used} деталей. Осталось {left}.")'),
     exercises: [
       {
         id: "report", title: "Отчёт с именами",
         tools: ["print()", 'f"…"', "{ }"],
-        task: 'Запиши <strong>5</strong> в <code>used</code> и <strong>12</strong> в <code>left</code>. Подставь обе переменные в одну f-строку и выведи отчёт.',
+        task: 'Запиши <strong>5</strong> в <code>used</code> и <strong>12</strong> в <code>left</code>. В <code>left</code> уже записан готовый остаток. Подставь обе переменные в f-строку по образцу и выведи отчёт.',
         output: ["Взяли 5 деталей. Осталось 12."],
         require: [["JoinedStr", "Используй f-строку."], ["FormattedValue", "Подставь значения переменных через фигурные скобки."]],
         hint: 'Начни с <code>print(f"...")</code>. Вместо двух чисел внутри текста запиши <code>{used}</code> и <code>{left}</code>.',
       },
       {
         id: "expression", title: "Вычисление в строке",
+        example: code("stock = 28", "used = 9", 'print(f"Осталось {stock - used} деталей.")'),
         tools: ["print()", 'f"…"', "{ }", "-"],
-        task: 'Запиши <strong>24</strong> в <code>stock</code> и <strong>7</strong> в <code>used</code>. Вычисли остаток прямо внутри фигурных скобок f-строки и выведи отчёт.',
+        task: 'Запиши начальный запас <strong>24</strong> в <code>stock</code> и количество взятых деталей <strong>7</strong> в <code>used</code>. Вычисли остаток внутри фигурных скобок f-строки и выведи отчёт.',
         output: ["Осталось 17 деталей."],
         require: [["formatted-expression", "Помести вычисление прямо в фигурные скобки f-строки."]],
         hint: 'В фигурных скобках напиши всё выражение <code>{stock - used}</code>.',
@@ -266,6 +267,7 @@ export const basicLessons = [
   {
     id: "if", title: "Условия с Робби", robot: true,
     description: '<code>if</code> выполняет строки с отступом, если условие истинно. <code>else</code> выполняется в другом случае. Команда площадки <code>path_clear()</code> даёт <code>True</code>, когда следующая клетка свободна. <code>step()</code> перемещает Робби на одну клетку вправо.',
+    indentGuide: 'Выровняй <code>if</code> и <code>else</code> по левому краю. Команды каждой ветки начни на один уровень правее. Так Python поймёт, когда Робби должен шагнуть, а когда — сообщить о стене.',
     example: code("if 8 >= 6:", '    print("Деталей хватит")', "else:", '    print("Деталей мало")'),
     exercises: [
       {
@@ -303,7 +305,8 @@ export const basicLessons = [
   {
     id: "for", title: "Повторяем с for", robot: true,
     description: '<code>for</code> повторяет строки с отступом для каждого значения. <code>range(3)</code> даёт три числа: <code>0</code>, <code>1</code> и <code>2</code>. Если написать один <code>step()</code> внутри цикла, Робби выполнит его на каждом повторе.',
-    example: code("for number in range(5):", "    print(number)"),
+    indentGuide: 'Строки, которые нужно повторять, выровняй друг под другом правее <code>for</code>. Когда строка снова начинается на уровне <code>for</code>, она выполнится один раз после всех повторов.',
+    example: code("for number in range(5):", "    print(number)", 'print("Готово")'),
     exercises: [
       {
         id: "three-steps", title: "Три клетки",
@@ -331,7 +334,8 @@ export const basicLessons = [
   {
     id: "while", title: "Идём до стены с while", robot: true,
     description: '<code>while</code> проверяет условие перед каждым повтором. Когда <code>path_clear()</code> вернёт <code>False</code>, цикл завершится до следующего шага. Одну и ту же программу можно запустить на дорожках с разным положением стены.',
-    example: code("count = 0", "while count < 3:", "    print(count)", "    count = count + 1"),
+    indentGuide: 'Команда шага находится внутри цикла, на один уровень правее <code>while</code>. Строка на уровне <code>while</code> выполнится после остановки. Проверь, где начинается каждая команда.',
+    example: code("count = 0", "while count < 3:", "    print(count)", "    count = count + 1", 'print("Цикл завершён")'),
     exercises: [
       {
         id: "to-wall", title: "До препятствия",

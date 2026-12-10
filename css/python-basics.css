@@ -29,6 +29,23 @@
 
 .basics-header h1 { margin: 0 0 6px; font-size: clamp(1.7rem, 3.2vw, 2.55rem); }
 .basics-header p { margin: 0; }
+.basics-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.basics-levels a {
+  padding: 6px 10px;
+  border: 1px solid var(--basics-border);
+  border-radius: 8px;
+  background: var(--basics-surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+}
+.basics-levels a:hover { background: #f7efe0; }
+.basics-levels a[aria-current="true"] { border-color: #dfb16c; background: #ffe9c3; }
 .basics-lock-status {
   margin: 0 0 16px;
   padding: 9px 13px;
@@ -122,6 +139,9 @@
   border-radius: 12px;
   background: #faefde;
 }
+.basics-theory:not(:has(figure:not([hidden]), .basics-field:not([hidden]))) {
+  grid-template-columns: minmax(0, 1fr);
+}
 
 .basics-theory figcaption { padding: 9px 11px; color: var(--basics-muted); font-size: .87rem; line-height: 1.35; }
 
@@ -197,8 +217,6 @@
   color: #213e59;
 }
 .basics-field h3 { margin: 0 0 8px; color: inherit; font: 800 1rem 'Nunito', sans-serif; }
-.basics-field label { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; font-size: .85rem; }
-.basics-field select { max-width: 100%; padding: 3px 4px; border: 1px solid #9aafc4; border-radius: 5px; }
 .basics-track { position: relative; margin: 48px 0 8px; }
 .basics-track ol {
   display: grid;
@@ -267,6 +285,7 @@
 .basics-example .python-bracket-1 { color: #923d13; }
 .basics-example .python-bracket-2 { color: #703b83; }
 .basics-example .python-bracket-3 { color: #176345; }
+.basics-example-indent { background: #d3e2f6; border-bottom: 1px dotted #577ca9; }
 
 .basics-practice { padding: clamp(12px, 2vw, 20px); }
 .basics-practice > h3 { margin: 0 0 5px; font-size: clamp(1.15rem, 2vw, 1.35rem); }
@@ -274,6 +293,17 @@
 .basics-task { min-width: 0; margin-bottom: 12px; }
 .basics-task p { margin: 0 0 10px; }
 .basics-task .basics-tools-note { margin: 6px 0 0; font-size: .89rem; }
+.basics-indent-guide {
+  margin-bottom: 12px;
+  padding: 8px 11px;
+  border-left: 3px solid #769bcc;
+  border-radius: 6px;
+  background: #edf2fb;
+  color: #213e59;
+}
+.basics-indent-guide h4 { margin: 0 0 4px; color: inherit; font: 800 .95rem 'Nunito', sans-serif; }
+.basics-indent-guide p { margin: 0; font-size: .89rem; }
+.basics-indent-guide p + p { margin-top: 5px; }
 #basics-tools { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0; padding: 0; list-style: none; }
 #basics-tools code {
   display: block;
@@ -307,6 +337,16 @@
 .basics-exercises button[data-completed="true"] { color: #176345; }
 .basics-exercises button:disabled { color: var(--basics-muted); background: #f4ede1; cursor: default; }
 .basics-exercise-note { margin: 0 0 8px; color: var(--basics-muted); font-size: .87rem; }
+.basics-practice-controls, .basics-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.basics-practice-controls:has(> :not([hidden])) { margin-bottom: 10px; }
+.basics-practice-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; font-size: .88rem; }
+.basics-practice-controls select { max-width: 100%; padding: 4px 5px; border: 1px solid #9aafc4; border-radius: 6px; }
+.basics-file-actions .basics-button { min-height: 34px; padding: 4px 9px; font-size: .87rem; }
 .basics-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -314,6 +354,10 @@
   align-items: start;
   gap: 12px;
   scroll-margin-top: 85px;
+}
+.basics-workspace.basics-workspace-free {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "editor";
 }
 
 .basics-editor {
