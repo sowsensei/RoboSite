@@ -5,12 +5,19 @@ import { createEditor } from "./editor.js?v=4";
 import { explainPythonError, runPython } from "./runtime.js?v=7";
 
 const STORAGE_KEY = "robosite.python-basics.v2";
-const REQUIRE_LESSON_ORDER = false;
 const BOX_IMAGE = "/assets/python/basics/value-box-v2.webp";
 const TRACK_LENGTH = 6;
 const MAX_SOURCE_LENGTH = 15000;
 const $ = (id) => document.getElementById(`basics-${id}`);
-const basicLessons = [...foundationLessons, ...practiceLessons, ...functionLessons, ...controlLessons];
+const stages = [
+  { title: "Работа с данными", lessons: foundationLessons.filter((lesson) => !lesson.robot) },
+  { title: "Задачи с Робби", lessons: foundationLessons.filter((lesson) => lesson.robot) },
+  { title: "Практика по основам", lessons: practiceLessons },
+  { title: "Уровень 2 · Функции", lessons: functionLessons },
+  { title: "Контрольные задания", lessons: controlLessons },
+];
+const basicLessons = stages.flatMap(({ lessons }) => lessons);
+const stageByLesson = new Map(stages.flatMap((stage) => stage.lessons.map((lesson) => [lesson, stage])));
 const pages = [...basicLessons, sandboxLesson];
 const keys = pages.flatMap(({ id, exercises }) => exercises.map((task) => `${id}:${task.id}`));
 
@@ -36,27 +43,38 @@ let activeExercise = activeLesson.exercises[0];
 let execution;
 let movement;
 let variablePlayback;
+let visibleStage;
+let previousFrontier;
 
-function outlineList({ group, robot }) {
-  return $(group ? `${group}-lessons` : robot ? "robot-lessons" : "lessons");
-}
+const stageLinks = stages.map(({ title }) => {
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  const number = document.createElement("span");
+  const name = document.createElement("span");
+  const status = document.createElement("span");
+  link.className = "basics-stage";
+  number.className = "basics-stage-number";
+  number.setAttribute("aria-hidden", "true");
+  name.className = "basics-stage-name";
+  name.textContent = title;
+  status.className = "basics-stage-status";
+  link.append(number, name, status);
+  item.append(link);
+  $("stages").append(item);
+  return { link, number, status };
+});
 
-const lessonLinks = basicLessons.map((lesson, index) => {
+const lessonLinks = new Map(basicLessons.map((lesson) => {
   const item = document.createElement("li");
   const link = document.createElement("a");
   const number = document.createElement("span");
   number.className = "basics-lesson-number";
   number.setAttribute("aria-hidden", "true");
-  number.textContent = String(index + 1);
+  link.href = `#${lesson.id}`;
   link.append(number, lesson.title);
   item.append(link);
-  outlineList(lesson).append(item);
-  return link;
-});
-const outlineGroups = $("roadmap").querySelectorAll("details");
-for (const group of outlineGroups) {
-  group.querySelector(".basics-group-count").textContent = group.querySelector("ol").childElementCount;
-}
+  return [lesson, link];
+}));
 
 function saveState() {
   try {
@@ -93,44 +111,84 @@ function lessonCompleted(lesson) {
   return lesson.exercises.every((exercise) => completed(lesson, exercise));
 }
 
-function lastAvailableLessonIndex() {
-  if (!REQUIRE_LESSON_ORDER) return basicLessons.length - 1;
-  const firstIncomplete = basicLessons.findIndex((lesson) => !lessonCompleted(lesson));
-  return firstIncomplete < 0 ? basicLessons.length - 1 : firstIncomplete;
+function courseProgress() {
+  const passed = new Set(basicLessons.filter(lessonCompleted));
+  const firstIncomplete = stages.findIndex(({ lessons }) => lessons.some((lesson) => !passed.has(lesson)));
+  return { passed, frontier: firstIncomplete < 0 ? stages.length : firstIncomplete };
 }
 
-function renderProgress() {
-  const passedLessons = basicLessons.map(lessonCompleted);
-  const count = passedLessons.filter(Boolean).length;
-  const lastAvailable = lastAvailableLessonIndex();
-  $("count").textContent = `Пройдено ${count} из ${basicLessons.length}`;
-  $("progress").max = basicLessons.length;
-  $("progress").value = count;
-  const level = activeLesson.sandbox ? "sandbox" : activeLesson.group ?? "foundations";
-  for (const link of $("levels").querySelectorAll("a")) {
-    if (link.dataset.level === level) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
+function entryLesson(stage, passed) {
+  return stage.lessons.find((lesson) => !passed.has(lesson)) ?? stage.lessons[0];
+}
+
+function renderStages(stage, passed, frontier) {
+  const advanced = previousFrontier !== undefined && frontier > previousFrontier;
+  if (advanced) {
+    $("stage-announcement").textContent = stages[frontier]
+      ? `Открылся этап «${stages[frontier].title}».`
+      : "Все этапы курса пройдены!";
   }
-  for (const [index, link] of lessonLinks.entries()) {
-    const lesson = basicLessons[index];
-    const locked = index > lastAvailable;
-    const passed = passedLessons[index];
-    link.firstChild.textContent = locked ? "🔒" : passed ? "✓" : String(index + 1);
-    link.dataset.completed = String(passed);
+  for (const [index, candidate] of stages.entries()) {
+    const { link, number, status } = stageLinks[index];
+    const count = candidate.lessons.filter((lesson) => passed.has(lesson)).length;
+    const locked = index > frontier;
+    const done = index < frontier;
+    link.dataset.state = locked ? "locked" : done ? "complete" : "open";
+    link.style.setProperty("--stage-progress", `${count / candidate.lessons.length * 100}%`);
+    number.textContent = done ? "✓" : String(index + 1);
+    status.textContent = locked ? "Закрыт" : done ? "Пройден" : `${count} из ${candidate.lessons.length} уроков`;
+    if (advanced) link.classList.toggle("basics-stage-revealed", index === frontier);
     if (locked) {
       link.removeAttribute("href");
       link.setAttribute("role", "link");
       link.setAttribute("aria-disabled", "true");
     } else {
+      const lesson = candidate === stage ? activeLesson : entryLesson(candidate, passed);
       link.href = `#${lesson.id}`;
       link.removeAttribute("role");
       link.removeAttribute("aria-disabled");
     }
-    const status = locked ? ". Закрыт" : passed ? ". Пройден" : "";
-    link.setAttribute("aria-label", `Урок ${index + 1}. ${lesson.title}${status}`);
+    link.setAttribute("aria-label", `Этап ${index + 1}. ${candidate.title}. ${status.textContent}`);
+    if (candidate === stage) link.setAttribute("aria-current", "step");
+    else link.removeAttribute("aria-current");
+  }
+  previousFrontier = frontier;
+  if (activeLesson.sandbox) $("sandbox-link").setAttribute("aria-current", "page");
+  else $("sandbox-link").removeAttribute("aria-current");
+}
+
+function renderLessonList(stage, passed) {
+  if (stage !== visibleStage) {
+    const lessons = stage?.lessons ?? [];
+    $("lessons").replaceChildren(...lessons.map((lesson) => lessonLinks.get(lesson).parentElement));
+    $("nav-heading").textContent = stage?.title ?? "";
+    $("roadmap").scrollTop = 0;
+    visibleStage = stage;
+  }
+  if (!stage) return;
+  const count = stage.lessons.filter((lesson) => passed.has(lesson)).length;
+  $("nav-progress").textContent = `Пройдено ${count} из ${stage.lessons.length}`;
+  for (const [index, lesson] of stage.lessons.entries()) {
+    const link = lessonLinks.get(lesson);
+    const done = passed.has(lesson);
+    link.firstChild.textContent = done ? "✓" : String(index + 1);
+    link.dataset.completed = String(done);
+    link.setAttribute("aria-label", `Урок ${index + 1}. ${lesson.title}${done ? ". Пройден" : ""}`);
     if (lesson === activeLesson) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+}
+
+function renderProgress() {
+  const { passed, frontier } = courseProgress();
+  const stage = stageByLesson.get(activeLesson);
+  $("count").textContent = frontier === stages.length
+    ? `Курс пройден · ${passed.size} из ${basicLessons.length}`
+    : `Пройдено ${passed.size} из ${basicLessons.length}`;
+  $("progress").max = basicLessons.length;
+  $("progress").value = passed.size;
+  renderStages(stage, passed, frontier);
+  renderLessonList(stage, passed);
   for (const [index, button] of Array.from($("exercises").children).entries()) {
     const exercise = activeLesson.exercises[index];
     const passedTask = completed(activeLesson, exercise);
@@ -149,10 +207,17 @@ function renderProgress() {
     : practicePending ? "Самостоятельная работа откроется после упражнений с образцом." : "";
   $("exercise-note").textContent = note;
   $("exercise-note").hidden = !note;
-  const index = basicLessons.indexOf(activeLesson);
-  const next = index < 0 ? undefined : basicLessons[index + 1];
-  $("next").hidden = !next || index + 1 > lastAvailable;
-  if (next) $("next").href = `#${next.id}`;
+  const followingLessons = stage?.lessons.slice(stage.lessons.indexOf(activeLesson) + 1);
+  const pendingLesson = followingLessons?.find((lesson) => !passed.has(lesson))
+    ?? stage?.lessons.find((lesson) => !passed.has(lesson));
+  const nextStage = stage && stages[stages.indexOf(stage) + 1];
+  const next = pendingLesson ?? (nextStage ? entryLesson(nextStage, passed) : sandboxLesson);
+  $("next").hidden = !passed.has(activeLesson);
+  $("next").classList.toggle("basics-button-primary", !pendingLesson);
+  $("next").href = `#${next.id}`;
+  $("next").textContent = pendingLesson
+    ? "Следующий урок →"
+    : nextStage ? `К этапу «${nextStage.title}» →` : "Открыть песочницу →";
   const nextTask = nextExercise(activeLesson);
   $("next-exercise").hidden = !nextTask || !completed(activeLesson, activeExercise);
   $("next-exercise").textContent = nextTask?.continues === activeExercise.id
@@ -414,11 +479,8 @@ function selectLesson(lesson, focus = false) {
   const savedTask = lesson.exercises.find((exercise) => taskKey(lesson, exercise) === state.exercise && !exerciseLocked(lesson, exercise));
   activeLesson = lesson;
   state.lesson = lesson.id;
-  const activeGroup = lesson.sandbox ? null : outlineList(lesson).closest("details");
-  for (const group of outlineGroups) {
-    group.toggleAttribute("data-current", group === activeGroup);
-    group.open = group === activeGroup;
-  }
+  $("roadmap").hidden = Boolean(lesson.sandbox);
+  $("course").classList.toggle("basics-layout-sandbox", Boolean(lesson.sandbox));
   $("title").textContent = lesson.title;
   $("figure").hidden = !lesson.values && !lesson.exercises.some((exercise) => exercise.watch);
   const description = document.createElement("p");
@@ -499,10 +561,16 @@ async function executeCode(check) {
     return;
   }
 
+  const { frontier } = courseProgress();
   state.completed.add(taskKey(activeLesson, activeExercise));
   saveState();
   renderProgress();
-  showStatus(lessonCompleted(activeLesson) ? "Урок пройден!" : "Задание выполнено!", "success");
+  const status = previousFrontier > frontier
+    ? stages[previousFrontier]
+      ? `Этап пройден! Открылся этап «${stages[previousFrontier].title}».`
+      : "Все этапы курса пройдены!"
+    : lessonCompleted(activeLesson) ? "Урок пройден!" : "Задание выполнено!";
+  showStatus(status, "success");
 }
 
 const editor = createEditor($("editor"), "", (code) => {
@@ -517,20 +585,21 @@ function lessonFromHash() {
 }
 
 function openLesson(requested, focus = false) {
-  const nextAvailable = lastAvailableLessonIndex();
-  const locked = basicLessons.indexOf(requested) > nextAvailable;
-  const lesson = locked ? basicLessons[nextAvailable] : requested;
+  const { passed, frontier } = courseProgress();
+  const requestedStage = stageByLesson.get(requested);
+  const locked = stages.indexOf(requestedStage) > frontier;
+  const lesson = locked ? entryLesson(stages[frontier], passed) : requested;
   $("lock-status").hidden = !locked;
   $("lock-status").textContent = locked
-    ? `Урок «${requested.title}» пока закрыт. Пройди предыдущие уроки, чтобы его открыть.`
+    ? `Этап «${requestedStage.title}» пока закрыт. Сейчас доступен этап «${stages[frontier].title}».`
     : "";
-  if (locked) history.replaceState(null, "", `#${lesson.id}`);
+  if (locked || !location.hash) history.replaceState(null, "", `#${lesson.id}`);
   if (!focus || lesson !== activeLesson) selectLesson(lesson, focus);
 }
 
-$("order-note").hidden = !REQUIRE_LESSON_ORDER;
 openLesson(lessonFromHash() ?? pages.find(({ id }) => id === state.lesson) ?? basicLessons[0]);
 $("course").hidden = false;
+$("levels").hidden = false;
 
 window.addEventListener("hashchange", () => {
   const lesson = lessonFromHash();
@@ -543,8 +612,9 @@ function navigateLesson(event) {
   const lesson = link && pages.find(({ id }) => link.hash === `#${id}`);
   if (!lesson) return;
   event.preventDefault();
-  const showLesson = event.currentTarget === $("next") || window.matchMedia("(max-width: 820px)").matches;
-  if (lesson === activeLesson && !showLesson) return;
+  const showLesson = event.currentTarget === $("next")
+    || (event.currentTarget === $("roadmap") && window.matchMedia("(max-width: 820px)").matches);
+  if (lesson === activeLesson && !showLesson && $("lock-status").hidden) return;
   if (location.hash !== link.hash) history.pushState(null, "", link.hash);
   openLesson(lesson, showLesson);
   if (showLesson) {
@@ -554,6 +624,7 @@ function navigateLesson(event) {
 }
 
 $("roadmap").addEventListener("click", navigateLesson);
+$("levels").addEventListener("click", navigateLesson);
 $("next").addEventListener("click", navigateLesson);
 $("run").addEventListener("click", () => {
   if (execution) {
