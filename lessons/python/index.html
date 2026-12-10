@@ -8,7 +8,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/style.css?v=20">
-  <link rel="stylesheet" href="/css/python-basics.css?v=15">
+  <link rel="stylesheet" href="/css/python-basics.css?v=16">
 </head>
 <body>
 <div id="site-header"></div>
@@ -143,22 +143,32 @@
     <nav class="basics-navigation" id="basics-roadmap" aria-labelledby="basics-nav-heading">
       <h2 id="basics-nav-heading">Уроки курса</h2>
       <p id="basics-order-note" hidden>Следующий урок откроется после всех заданий текущего.</p>
-      <h3>Работа с данными</h3>
-      <ol id="basics-lessons"></ol>
-      <h3>Задачи с Робби</h3>
-      <ol id="basics-robot-lessons"></ol>
-      <h3>Практикумы по основам</h3>
-      <ol id="basics-practice-lessons"></ol>
-      <h3>Уровень 2 · Функции</h3>
-      <ol id="basics-functions-lessons"></ol>
-      <h3>Контрольные задания</h3>
-      <ol id="basics-control-lessons"></ol>
+      <details name="python-course-outline">
+        <summary>Работа с данными <span class="basics-group-count" aria-hidden="true"></span></summary>
+        <ol id="basics-lessons"></ol>
+      </details>
+      <details name="python-course-outline">
+        <summary>Задачи с Робби <span class="basics-group-count" aria-hidden="true"></span></summary>
+        <ol id="basics-robot-lessons"></ol>
+      </details>
+      <details name="python-course-outline">
+        <summary>Практика по основам <span class="basics-group-count" aria-hidden="true"></span></summary>
+        <ol id="basics-practice-lessons"></ol>
+      </details>
+      <details name="python-course-outline">
+        <summary>Уровень 2 · Функции <span class="basics-group-count" aria-hidden="true"></span></summary>
+        <ol id="basics-functions-lessons"></ol>
+      </details>
+      <details name="python-course-outline">
+        <summary>Контрольные задания <span class="basics-group-count" aria-hidden="true"></span></summary>
+        <ol id="basics-control-lessons"></ol>
+      </details>
     </nav>
   </div>
 </main>
 <div id="site-footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/main.js"></script>
-<script type="module" src="/js/python/basics.js?v=15"></script>
+<script type="module" src="/js/python/basics.js?v=16"></script>
 </body>
 </html>

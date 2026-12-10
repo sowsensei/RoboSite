@@ -37,18 +37,26 @@ let execution;
 let movement;
 let variablePlayback;
 
-const lessonLinks = basicLessons.map(({ title, robot, group }, index) => {
+function outlineList({ group, robot }) {
+  return $(group ? `${group}-lessons` : robot ? "robot-lessons" : "lessons");
+}
+
+const lessonLinks = basicLessons.map((lesson, index) => {
   const item = document.createElement("li");
   const link = document.createElement("a");
   const number = document.createElement("span");
   number.className = "basics-lesson-number";
   number.setAttribute("aria-hidden", "true");
   number.textContent = String(index + 1);
-  link.append(number, title);
+  link.append(number, lesson.title);
   item.append(link);
-  $(group ? `${group}-lessons` : robot ? "robot-lessons" : "lessons").append(item);
+  outlineList(lesson).append(item);
   return link;
 });
+const outlineGroups = $("roadmap").querySelectorAll("details");
+for (const group of outlineGroups) {
+  group.querySelector(".basics-group-count").textContent = group.querySelector("ol").childElementCount;
+}
 
 function saveState() {
   try {
@@ -406,6 +414,11 @@ function selectLesson(lesson, focus = false) {
   const savedTask = lesson.exercises.find((exercise) => taskKey(lesson, exercise) === state.exercise && !exerciseLocked(lesson, exercise));
   activeLesson = lesson;
   state.lesson = lesson.id;
+  const activeGroup = lesson.sandbox ? null : outlineList(lesson).closest("details");
+  for (const group of outlineGroups) {
+    group.toggleAttribute("data-current", group === activeGroup);
+    group.open = group === activeGroup;
+  }
   $("title").textContent = lesson.title;
   $("figure").hidden = !lesson.values && !lesson.exercises.some((exercise) => exercise.watch);
   const description = document.createElement("p");
@@ -421,7 +434,7 @@ function selectLesson(lesson, focus = false) {
     return button;
   }));
   selectExercise(savedTask ?? nextExercise(lesson) ?? lesson.exercises[0]);
-  if (focus) $("title").focus();
+  if (focus) $("title").focus({ preventScroll: true });
 }
 
 function showErrorDetails(message) {
@@ -523,6 +536,25 @@ window.addEventListener("hashchange", () => {
   const lesson = lessonFromHash();
   if (lesson) openLesson(lesson, true);
 });
+
+function navigateLesson(event) {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest("a[href]");
+  const lesson = link && pages.find(({ id }) => link.hash === `#${id}`);
+  if (!lesson) return;
+  event.preventDefault();
+  const showLesson = event.currentTarget === $("next") || window.matchMedia("(max-width: 820px)").matches;
+  if (lesson === activeLesson && !showLesson) return;
+  if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+  openLesson(lesson, showLesson);
+  if (showLesson) {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    $("title").scrollIntoView({ block: "start", behavior });
+  }
+}
+
+$("roadmap").addEventListener("click", navigateLesson);
+$("next").addEventListener("click", navigateLesson);
 $("run").addEventListener("click", () => {
   if (execution) {
     stopRun();
