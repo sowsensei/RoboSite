@@ -6,6 +6,7 @@ content/**/*.mp4
 content/**/*.avi
 content/**/*.mov
 content/**/*.mkv
+/assets/video/Scratch *.mp4
 
 # Программы EV3 (бинарники, не нужны в репо)
 content/**/*.ev3
