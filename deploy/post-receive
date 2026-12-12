@@ -34,5 +34,16 @@ rsync -a --delete --exclude '/.git*' "$TMP_DIR/" "$DEPLOY_DIR/"
 chown -R www-data:www-data "$DEPLOY_DIR"
 systemctl restart robosite.service
 systemctl is-active --quiet robosite.service
-curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8080/api/session >/dev/null
+ready=false
+for attempt in $(seq 1 20); do
+  if curl --fail --silent --max-time 2 http://127.0.0.1:8080/api/session >/dev/null; then
+    ready=true
+    break
+  fi
+  sleep 1
+done
+if [ "$ready" != true ]; then
+  echo 'RoboSite did not become ready after restart' >&2
+  exit 1
+fi
 echo "RoboSite deployed: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
