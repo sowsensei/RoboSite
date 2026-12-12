@@ -58,17 +58,26 @@ while IFS= read -r page; do
   fi
 
   awk -v header="$HEADER" -v footer="$FOOTER" '
-    /<div id="site-header"><\/div>/ {
-      while ((getline line < header) > 0) print line
+    BEGIN {
+      while ((getline part < header) > 0) header_html = header_html part "\n"
       close(header)
-      next
-    }
-    /<div id="site-footer"><\/div>/ {
-      while ((getline line < footer) > 0) print line
+      while ((getline part < footer) > 0) footer_html = footer_html part "\n"
       close(footer)
-      next
+      header_tag = "<div id=\"site-header\"></div>"
+      footer_tag = "<div id=\"site-footer\"></div>"
     }
-    { print }
+    {
+      line = $0
+      while ((pos = index(line, header_tag)) > 0) {
+        printf "%s%s", substr(line, 1, pos - 1), header_html
+        line = substr(line, pos + length(header_tag))
+      }
+      while ((pos = index(line, footer_tag)) > 0) {
+        printf "%s%s", substr(line, 1, pos - 1), footer_html
+        line = substr(line, pos + length(footer_tag))
+      }
+      print line
+    }
   ' "$page" > "$page.tmp"
 
   mv "$page.tmp" "$page"
