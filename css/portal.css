@@ -8,3 +8,23 @@
 .profile-wrap{max-width:1050px;margin:32px auto;padding:0 16px}.profile-hero{display:flex;align-items:center;gap:22px}.portal-card .profile-avatar-button{padding:0;border:0;background:transparent;position:relative;flex:0 0 112px;width:112px}.profile-avatar{display:block;width:112px;height:112px;border-radius:20px;overflow:hidden;border:2px solid var(--ink)}.profile-avatar img,.profile-avatar .avatar-sprite{width:100%;height:100%;object-fit:cover}.avatar-edit{display:block;position:absolute;bottom:5px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:8px;background:#fff;font-size:.7rem;box-shadow:0 1px 5px #0003}.profile-identity{flex:1;min-width:0}.profile-kicker{font-size:.72rem;letter-spacing:.1em;color:#a26135;font-weight:800}.profile-identity h1{margin:4px 0;font-size:1.55rem}.profile-identity p{margin:4px 0}.profile-total{font-weight:800;color:#176345}.profile-wrap .portal-card h2{margin:4px 0 12px}.profile-progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.profile-track{background:#f8f6f0;border:1px solid #e8dfd1;border-radius:12px;padding:14px}.profile-track h3{font-size:1rem;margin:0 0 8px}.profile-progress-item{font-size:.88rem;line-height:1.45;padding:3px 0}.profile-extra p{margin:0 0 12px;color:#645a50}.profile-extra-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #eee4d9}.profile-about form{gap:8px}.profile-about .portal-status{margin:0}.avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.portal-dialog .avatar-choice{width:100%;padding:5px;background:#fff;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem}.avatar-choice .avatar-sprite{width:100%;border-radius:10px}.portal-dialog .avatar-choice[aria-pressed=true]{border-color:#168862;background:#e8f7ef}.portal-dialog .avatar-choice:hover{border-color:#c2824c}.portal-dialog .avatar-choice:focus-visible{outline:3px solid #006b89}
 @media(max-width:600px){.profile-wrap{margin:18px auto}.profile-hero{gap:12px;flex-wrap:wrap}.portal-card .profile-avatar-button,.profile-avatar{width:80px;height:80px;flex-basis:80px}.profile-identity h1{font-size:1.2rem}.profile-hero>.portal-secondary{margin-left:auto}.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-progress-grid{grid-template-columns:1fr 1fr}.profile-track{padding:10px}}
 .student-summary{font-weight:700;color:#176345;margin-top:3px}.student-last-activity{font-size:.86rem;color:#6b625a;max-width:530px}.profile-muted{color:#71675c;font-size:.86rem}.profile-progress-item summary{cursor:pointer;list-style-position:outside;margin-left:1em}.profile-lesson{margin:4px 0 4px 18px;font-size:.82rem;color:#645a50}.profile-track a{font-size:.86rem;font-weight:700}.profile-track p{margin:5px 0}.profile-progress-item{border-top:1px solid #e8dfd1}
+
+.portal-achievement-grid.lesson-grid { grid-template-columns: minmax(0, 1fr); }
+.portal-stage-card .lesson-breakdown { margin: 4px 0 10px; padding: 8px; }
+.portal-stage-card .lesson-breakdown summary { cursor: pointer; }
+.lesson-meter { display: block; width: 100%; height: 8px; margin-top: 6px; accent-color: #176345; }
+.lesson-breakdown .profile-lesson { display: flex; justify-content: space-between; gap: 8px; }
+.lesson-breakdown strong { white-space: nowrap; }
+.portal-progress-group .portal-stage-card .teacher-check { flex-direction: row; align-items: center; min-height: 0; width: 100%; margin: 0; }
+.profile-progress-item .achievement-token { margin-left: 6px; }
+
+.portal-dialog, .portal-dialog *, .portal-card, .portal-card * { box-sizing: border-box; }
+.portal-dialog, .portal-card { overflow-wrap: anywhere; }
+.portal-dialog button, .portal-card button { max-width: 100%; }
+.portal-dialog .portal-dialog-close { flex-shrink: 0; }
+.portal-dialog .teacher-check { width: 100%; }
+.portal-dialog .teacher-check input { flex-shrink: 0; }
+@media (max-width: 480px) {
+  .portal-dialog { padding: 14px; }
+  .portal-card { padding: 16px; }
+}

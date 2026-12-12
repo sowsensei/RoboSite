@@ -11,8 +11,7 @@
     items.forEach(function (item) {
       var li = document.createElement('li'), row = document.createElement('div'), identity = document.createElement('span'), avatar = document.createElement('span'), name = document.createElement('span'), score = document.createElement('strong');
       row.className = 'leaderboard-row'; name.textContent = item.first + ' ' + item.last; score.textContent = item[key] + suffix;
-      var allowed = ['robot','cat','fox','panda','rocket','star','dragon','owl','alien','tiger'];
-      avatar.className = 'avatar-sprite leaderboard-avatar avatar-' + (allowed.indexOf(item.avatar) >= 0 ? item.avatar : 'robot');
+      avatar.className = 'avatar-sprite leaderboard-avatar avatar-' + (/^[a-z0-9-]+$/.test(item.avatar) ? item.avatar : 'robot');
       avatar.setAttribute('aria-hidden', 'true'); identity.className = 'leaderboard-identity'; identity.append(avatar, name);
       row.append(identity, score); li.append(row); target.append(li);
     });

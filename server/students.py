@@ -1,0 +1,165 @@
+import datetime as dt
+import secrets
+import time
+
+from auth import decrypt_code, digest, encrypt_code, make_code, normal_code
+from catalog import MARKS
+from rewards import grant_extra, mark_progress, totals_for
+
+AVATARS = {
+    "robot": "Робот",
+    "cat": "Кот",
+    "fox": "Лиса",
+    "panda": "Панда",
+    "rocket": "Пилот",
+    "star": "Звёздный герой",
+    "dragon": "Дракон",
+    "owl": "Сова",
+    "alien": "Инопланетянин",
+    "tiger": "Тигр",
+}
+
+
+def update_profile(db, uid, data):
+    avatar = data.get("avatar", "robot")
+    if avatar not in AVATARS and avatar != "uploaded":
+        raise ValueError("Выберите аватар.")
+    about = str(data.get("about", "")).strip()
+    if len(about) > 200:
+        raise ValueError("Описание должно быть не длиннее 200 символов.")
+    db.execute("UPDATE users SET avatar=?,about=? WHERE id=?", (avatar, about, uid))
+
+
+def public_user(row):
+    user = {k: row[k] for k in ("id", "first", "last", "middle", "birth", "avatar", "about")}
+    birth = dt.date.fromisoformat(row["birth"])
+    today = dt.date.today()
+    user["age"] = today.year - birth.year - ((today.month, today.day) < (birth.month, birth.day))
+    return user
+
+
+def list_students(db):
+    counts = {}
+    for uid, item in db.execute("SELECT user_id,item FROM teacher_progress WHERE checked=1"):
+        if item in MARKS:
+            counts[uid] = counts.get(uid, 0) + 1
+    rows = db.execute("""
+        SELECT u.id,u.first,u.last,u.middle,u.birth,u.avatar,u.about,u.active,u.created,
+               a.detail AS detail,a.created AS recent
+        FROM users u LEFT JOIN activity a ON a.id=(
+            SELECT id FROM activity WHERE user_id=u.id ORDER BY created DESC,id DESC LIMIT 1
+        ) ORDER BY u.last,u.first
+    """)
+    return [
+        public_user(row)
+        | {
+            "active": bool(row["active"]),
+            "created": row["created"],
+            "completed_count": counts.get(row["id"], 0),
+            "total_count": len(MARKS),
+            "last_activity": {"detail": row["detail"], "created": row["recent"]}
+            if row["recent"] is not None
+            else None,
+        }
+        for row in rows
+    ]
+
+
+def admin(handler, db, path, data):
+    uid = str(data.get("id", ""))
+    if path in ("/api/admin/create", "/api/admin/update"):
+        first = str(data.get("first", "")).strip()
+        last = str(data.get("last", "")).strip()
+        middle = str(data.get("middle", "")).strip()
+        birth = str(data.get("birth", ""))
+        if not first or not last or any(len(x) > 80 for x in (first, last, middle)):
+            raise ValueError("Укажите имя и фамилию (до 80 символов).")
+        try:
+            date = dt.date.fromisoformat(birth)
+        except ValueError:
+            raise ValueError("Укажите дату рождения.")
+        if date > dt.date.today() or date.year < 1900:
+            raise ValueError("Проверьте дату рождения.")
+        for existing in db.execute("SELECT id,first,last,middle,birth FROM users"):
+            if path == "/api/admin/update" and existing["id"] == uid:
+                continue
+            if (
+                existing["first"].casefold(),
+                existing["last"].casefold(),
+                existing["middle"].casefold(),
+                existing["birth"],
+            ) == (first.casefold(), last.casefold(), middle.casefold(), birth):
+                raise ValueError("Ученик с такими данными уже существует.")
+        if path == "/api/admin/update":
+            if not db.execute("SELECT 1 FROM users WHERE id=?", (uid,)).fetchone():
+                return handler.reply(404, {"error": "Ученик не найден."})
+            db.execute(
+                "UPDATE users SET first=?,last=?,middle=?,birth=? WHERE id=?",
+                (first, last, middle, birth, uid),
+            )
+            return handler.reply(200, {"ok": True})
+        code = make_code()
+        while db.execute(
+            "SELECT 1 FROM users WHERE code_hash=?", (digest(normal_code(code)),)
+        ).fetchone():
+            code = make_code()
+        uid = secrets.token_hex(16)
+        db.execute(
+            "INSERT INTO users(id,first,last,middle,birth,code_hash,code_cipher,created) VALUES(?,?,?,?,?,?,?,?)",
+            (
+                uid,
+                first,
+                last,
+                middle,
+                birth,
+                digest(normal_code(code)),
+                encrypt_code(uid, code),
+                int(time.time()),
+            ),
+        )
+        return handler.reply(201, {"id": uid, "code": code})
+    row = db.execute("SELECT id FROM users WHERE id=?", (uid,)).fetchone()
+    if not row:
+        return handler.reply(404, {"error": "Ученик не найден."})
+    if path == "/api/admin/progress-mark":
+        mark_progress(db, uid, data)
+        return handler.reply(200, {"ok": True, **totals_for(db, uid)})
+    if path == "/api/admin/typing-status":
+        result_id = data.get("result_id")
+        if type(result_id) is not int:
+            raise ValueError("Некорректный результат.")
+        updated = db.execute(
+            "UPDATE typing_results SET visible=? WHERE id=? AND user_id=?",
+            (1 if data.get("visible") is True else 0, result_id, uid),
+        )
+        if not updated.rowcount:
+            return handler.reply(404, {"error": "Результат не найден."})
+        return handler.reply(200, {"ok": True})
+    if path == "/api/admin/tokens":
+        return handler.reply(200, {"ok": True, "balance": grant_extra(db, uid, data)})
+    if path == "/api/admin/reveal-code":
+        code_cipher = db.execute("SELECT code_cipher FROM users WHERE id=?", (uid,)).fetchone()[
+            "code_cipher"
+        ]
+        if not code_cipher:
+            return handler.reply(409, {"error": "Старый код нельзя показать. Выпустите новый код."})
+        return handler.reply(200, {"code": decrypt_code(uid, code_cipher)})
+    if path == "/api/admin/reset-code":
+        code = make_code()
+        while db.execute(
+            "SELECT 1 FROM users WHERE code_hash=?", (digest(normal_code(code)),)
+        ).fetchone():
+            code = make_code()
+        db.execute(
+            "UPDATE users SET code_hash=?,code_cipher=? WHERE id=?",
+            (digest(normal_code(code)), encrypt_code(uid, code), uid),
+        )
+        db.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
+        return handler.reply(200, {"code": code})
+    if path == "/api/admin/status":
+        active = data.get("active") is True
+        db.execute("UPDATE users SET active=? WHERE id=?", (int(active), uid))
+        if not active:
+            db.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
+        return handler.reply(200, {"ok": True})
+    return handler.reply(404, {"error": "Не найдено."})

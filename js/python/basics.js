@@ -1,5 +1,5 @@
-import { basicLessons as foundationLessons } from "./basics-data.js?v=10";
-import { practiceLessons, functionLessons, controlLessons, sandboxLesson } from "./practice-data.js";
+import { createProgressSaver, MAX_SOURCE_LENGTH } from "./progress.js";
+import { stages, sandboxLesson } from "./stages.js";
 import { pythonBrackets } from "./brackets.js";
 import { createEditor } from "./editor.js?v=4";
 import { explainPythonError, runPython } from "./runtime.js?v=7";
@@ -8,15 +8,7 @@ import { isStageLocked, isExerciseLocked, isLessonLocked } from "./course-access
 const STORAGE_KEY = "robosite.python-basics.v2";
 const BOX_IMAGE = "/assets/python/basics/value-box-v2.webp";
 const TRACK_LENGTH = 6;
-const MAX_SOURCE_LENGTH = 15000;
 const $ = (id) => document.getElementById(`basics-${id}`);
-const stages = [
-  { title: "Работа с данными", lessons: foundationLessons.filter((lesson) => !lesson.robot) },
-  { title: "Задачи с Робби", lessons: foundationLessons.filter((lesson) => lesson.robot) },
-  { title: "Практика по основам", lessons: practiceLessons },
-  { title: "Уровень 2 · Функции", lessons: functionLessons },
-  { title: "Контрольные задания", lessons: controlLessons },
-];
 const basicLessons = stages.flatMap(({ lessons }) => lessons);
 const stageByLesson = new Map(stages.flatMap((stage) => stage.lessons.map((lesson) => [lesson, stage])));
 const pages = [...basicLessons, sandboxLesson];
@@ -90,21 +82,21 @@ const lessonLinks = new Map(basicLessons.map((lesson) => {
   return [lesson, link];
 }));
 
-let saveTimer;
-function saveState() {
-  try {
-    const { lesson, exercise, drafts, completed } = state;
-    const snapshot = { lesson, exercise, drafts, completed: [...completed] };
-    if (portalSession.role === 'student') {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => window.RoboPortal.post('/api/progress', { kind: 'python', payload: snapshot }).then(() => {
-        $('save').textContent = 'Код и прогресс сохранены в профиле.';
-      }).catch(() => { $('save').textContent = 'Не удалось сохранить прогресс. Проверьте вход и соединение.'; }), 400);
-    } else localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
-  } catch {
-    $("save").textContent = "Этот браузер не разрешил сохранить код и прогресс.";
-  }
-}
+const saveState = portalSession.role === "student"
+  ? createProgressSaver(state, savedServerState, $("save"), (key, code) => {
+      if (key === state.exercise) {
+        stopRun();
+        editor.replace(code);
+        clearResult();
+      }
+    })
+  : () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({...state, completed: [...state.completed]}));
+      } catch {
+        $("save").textContent = "Этот браузер не разрешил сохранить код и прогресс.";
+      }
+    };
 
 function taskKey(lesson, exercise) {
   return `${lesson.id}:${exercise.id}`;
@@ -588,7 +580,7 @@ async function executeCode(check) {
 
   const { frontier } = courseProgress();
   state.completed.add(taskKey(activeLesson, activeExercise));
-  saveState();
+  saveState(true);
   renderProgress();
   const status = previousFrontier > frontier
     ? stages[previousFrontier]

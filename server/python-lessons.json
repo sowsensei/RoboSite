@@ -1,164 +1,243 @@
-[
-  {
-    "id": "strings",
-    "title": "Собираем текст",
+{
+  "groups": [
+    {
+      "id": "data",
+      "title": "Работа с данными",
+      "lesson_ids": [
+        "strings",
+        "text",
+        "numbers",
+        "division",
+        "booleans",
+        "variables",
+        "fstrings",
+        "lists"
+      ],
+      "reward": {
+        "id": "python-stage:data",
+        "tokens": 1
+      }
+    },
+    {
+      "id": "robbie",
+      "title": "Задачи с Робби",
+      "lesson_ids": [
+        "if",
+        "for",
+        "while"
+      ],
+      "reward": {
+        "id": "python-stage:robbie",
+        "tokens": 1
+      }
+    },
+    {
+      "id": "practice",
+      "title": "Практика по основам",
+      "lesson_ids": [
+        "warehouse",
+        "deliveries"
+      ],
+      "reward": {
+        "id": "python-stage:practice",
+        "tokens": 1
+      }
+    },
+    {
+      "id": "functions",
+      "title": "Уровень 2 · Функции",
+      "lesson_ids": [
+        "functions",
+        "parameters",
+        "return"
+      ],
+      "reward": {
+        "id": "python-stage:functions",
+        "tokens": 1
+      }
+    },
+    {
+      "id": "control",
+      "title": "Контрольные задания",
+      "lesson_ids": [
+        "check-workshop",
+        "check-robbie"
+      ],
+      "reward": {
+        "id": "python-stage:control",
+        "tokens": 1
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "strings",
+      "title": "Собираем текст",
+      "exercises": [
+        "sign",
+        "divider",
+        "length",
+        "own-sign"
+      ]
+    },
+    {
+      "id": "text",
+      "title": "Приводим текст в порядок",
+      "exercises": [
+        "clean",
+        "compare-length",
+        "own-title"
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Считаем детали",
+      "exercises": [
+        "kits",
+        "length",
+        "own-kits"
+      ]
+    },
+    {
+      "id": "division",
+      "title": "Делим на группы",
+      "exercises": [
+        "boxes",
+        "groups",
+        "own-groups"
+      ]
+    },
+    {
+      "id": "booleans",
+      "title": "Проверяем утверждения",
+      "exercises": [
+        "enough",
+        "equal",
+        "own-compare"
+      ]
+    },
+    {
+      "id": "variables",
+      "title": "Запоминаем и меняем",
+      "exercises": [
+        "take",
+        "restock",
+        "extend-text",
+        "own-stock"
+      ]
+    },
+    {
+      "id": "fstrings",
+      "title": "Делаем понятный вывод",
+      "exercises": [
+        "report",
+        "expression",
+        "own-report"
+      ]
+    },
+    {
+      "id": "lists",
+      "title": "Работаем со списком",
+      "exercises": [
+        "index",
+        "change",
+        "own-parts"
+      ]
+    },
+    {
+      "id": "if",
+      "title": "Условия с Робби",
+      "exercises": [
+        "branch",
+        "signal",
+        "own-branch"
+      ]
+    },
+    {
+      "id": "for",
+      "title": "Повторяем с for",
+      "exercises": [
+        "three-steps",
+        "count-steps",
+        "own-route"
+      ]
+    },
+    {
+      "id": "while",
+      "title": "Идём до стены с while",
+      "exercises": [
+        "to-wall",
+        "arrived",
+        "own-stop"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "title": "Склад и журнал",
+      "exercises": [
+        "issue",
+        "record",
+        "batch",
+        "own-stock-log"
+      ]
+    },
+    {
+      "id": "deliveries",
+      "title": "Рейсы Робби",
+      "exercises": [
+        "three-trips",
+        "trip-summary",
+        "stop-early",
+        "own-cargo"
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Выносим повтор в функцию",
+      "exercises": [
+        "repeat",
+        "refactor",
+        "own-mark"
+      ]
+    },
+    {
+      "id": "parameters",
+      "title": "Передаём параметры",
+      "exercises": [
+        "move",
+        "zero",
+        "own-move"
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Возвращаем результат",
+      "exercises": [
+        "remaining",
+        "remaining-report",
+        "own-total"
+      ]
+    },
+    {
+      "id": "check-workshop",
+      "title": "Контроль · Пункт выдачи",
+      "exercises": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "check-robbie",
+      "title": "Контроль · Доставка",
+      "exercises": [
+        "delivery"
+      ]
+    }
+  ],
+  "sandbox": {
+    "id": "sandbox",
+    "title": "Песочница Python",
     "exercises": [
-      "sign",
-      "divider",
-      "length",
-      "own-sign"
-    ]
-  },
-  {
-    "id": "text",
-    "title": "Приводим текст в порядок",
-    "exercises": [
-      "clean",
-      "compare-length",
-      "own-title"
-    ]
-  },
-  {
-    "id": "numbers",
-    "title": "Считаем детали",
-    "exercises": [
-      "kits",
-      "length",
-      "own-kits"
-    ]
-  },
-  {
-    "id": "division",
-    "title": "Делим на группы",
-    "exercises": [
-      "boxes",
-      "groups",
-      "own-groups"
-    ]
-  },
-  {
-    "id": "booleans",
-    "title": "Проверяем утверждения",
-    "exercises": [
-      "enough",
-      "equal",
-      "own-compare"
-    ]
-  },
-  {
-    "id": "variables",
-    "title": "Запоминаем и меняем",
-    "exercises": [
-      "take",
-      "restock",
-      "extend-text",
-      "own-stock"
-    ]
-  },
-  {
-    "id": "fstrings",
-    "title": "Делаем понятный вывод",
-    "exercises": [
-      "report",
-      "expression",
-      "own-report"
-    ]
-  },
-  {
-    "id": "lists",
-    "title": "Работаем со списком",
-    "exercises": [
-      "index",
-      "change",
-      "own-parts"
-    ]
-  },
-  {
-    "id": "if",
-    "title": "Условия с Робби",
-    "exercises": [
-      "branch",
-      "signal",
-      "own-branch"
-    ]
-  },
-  {
-    "id": "for",
-    "title": "Повторяем с for",
-    "exercises": [
-      "three-steps",
-      "count-steps",
-      "own-route"
-    ]
-  },
-  {
-    "id": "while",
-    "title": "Идём до стены с while",
-    "exercises": [
-      "to-wall",
-      "arrived",
-      "own-stop"
-    ]
-  },
-  {
-    "id": "warehouse",
-    "title": "Склад и журнал",
-    "exercises": [
-      "issue",
-      "record",
-      "batch",
-      "own-stock-log"
-    ]
-  },
-  {
-    "id": "deliveries",
-    "title": "Рейсы Робби",
-    "exercises": [
-      "three-trips",
-      "trip-summary",
-      "stop-early",
-      "own-cargo"
-    ]
-  },
-  {
-    "id": "functions",
-    "title": "Выносим повтор в функцию",
-    "exercises": [
-      "repeat",
-      "refactor",
-      "own-mark"
-    ]
-  },
-  {
-    "id": "parameters",
-    "title": "Передаём параметры",
-    "exercises": [
-      "move",
-      "zero",
-      "own-move"
-    ]
-  },
-  {
-    "id": "return",
-    "title": "Возвращаем результат",
-    "exercises": [
-      "remaining",
-      "remaining-report",
-      "own-total"
-    ]
-  },
-  {
-    "id": "check-workshop",
-    "title": "Контроль · Пункт выдачи",
-    "exercises": [
-      "dispatch"
-    ]
-  },
-  {
-    "id": "check-robbie",
-    "title": "Контроль · Доставка",
-    "exercises": [
-      "delivery"
+      "free"
     ]
   }
-]
+}

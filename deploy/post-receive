@@ -12,7 +12,8 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 git --git-dir="$REPO_DIR" archive main | tar -x -C "$TMP_DIR"
 "$PYTHON" -m pip install --disable-pip-version-check -r "$TMP_DIR/requirements.txt"
-"$PYTHON" -m py_compile "$TMP_DIR/server/portal.py"
+"$PYTHON" -m compileall -q "$TMP_DIR/server"
+(cd "$TMP_DIR/server" && "$PYTHON" -c "import portal")
 bash "$TMP_DIR/deploy/build-partials.sh" "$TMP_DIR"
 
 # SQLite backup API создаёт согласованный снимок даже во время работы портала.

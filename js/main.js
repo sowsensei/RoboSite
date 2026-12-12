@@ -7,9 +7,9 @@
       return r.json();
     }).then(function (session) { currentSession = session; return session; });
   }
-  function api(path, body) {
-    return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': currentSession.csrf || '' }, body: JSON.stringify(body) }).then(function (r) {
-      return r.json().then(function (data) { if (!r.ok) throw new Error(data.error || 'Ошибка запроса.'); return data; });
+  function api(path, body, keepalive = false) {
+    return fetch(path, { method: 'POST', keepalive, headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': currentSession.csrf || '' }, body: JSON.stringify(body) }).then(function (r) {
+      return r.json().then(function (data) { if (!r.ok) throw Object.assign(new Error(data.error || 'Ошибка запроса.'), {status:r.status}); return data; });
     });
   }
   window.RoboPortal = { session: getSession, post: api };
@@ -39,7 +39,7 @@
     getSession().then(function (session) {
       if (!account) return;
       if (session.role === 'student') {
-        var avatarNames = ['robot','cat','fox','panda','rocket','star','dragon','owl','alien','tiger'];
+        var avatarNames = Object.keys(session.avatars);
         function showAccountAvatar(avatar) {
           account.textContent = session.user.first + ' ' + session.user.last;
           var icon = document.createElement(avatar === 'uploaded' ? 'img' : 'span');

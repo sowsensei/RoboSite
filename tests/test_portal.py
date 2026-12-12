@@ -1,6 +1,7 @@
 import http.cookiejar
 import json
 import os
+import shutil
 import socket
 import sqlite3
 import subprocess
@@ -178,12 +179,85 @@ class PortalTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'scratch:slides', 'checked':True}, admin['csrf'])
         with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'missing', 'checked':True}, admin['csrf'])
 
+    def test_legacy_drafts_and_student_summary(self):
+        admin = self.login(self.admin_code, True)
+        users = [self.post('/api/admin/create', {
+            'first':'Тест', 'last':name, 'birth':'2016-01-01'
+        }, admin['csrf']) for name in ('Первый', 'Второй')]
+        uid = users[0]['id']
+        key = 'strings:sign'
+        legacy = {'drafts':{key:'old'}, 'completed':[key]}
+        db = sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')
+        with db:
+            db.execute("INSERT INTO progress VALUES(?,?,?,?)", (uid,'python',json.dumps(legacy),0))
+            db.execute("INSERT INTO teacher_progress VALUES(?,?,1,0)", (uid,'py:strings:sign'))
+        db.close()
+        marked = self.post('/api/admin/progress-mark', {
+            'id':uid, 'item':'stage:data', 'checked':True
+        }, admin['csrf'])
+        self.assertEqual(marked['earned'],1)
+        first, second = self.get('/api/admin/users')['users']
+        by_id = {row['id']:row for row in (first,second)}
+        self.assertEqual(by_id[uid]['completed_count'],1)
+        self.assertIsNotNone(by_id[uid]['last_activity'])
+        self.assertEqual(by_id[users[1]['id']]['completed_count'],0)
+        self.assertIsNone(by_id[users[1]['id']]['last_activity'])
+        self.post('/api/logout', {}, admin['csrf'])
+        student = self.login(users[0]['code'])
+        change = {'kind':'python','payload':{'drafts':{key:'new'}}}
+        response = self.post('/api/progress', change, student['csrf'])
+        self.assertEqual(response['conflicts'][key],{'code':'old','version':0})
+        change['versions'] = {key:0}
+        self.post('/api/progress', change, student['csrf'])
+        saved = self.get('/api/progress')['progress']['python']
+        self.assertEqual(saved['drafts'][key],'new')
+        self.assertEqual(saved['completed'],[key])
+
+    def test_draft_conflicts_and_monotonic_progress(self):
+        admin = self.login(self.admin_code, True)
+        user = self.post('/api/admin/create', {'first':'Тест','last':'Версии','birth':'2016-01-01'}, admin['csrf'])
+        self.post('/api/logout', {}, admin['csrf'])
+        student = self.login(user['code'])
+
+        def save(done, drafts, versions=None):
+            return self.post('/api/progress', {
+                'kind':'python', 'payload':{'completed':done,'drafts':drafts},
+                'versions':versions or {}
+            }, student['csrf'])
+
+        a, b = 'strings:sign', 'strings:divider'
+        first = save([a], {a:'one'})
+        self.assertEqual(first['versions'], {a:1})
+        self.assertEqual(save([a], {a:'one'}), first)  # retry after a lost response
+        save([], {})
+        stale = save([b], {a:'stale',b:'other'}, {a:0,b:0})
+        self.assertEqual(stale['conflicts'], {a:{'version':1,'code':'one'}})
+        current = self.get('/api/progress')['progress']['python']
+        self.assertEqual(current['drafts'], {a:'one', b:'other'})
+        self.assertEqual(set(current['completed']), {a,b})
+        self.assertEqual(save([], {a:'chosen'}, {a:1})['versions'], {a:2})
+        self.assertEqual(save([], {a:'old'}, {a:1})['conflicts'][a]['code'], 'chosen')
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            save(['strings:length'], {a:'x'*15001}, {a:2})
+        self.assertEqual(error.exception.code, 400)
+        self.post('/api/logout', {}, student['csrf'])
+        self.login(self.admin_code, True)
+        result = self.get('/api/admin/activity/'+user['id'])
+        self.assertEqual(result['python_lessons'][0]['done'], 2)
+        self.assertEqual(len([e for e in result['events'] if e['kind']=='python']), 2)
+        self.assertEqual(result['tokens']['earned'], 0)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required to check generated course")
+    def test_generated_course_is_current(self):
+        subprocess.run(["node", "scripts/build-course.mjs", "--check"], cwd=ROOT, check=True)
+
     def test_catalog_matches_python_course(self):
         catalog = json.loads((ROOT / 'server/progress-catalog.json').read_text(encoding='utf-8'))
         lessons = json.loads((ROOT / 'server/python-lessons.json').read_text(encoding='utf-8-sig'))
-        groups = next(s['groups'] for s in catalog['sections'] if s['id']=='python')
+        self.assertEqual(next(s['course'] for s in catalog['sections'] if s['id']=='python'), 'python')
+        groups, lessons = lessons['groups'], lessons['lessons']
         self.assertEqual([lesson for group in groups for lesson in group['lesson_ids']], [x['id'] for x in lessons])
-        ids = [item['id'] for section in catalog['sections'] for group in section['groups'] for item in group.get('items', [])]
+        ids = [item['id'] for section in catalog['sections'] for group in section.get('groups', []) for item in group.get('items', [])]
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_existing_python_award_is_migrated(self):
