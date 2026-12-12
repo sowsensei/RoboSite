@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Новый эскиз</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M10 10H54V54H10Z" stroke="#BDD5EE" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+  <path d="M18 29L36 19L46 43H21Z" stroke="#58DC9A" stroke-width="2" fill="#439F76" />
+  <circle cx="18" cy="29" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+  <circle cx="36" cy="19" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+  <circle cx="46" cy="43" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+  <circle cx="21" cy="43" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+</svg>

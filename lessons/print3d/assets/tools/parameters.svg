@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Параметры</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M14 51C26 55 18 9 32 12M14 26H30" stroke="#E6F2FF" stroke-width="3.5" fill="none" />
+  <path d="M33 25Q25 37 33 49M51 25Q59 37 51 49" stroke="#BDD5EE" stroke-width="2.5" fill="none" />
+  <path d="M37 32L46 42M46 32L37 42" stroke="#56B8FF" stroke-width="2.7" fill="none" />
+</svg>

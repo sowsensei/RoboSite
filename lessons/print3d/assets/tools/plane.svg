@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Плоскость</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M7 32L32 17L57 32L32 47Z" stroke="#172633" stroke-width="1.8" fill="#56B8FF" />
+  <path d="M9 32L32 18L55 32L32 46Z" stroke="#BDD5EE" stroke-width="1.8" fill="none" />
+</svg>

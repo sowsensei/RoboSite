@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Соединение</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M8 16H23V28H8Z" stroke="#172633" stroke-width="1.8" fill="#BDD5EE" />
+  <path d="M41 36H56V48H41Z" stroke="#172633" stroke-width="1.8" fill="#56B8FF" />
+  <path d="M16 29V41H26M48 35V23H38" stroke="#BDD5EE" stroke-width="3" fill="none" />
+  <circle cx="32" cy="32" r="8" fill="none" stroke="#56B8FF" stroke-width="3"/>
+  <circle cx="32" cy="32" r="2.5" fill="#E6F2FF" stroke="#172633" stroke-width="2"/>
+</svg>

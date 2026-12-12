@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Выдавливание</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M10 42L32 30L54 42L32 55Z" stroke="#172633" stroke-width="1.8" fill="#839EBC" />
+  <path d="M10 29L32 41L54 29V37L32 49L10 37Z" stroke="#172633" stroke-width="1.8" fill="#217DC6" />
+  <path d="M10 29L32 17L54 29L32 41Z" stroke="#172633" stroke-width="1.8" fill="#56B8FF" />
+  <path d="M32 19V8M26 14L32 8L38 14" stroke="#56B8FF" stroke-width="3.4" fill="none" />
+</svg>

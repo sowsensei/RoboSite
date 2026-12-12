@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Проецировать</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M9 41L32 32L55 41L32 52Z" stroke="#172633" stroke-width="1.8" fill="#839EBC" />
+  <path d="M17 15V41M47 20V43" stroke="#BDD5EE" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+  <path d="M17 15L47 20M17 41L47 43" stroke="#58DC9A" stroke-width="3" fill="none" />
+  <circle cx="17" cy="15" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+  <circle cx="47" cy="20" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+</svg>

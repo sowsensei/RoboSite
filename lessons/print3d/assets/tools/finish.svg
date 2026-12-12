@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Завершить эскиз</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M11 32L26 47L54 15" stroke="#58DC9A" stroke-width="5" fill="none" />
+</svg>

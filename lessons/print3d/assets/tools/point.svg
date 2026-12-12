@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Точка</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M32 9V23M32 41V55M9 32H23M41 32H55" stroke="#839EBC" stroke-width="3" fill="none" />
+  <circle cx="32" cy="32" r="6" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+</svg>

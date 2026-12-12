@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Размер</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M10 15V49M54 15V49" stroke="#BDD5EE" stroke-width="3" fill="none" />
+  <path d="M16 32H48" stroke="#58DC9A" stroke-width="2.5" fill="none" />
+  <path d="M14 32L23 27V37ZM50 32L41 27V37Z" stroke="#58DC9A" stroke-width="1" fill="#58DC9A" />
+</svg>

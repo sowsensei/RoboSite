@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Вращательное соединение</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M9 19L27 25V49L9 43Z" stroke="#172633" stroke-width="1.8" fill="#839EBC" />
+  <path d="M37 25L55 19V43L37 49Z" stroke="#172633" stroke-width="1.8" fill="#56B8FF" />
+  <path d="M32 19V52" stroke="#E6F2FF" stroke-width="4" fill="none" />
+  <path d="M17 14Q32 5 47 14L40 15M47 14L44 8" stroke="#56B8FF" stroke-width="2.8" fill="none" />
+</svg>

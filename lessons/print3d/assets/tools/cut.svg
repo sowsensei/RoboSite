@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Вырезание</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M9 18H29V35H46V52H9Z" stroke="#172633" stroke-width="1.8" fill="#56B8FF" />
+  <path d="M29 36V10H55V36Z" stroke="#FFB764" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+  <path d="M36 23H48" stroke="#FFB764" stroke-width="3" fill="none" />
+</svg>

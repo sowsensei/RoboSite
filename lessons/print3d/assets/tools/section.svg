@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Сечение</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <g transform="translate(0 0)">
+  <path d="M9 26L32 13L55 26L32 39Z" stroke="#172633" stroke-width="1.8" fill="#BDD5EE" />
+  <path d="M9 26L32 39V51L9 38Z" stroke="#172633" stroke-width="1.8" fill="#839EBC" />
+  <path d="M32 39L55 26V38L32 51Z" stroke="#172633" stroke-width="1.8" fill="#537296" />
+  </g>
+  <path d="M16 45V21L44 8V32Z" stroke="#56B8FF" stroke-width="2" fill="#326F98" fill-opacity=".85"/>
+  <path d="M18 42L42 31" stroke="#FFB764" stroke-width="3" fill="none" />
+</svg>

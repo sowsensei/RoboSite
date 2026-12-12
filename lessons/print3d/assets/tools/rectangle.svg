@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Прямоугольник</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M10 16H54V48H10Z" stroke="#58DC9A" stroke-width="2.5" fill="#397C65" />
+  <circle cx="10" cy="16" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+  <circle cx="54" cy="48" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+</svg>

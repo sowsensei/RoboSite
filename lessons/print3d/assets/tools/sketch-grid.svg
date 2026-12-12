@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Прямоугольный массив в эскизе</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M13 14H51V50H13Z" stroke="#839EBC" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+  <rect x="7.5" y="8.5" width="11" height="11" rx="2" fill="#BDD5EE" stroke="#172633" stroke-width="1.7"/>
+  <rect x="26.5" y="8.5" width="11" height="11" rx="2" fill="#58DC9A" stroke="#172633" stroke-width="1.7"/>
+  <rect x="45.5" y="8.5" width="11" height="11" rx="2" fill="#58DC9A" stroke="#172633" stroke-width="1.7"/>
+  <rect x="7.5" y="26.5" width="11" height="11" rx="2" fill="#58DC9A" stroke="#172633" stroke-width="1.7"/>
+  <rect x="26.5" y="26.5" width="11" height="11" rx="2" fill="#58DC9A" stroke="#172633" stroke-width="1.7"/>
+  <rect x="45.5" y="26.5" width="11" height="11" rx="2" fill="#58DC9A" stroke="#172633" stroke-width="1.7"/>
+  <rect x="7.5" y="44.5" width="11" height="11" rx="2" fill="#58DC9A" stroke="#172633" stroke-width="1.7"/>
+  <rect x="26.5" y="44.5" width="11" height="11" rx="2" fill="#58DC9A" stroke="#172633" stroke-width="1.7"/>
+  <rect x="45.5" y="44.5" width="11" height="11" rx="2" fill="#58DC9A" stroke="#172633" stroke-width="1.7"/>
+</svg>

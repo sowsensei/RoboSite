@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Обрезать</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M21 11V53M43 11V53" stroke="#839EBC" stroke-width="3" fill="none" />
+  <path d="M9 32H21M43 32H55" stroke="#58DC9A" stroke-width="3" fill="none" />
+  <path d="M23 32H41" stroke="#FFB764" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+</svg>

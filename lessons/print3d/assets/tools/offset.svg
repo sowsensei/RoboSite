@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Смещение</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M12 52V26Q12 12 26 12H52" stroke="#839EBC" stroke-width="3" fill="none" />
+  <path d="M25 52V31Q25 25 31 25H52" stroke="#58DC9A" stroke-width="3" fill="none" />
+</svg>

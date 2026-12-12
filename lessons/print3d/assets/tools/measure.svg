@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Измерение</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M10 41L41 10L54 23L23 54Z" stroke="#BDD5EE" stroke-width="2.5" fill="#537296" />
+  <path d="M17 35L24 42M24 28L28 32M31 21L38 28M38 14L42 18" stroke="#E6F2FF" stroke-width="2.5" fill="none" />
+</svg>

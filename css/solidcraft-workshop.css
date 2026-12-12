@@ -225,16 +225,5 @@
 .finish-challenge details { border-top: 1px solid #eae2d4; padding: 12px 0; }
 .finish-challenge details details { border: 0; padding: 0 10px; }
 
-.tag-text-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 78px;
-  height: 75px;
-  margin-bottom: 5px;
-  border-radius: 7px;
-  background: #29303e;
-  color: #5ace92;
-  font: bold 50px Georgia, serif;
-}
-.inline-tool .tag-text-icon { margin-bottom: 0; }
+
 .real-example svg { display: block; width: 100%; }

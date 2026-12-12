@@ -12,6 +12,8 @@ from pathlib import Path
 from string import Template
 from urllib.parse import urlsplit
 
+import solidcraft_tools
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "server/solidcraft"
 OUTPUT = ROOT / "lessons/print3d"
@@ -83,7 +85,6 @@ def render(template, lesson):
             "result",
             "reference",
             "application",
-            "route",
             "practice",
             "trouble",
             "resources",
@@ -91,6 +92,7 @@ def render(template, lesson):
     }
     for key in ("intro", "title", "observe", "note"):
         params[key] = escape(lesson[key])
+    params["route"] = solidcraft_tools.route(lesson["route"])
     params["review_message"] = escape(
         lesson.get(
             "review_message", "Всё проверено! Покажи обе работы преподавателю. Только он ставит зачёт."
@@ -133,7 +135,7 @@ def render(template, lesson):
     for url in re.findall(r'(?:src|href)=["\x27](assets/[^"\x27]+)', html):
         if not (OUTPUT / urlsplit(url).path).is_file():
             raise FileNotFoundError(url)
-    return html
+    return solidcraft_tools.expand_tools(html)
 
 
 def main():
@@ -159,13 +161,16 @@ def main():
         raise ValueError("Check SolidCraft page names in progress-catalog.json and server/solidcraft")
     for model in sorted(models):
         mesh(model, args.export)
+    lesson_count = len(pages)
+    pages[OUTPUT / "tools/index.html"] = solidcraft_tools.glossary()
     for page, html in pages.items():
         if args.check:
             if page.read_text(encoding="utf-8") != html:
                 raise ValueError(f"{page}: run scripts/build_solidcraft.py")
         else:
+            page.parent.mkdir(parents=True, exist_ok=True)
             page.write_bytes(html.encode())
-    print(f"SolidCraft: {len(pages)} lessons, {len(models)} previews")
+    print(f"SolidCraft: {lesson_count} lessons, {len(models)} previews, {len(solidcraft_tools.TOOLS)} tools")
 
 
 if __name__ == "__main__":

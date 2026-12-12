@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Зеркало</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M32 7V57" stroke="#E6F2FF" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+  <path d="M26 13L7 48H26Z" stroke="#172633" stroke-width="1.8" fill="#839EBC" />
+  <path d="M38 13L57 48H38Z" stroke="#172633" stroke-width="1.8" fill="#56B8FF" />
+</svg>

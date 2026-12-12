@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Скругление</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M10 21L31 9L44 16L23 28Z" stroke="#172633" stroke-width="1.8" fill="#BDD5EE" />
+  <path d="M10 21L23 28L33 41V55L10 42Z" stroke="#172633" stroke-width="1.8" fill="#839EBC" />
+  <path d="M33 41L54 29V43L33 55Z" stroke="#172633" stroke-width="1.8" fill="#537296" />
+  <path d="M23 28L44 16Q54 21 54 29L33 41Q33 33 23 28Z" stroke="#172633" stroke-width="1.8" fill="#56B8FF" />
+  <path d="M23 28Q33 33 33 41" stroke="#172633" stroke-width="2" fill="none" />
+</svg>

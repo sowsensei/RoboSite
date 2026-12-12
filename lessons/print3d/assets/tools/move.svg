@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Переместить или копировать</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M32 9V55M9 32H55M26 15L32 9L38 15M26 49L32 55L38 49M15 26L9 32L15 38M49 26L55 32L49 38" stroke="#56B8FF" stroke-width="3.2" fill="none" />
+</svg>

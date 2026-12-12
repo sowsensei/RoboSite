@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Отверстие</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <g transform="translate(0 0)">
+  <path d="M9 26L32 13L55 26L32 39Z" stroke="#172633" stroke-width="1.8" fill="#BDD5EE" />
+  <path d="M9 26L32 39V51L9 38Z" stroke="#172633" stroke-width="1.8" fill="#839EBC" />
+  <path d="M32 39L55 26V38L32 51Z" stroke="#172633" stroke-width="1.8" fill="#537296" />
+  </g>
+  <ellipse cx="32" cy="26" rx="10" ry="5.8" fill="#215884" stroke="#152639" stroke-width="2"/>
+  <path d="M24 28Q32 22 40 28" stroke="#56B8FF" stroke-width="2" fill="none" />
+</svg>

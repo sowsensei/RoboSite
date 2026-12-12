@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Сохранить</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M12 11H44L53 20V53H12Z" stroke="#BDD5EE" stroke-width="2.6" fill="#537296" />
+  <path d="M20 11H40V26H20Z" stroke="#172633" stroke-width="1.8" fill="#E6F2FF" />
+  <path d="M20 52V34H45V52Z" stroke="#172633" stroke-width="1.8" fill="#56B8FF" />
+  <path d="M35 15V22" stroke="#172633" stroke-width="3" fill="none" />
+</svg>

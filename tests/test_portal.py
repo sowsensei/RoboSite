@@ -262,8 +262,16 @@ class PortalTest(unittest.TestCase):
 
     def test_solidcraft_generated_lessons(self):
         subprocess.run([sys.executable, "scripts/build_solidcraft.py", "--check"], cwd=ROOT, check=True)
+        glossary = (ROOT/"lessons/print3d/tools/index.html").read_text(encoding="utf-8")
+        tools = json.loads((ROOT/"server/solidcraft/tools/catalog.json").read_text(encoding="utf-8"))
+        for key in tools:
+            self.assertEqual(glossary.count(f'src="/lessons/print3d/assets/tools/{key}.svg"'), 1)
         for page in (ROOT/"lessons/print3d").glob("*.html"):
             html = page.read_text(encoding="utf-8")
+            self.assertIn('href="tools/"', html)
+            self.assertIn('class="tool-route"', html)
+            self.assertIn('class="inline-tool"', html)
+            self.assertNotIn('[[tool:', html)
             self.assertIn('src="/js/solidcraft/workshop.js"', html)
             self.assertIn('class="part-view"', html)
             self.assertIn('id="review"', html)

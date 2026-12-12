@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <title>Скругление в эскизе</title>
+  <rect width="64" height="64" rx="9" fill="#29303e"/>
+  <path d="M12 53V12H53" stroke="#839EBC" stroke-width="2.5" fill="none" />
+  <path d="M12 53V34Q12 12 34 12H53" stroke="#58DC9A" stroke-width="3" fill="none" />
+  <circle cx="12" cy="34" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+  <circle cx="34" cy="12" r="3.8" fill="#58DC9A" stroke="#172633" stroke-width="2"/>
+</svg>
