@@ -51,25 +51,23 @@ def mark_progress(db, uid, data):
         {"id": item["id"], "tokens": item["tokens"]} if item.get("tokens") else None
     )
     if reward:
-        required = (
-            [item] if group.get("lesson_ids") else (group["items"] if group.get("reward") else [item])
-        )
-        completed = all(
-            bool(
-                (
-                    db.execute(
-                        "SELECT checked FROM teacher_progress WHERE user_id=? AND item=?", (uid, x["id"])
-                    ).fetchone()
-                    or [0]
-                )[0]
-            )
-            for x in required
-        )
+        completed = checked
+        if group.get("items") and group.get("reward") and checked:
+            confirmed = {
+                r[0]
+                for r in db.execute(
+                    "SELECT item FROM teacher_progress WHERE user_id=? AND checked=1", (uid,)
+                )
+            }
+            completed = all(task["id"] in confirmed for task in group["items"])
         source = reward["id"]
         existing = db.execute(
             "SELECT COALESCE(SUM(amount),0) FROM token_ledger WHERE user_id=? AND source IN (?,?)",
             (uid, source, "adjust:" + source),
         ).fetchone()[0]
+        # Adding new lessons must not withdraw a previously earned group award.
+        if existing and not completed and (checked or not changed):
+            return existing
         delta = (reward["tokens"] if completed else 0) - existing
         if delta:
             reason = (
@@ -82,6 +80,8 @@ def mark_progress(db, uid, data):
                 "INSERT INTO token_ledger(user_id,amount,reason,source,created) VALUES(?,?,?,?,?)",
                 (uid, delta, reason, "adjust:" + source, int(time.time())),
             )
+        return existing + delta
+    return 0
 
 
 def grant_extra(db, uid, data):

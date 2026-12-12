@@ -122,8 +122,8 @@ def admin(handler, db, path, data):
     if not row:
         return handler.reply(404, {"error": "Ученик не найден."})
     if path == "/api/admin/progress-mark":
-        mark_progress(db, uid, data)
-        return handler.reply(200, {"ok": True, **totals_for(db, uid)})
+        credited = mark_progress(db, uid, data)
+        return handler.reply(200, {"ok": True, "credited": credited, **totals_for(db, uid)})
     if path == "/api/admin/typing-status":
         result_id = data.get("result_id")
         if type(result_id) is not int:

@@ -86,11 +86,6 @@ export function initProfile(session) {
         '<h3>Старт</h3><p>Клавиатура, координаты и логика</p><p class="profile-muted">Можно проходить в любом порядке. Прогресс пока не сохраняется.</p><a href="/lessons/start/">Открыть задания →</a>';
       target.append(intro);
       renderProgress(target, data.teacher_progress.sections);
-      var printing = document.createElement("article");
-      printing.className = "profile-track";
-      printing.innerHTML =
-        '<h3>3D-печать</h3><p class="profile-muted">Раздел в разработке.</p><a href="/lessons/print3d/">Подробнее →</a>';
-      target.append(printing);
       if (!data.typing_results.length) {
         var typing = document.createElement("article");
         typing.className = "profile-track";

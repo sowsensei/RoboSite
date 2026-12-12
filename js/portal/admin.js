@@ -9,8 +9,10 @@ async function showActivity(user) {
   if (!$("activity-dialog").open) $("activity-dialog").showModal();
   var tokens = document.createElement("p");
   tokens.textContent = "Заработано токенов: " + data.tokens.earned;
-  list.append(tokens);
-  var extra = button("Начислить за соревнование или другое достижение", function () {
+  const balance = document.createElement("div");
+  balance.className = "progress-balance";
+  list.append(balance);
+  var extra = button("+ Начислить токены", function () {
     tokenUser = user;
     $("activity-dialog").close();
     $("tokens-form").reset();
@@ -18,7 +20,7 @@ async function showActivity(user) {
     $("tokens-title").textContent = "Дополнительные токены: " + user.first + " " + user.last;
     $("tokens-dialog").showModal();
   });
-  list.append(extra);
+  balance.append(tokens, extra);
   renderProgress(list, data.teacher_progress.sections, async (item, checked) => {
     const inputs = list.querySelectorAll("input");
     inputs.forEach(input => input.disabled = true);
@@ -26,6 +28,7 @@ async function showActivity(user) {
       const result = await portal.post("/api/admin/progress-mark", { id: user.id, item, checked });
       tokens.textContent = "Заработано токенов: " + result.earned;
       await loadUsers().catch((error) => alert(error.message));
+      return result.credited;
     } finally {
       inputs.forEach(input => input.disabled = false);
     }

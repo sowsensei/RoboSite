@@ -157,7 +157,8 @@ class PortalTest(unittest.TestCase):
         self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'stage:data', 'checked':True}, admin['csrf'])
         self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'stage:data', 'checked':True}, admin['csrf'])
         summary = self.get('/api/admin/users')['users'][0]
-        self.assertEqual((summary['completed_count'], summary['total_count']), (1, 12))
+        self.assertEqual(summary['completed_count'], 1)
+        self.assertEqual(summary['total_count'], sum(len(g.get('items', [None])) for section in activity['teacher_progress']['sections'] for g in section['groups']))
         self.assertIn('Работа с данными', summary['last_activity']['detail'])
         events = self.get('/api/admin/activity/' + student['id'])['events']
         self.assertEqual(sum('Преподаватель подтвердил: Python' in e['detail'] for e in events), 1)
@@ -178,6 +179,69 @@ class PortalTest(unittest.TestCase):
         self.assertEqual(self.get('/api/leaderboard')['tokens'][0]['earned'], 7)
         with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'scratch:slides', 'checked':True}, admin['csrf'])
         with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'missing', 'checked':True}, admin['csrf'])
+
+    def test_solidcraft_rewards_and_visibility(self):
+        path = '/api/courses/solidcraft'
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.get(path)
+        self.assertEqual(error.exception.code, 401)
+        admin = self.login(self.admin_code, True)
+        def create(name):
+            return self.post('/api/admin/create', {
+                'first':'Тест', 'last':name, 'birth':'2016-01-01'
+            }, admin['csrf'])
+        student, other = create('Первый'), create('Второй')
+        def mark(item, checked=True):
+            return self.post('/api/admin/progress-mark', {
+                'id':student['id'], 'item':item['id'], 'checked':checked
+            }, admin['csrf'])['earned']
+
+        course = self.get(path)
+        self.assertEqual([g['id'] for g in course['groups']], ['tools','assemblies','project'])
+        for earned,group in enumerate(course['groups']):
+            self.assertEqual(group['reward']['tokens'], 1)
+            for item in group['items'][:-1]:
+                self.assertEqual(mark(item), earned)
+            last = group['items'][-1]
+            self.assertEqual(mark(last), earned + 1)
+            self.assertEqual(mark(last), earned + 1)
+            self.assertEqual(mark(last, False), earned)
+            self.assertEqual(mark(last, False), earned)
+            self.assertEqual(mark(last), earned + 1)
+
+        self.post('/api/logout', {}, admin['csrf'])
+        session = self.login(student['code'])
+        result = self.get('/api/my-results')
+        self.assertEqual(result['tokens']['earned'], 3)
+        student_course = self.get(path)
+        self.assertEqual(student_course, next(s for s in result['teacher_progress']['sections'] if s['id']=='solidcraft'))
+        for group in student_course['groups']:
+            self.assertEqual(group['reward']['credited'], 1)
+            self.assertTrue(all(item['checked'] for item in group['items']))
+        self.post('/api/logout', {}, session['csrf'])
+        self.login(other['code'])
+        self.assertEqual(self.get(path), course)
+
+    def test_solidcraft_pages_match_catalog(self):
+        catalog = json.loads((ROOT/'server/progress-catalog.json').read_text(encoding='utf-8'))
+        course = next(s for s in catalog['sections'] if s['id']=='solidcraft')
+        folder = ROOT/course['path'].strip('/')
+        pages = []
+        for group in course['groups']:
+            self.assertTrue(group['items'])
+            for item in group['items']:
+                self.assertNotIn('tokens',item)
+                self.assertTrue(item['id'].startswith('solidcraft:'))
+                if 'page' in item:
+                    self.assertTrue(item['skill'])
+                    pages.append(item['page'])
+        self.assertEqual(pages[0], 'index.html')
+        self.assertCountEqual(pages, [p.name for p in folder.glob('*.html')])
+        for page in pages:
+            html = (folder/page).read_text(encoding='utf-8')
+            for marker in ('class="model-nav"', 'class="lesson-label"', 'class="lesson-pager"',
+                           'src="/js/solidcraft-course.js"', 'id="lesson"'):
+                self.assertEqual(html.count(marker), 1, (page,marker))
 
     def test_legacy_drafts_and_student_summary(self):
         admin = self.login(self.admin_code, True)

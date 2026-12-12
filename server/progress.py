@@ -82,11 +82,15 @@ def save_progress(db, uid, data):
     return response
 
 
-def teacher_items(db, uid):
-    checks = {
+def checked_items(db, uid):
+    return {
         r["item"]: bool(r["checked"])
         for r in db.execute("SELECT item,checked FROM teacher_progress WHERE user_id=?", (uid,))
     }
+
+
+def teacher_items(db, uid):
+    checks = checked_items(db, uid)
     row = db.execute("SELECT payload FROM progress WHERE user_id=? AND kind='python'", (uid,)).fetchone()
     completed = completed_keys(json.loads(row[0])) if row else set()
     paid = credits(db, uid)
@@ -105,14 +109,28 @@ def teacher_items(db, uid):
         }
     catalog = deepcopy(CATALOG)
     for section in catalog["sections"]:
-        for group in section["groups"]:
-            for item in group.get("items", []):
-                item["checked"] = checks.get(item["id"], False)
-            if "mark_id" in group:
-                group["lessons"] = [lessons[key] for key in group["lesson_ids"]]
-                group["completed"] = all(lesson["completed"] for lesson in group["lessons"])
-                group["checked"] = checks.get(group["mark_id"], False)
-            if group.get("reward"):
-                reward = group["reward"]
-                reward["credited"] = paid.get(reward["id"], 0)
+        populate_section(section, checks, paid, lessons)
     return catalog
+
+
+def manual_course(db, uid, course_id):
+    section = next((s for s in CATALOG["sections"] if s.get("path") and s["id"] == course_id), None)
+    if not section:
+        return None
+    result = deepcopy(section)
+    checks = checked_items(db, uid) if uid else {}
+    populate_section(result, checks, credits(db, uid) if uid else {}, {})
+    return result
+
+
+def populate_section(section, checks, paid, lessons):
+    for group in section["groups"]:
+        for item in group.get("items", []):
+            item["checked"] = checks.get(item["id"], False)
+        if "mark_id" in group:
+            group["lessons"] = [lessons[key] for key in group["lesson_ids"]]
+            group["completed"] = all(lesson["completed"] for lesson in group["lessons"])
+            group["checked"] = checks.get(group["mark_id"], False)
+        if group.get("reward"):
+            reward = group["reward"]
+            reward["credited"] = paid.get(reward["id"], 0)

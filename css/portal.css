@@ -28,3 +28,50 @@
   .portal-dialog { padding: 14px; }
   .portal-card { padding: 16px; }
 }
+
+.group-award { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--sand-400); border-radius: 12px; }
+.group-summary { cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
+.group-summary .achievement-token { margin-left: 6px; vertical-align: middle; }
+.group-summary.is-credited { color: #176345; }
+.group-award p { margin: 8px 0; }
+.group-award a, .course-open { color: #00647d; }
+.group-award .achievement-label-row { flex-wrap: wrap; }
+.group-award .teacher-check .achievement-label-row { flex-wrap: nowrap; }
+
+/* Teacher progress: tabs count confirmations, headings count tokens. */
+.progress-balance { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.progress-balance p { margin: 0; font-weight: 700; }
+.progress-balance button { font-size: .88rem; }
+.progress-tabs {
+  position: sticky; top: -1px; z-index: 1;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  gap: 8px; padding: 14px 0 10px; background: white; border-bottom: 1px solid var(--sand-400);
+}
+.progress-tabs .progress-tab {
+  display: grid; gap: 3px; align-content: center; width: 100%; padding: 8px 4px;
+  color: #584432; background: #fffaf1; border: 2px solid #e6d8c3;
+  font-size: .9rem; line-height: 1.25; text-align: center;
+}
+.progress-tabs .tab-count { font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.progress-tabs .progress-tab:hover { border-color: #976731; }
+.progress-tabs .progress-tab[aria-selected="true"] { background: #ffe3b5; border-color: #754416; color: #4a2d0c; }
+.progress-tabs .progress-tab.is-complete { background: #def4e7; color: #165737; border-color: #7bc79c; }
+.progress-tabs .progress-tab.is-complete[aria-selected="true"] { background: #176345; border-color: #104933; color: white; }
+.progress-tabs .progress-tab[aria-selected="true"] { box-shadow: 0 3px 0 var(--ink); }
+#activity-dialog .achievement-heading { margin-top: 8px; }
+#activity-dialog [role="tabpanel"] :is(input,summary) { scroll-margin-top: 155px; }
+@media (max-width: 580px) {
+  .progress-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .progress-tabs .progress-tab { padding: 6px 4px; display: flex; align-items: center; justify-content: space-evenly; flex-wrap: wrap; min-height: 44px; }
+}
+@media (max-height: 460px) { .progress-tabs { position: static; } }
+
+/* Keep the tab bar in place when switching between short and long courses. */
+#activity-dialog { margin-block: 5vh auto; }
+#activity-dialog .lesson-grid { margin: 6px 0; }
+#activity-dialog .portal-stage-card .lesson-breakdown { margin: 0; padding: 4px 8px; }
+@media (min-width: 600px) {
+  #activity-dialog .portal-stage-card { display: grid; grid-template-columns: 3fr 2fr; align-items: start; gap: 8px; }
+  #activity-dialog .lesson-breakdown[open] { grid-column: 1 / -1; }
+  #activity-dialog .portal-stage-card:has(details[open]) .teacher-check { grid-column: 1 / -1; }
+}

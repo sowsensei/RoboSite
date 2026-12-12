@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 from auth import admin_hash, digest, login
 from database import DATA, ROOT, connect, initialise
 from leaderboard import leaderboard
-from progress import save_progress, teacher_items
+from progress import manual_course, save_progress, teacher_items
 from rewards import totals_for
 from students import AVATARS, admin, list_students, public_user, update_profile
 from typing_challenge import handle_typing
@@ -114,6 +114,13 @@ class Handler(BaseHTTPRequestHandler):
                         db.execute("SELECT * FROM users WHERE id=?", (session["user_id"],)).fetchone()
                     )
                 return self.reply(200, result)
+            if path.startswith("/api/courses/"):
+                if not session:
+                    return self.reply(401, {"error": "Войдите в профиль."})
+                course = manual_course(db, session["user_id"], path.removeprefix("/api/courses/"))
+                if not course:
+                    return self.reply(404, {"error": "Курс не найден."})
+                return self.reply(200, course)
             if path == "/api/leaderboard":
                 return leaderboard(self, db)
             if path == "/api/admin/users":

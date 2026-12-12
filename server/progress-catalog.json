@@ -66,6 +66,106 @@
           "reward": null
         }
       ]
+    },
+    {
+      "id": "solidcraft",
+      "title": "SolidCraft · 3D-моделирование",
+      "tab_title": "SolidCraft",
+      "path": "/lessons/print3d/",
+      "groups": [
+        {
+          "id": "tools",
+          "title": "Знакомство с инструментами",
+          "reward": {
+            "id": "solidcraft:section:tools",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "solidcraft:plate",
+              "title": "Первая пластина",
+              "page": "index.html",
+              "skill": "Эскиз и выдавливание"
+            },
+            {
+              "id": "solidcraft:spacer",
+              "title": "Проставка с отверстием",
+              "page": "spacer.html",
+              "skill": "Окружность и отверстие"
+            },
+            {
+              "id": "solidcraft:bracket",
+              "title": "L-образный кронштейн",
+              "page": "bracket.html",
+              "skill": "Линии и замкнутый контур"
+            },
+            {
+              "id": "solidcraft:rounding",
+              "title": "Скругления и фаска",
+              "page": "rounding.html",
+              "skill": "Обработка краёв"
+            },
+            {
+              "id": "solidcraft:flange",
+              "title": "Фланец с отверстиями",
+              "page": "flange.html",
+              "skill": "Круговой массив"
+            },
+            {
+              "id": "solidcraft:vase",
+              "title": "Ваза: вращение профиля",
+              "page": "vase.html",
+              "skill": "Профиль и ось вращения"
+            },
+            {
+              "id": "solidcraft:box",
+              "title": "Небольшая коробка",
+              "page": "box.html",
+              "skill": "Оболочка и толщина стенок"
+            }
+          ]
+        },
+        {
+          "id": "assemblies",
+          "title": "Составные модели",
+          "reward": {
+            "id": "solidcraft:section:assemblies",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "solidcraft:lid",
+              "title": "Коробка с крышкой"
+            },
+            {
+              "id": "solidcraft:hinge",
+              "title": "Простой шарнир"
+            }
+          ]
+        },
+        {
+          "id": "project",
+          "title": "Свой проект",
+          "reward": {
+            "id": "solidcraft:section:project",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "solidcraft:plan",
+              "title": "Идея и план"
+            },
+            {
+              "id": "solidcraft:build",
+              "title": "Самостоятельная работа"
+            },
+            {
+              "id": "solidcraft:present",
+              "title": "Проверка и презентация"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
