@@ -1,0 +1,164 @@
+"""Generate the SolidCraft lessons. Only --export requires SolidCraft CLI."""
+
+import argparse
+import hashlib
+import json
+import re
+import struct
+import subprocess
+import tempfile
+from html import escape
+from pathlib import Path
+from string import Template
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "server/solidcraft"
+OUTPUT = ROOT / "lessons/print3d"
+ASSETS = OUTPUT / "assets"
+
+
+def mesh(name, export):
+    if not re.fullmatch(r"[a-z0-9-]+", name):
+        raise ValueError(name)
+    project = ASSETS / (name + ".sc")
+    dest = project.with_suffix(".stl")
+    stamp = b"RoboSite " + hashlib.sha256(project.read_bytes()).hexdigest().encode()
+    if export:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "preview.stl"
+            result = subprocess.run(
+                ["solidcraft-cli", "run", "--in", str(project), "--out", str(path), "--chord", "0.04"],
+                check=True,
+                stdout=subprocess.PIPE,
+            )
+            bodies = json.loads(result.stdout)["bodies"]
+            if not bodies or any(b["volume_mm3"] <= 0 for b in bodies):
+                raise ValueError(project)
+            data = path.read_bytes()
+            # Binary STL reserves an 80-byte comment before the triangle count.
+            dest.write_bytes(stamp.ljust(80, b" ") + data[80:])
+    data = dest.read_bytes()
+    if (
+        not data.startswith(stamp)
+        or len(data) <= 84
+        or len(data) != 84 + 50 * struct.unpack_from("<I", data, 80)[0]
+    ):
+        raise ValueError(f"{dest}: run scripts/build_solidcraft.py --export")
+
+
+def diagnosis(task):
+    if not task:
+        return ""
+    if len(task["drawings"]) != 2 or task["correct"] not in ("А", "Б"):
+        raise ValueError(task["question"])
+    options = "".join(
+        f'<button type="button" data-correct="{str(label == task["correct"]).lower()}" '
+        f'data-feedback="{escape(task["feedback"] if label == task["correct"] else "Посмотри внимательнее и попробуй ещё раз.")}">'
+        f'<svg viewBox="0 0 160 108" aria-hidden="true">{drawing}</svg>Схема {label}</button>'
+        for label, drawing in zip("АБ", task["drawings"])
+    )
+    return (
+        f'<section class="model-card workshop-question workshop-diagnosis">'
+        f'<span class="eyebrow">Найди ошибку · схемы не в масштабе</span>'
+        f'<h3>{escape(task["question"])}</h3><div class="workshop-answers">{options}</div>'
+        '<p role="status" hidden></p></section>'
+    )
+
+
+def render(template, lesson):
+    quiz = lesson["quiz"]
+    answers = quiz["answers"]
+    if (
+        len(answers) < 2
+        or sum(a["correct"] for a in answers) != 1
+        or not lesson["checks"]
+        or not lesson["steps"]
+    ):
+        raise ValueError(lesson["title"])
+    params = {
+        k: lesson[k]
+        for k in (
+            "model",
+            "result",
+            "reference",
+            "application",
+            "route",
+            "practice",
+            "trouble",
+            "resources",
+        )
+    }
+    for key in ("intro", "title", "observe", "note"):
+        params[key] = escape(lesson[key])
+    params["yaw"] = int(lesson.get("yaw", 32))
+    params["diagnosis"] = diagnosis(lesson.get("diagnosis"))
+    params["question"] = escape(quiz["question"])
+    params["chips"] = "".join(f"<span>{escape(t)}</span>" for t in lesson["chips"])
+    params["before"] = (
+        f'<section class="model-card">{lesson["before"]}</section>' if lesson["before"] else ""
+    )
+    params["choices"] = "".join(
+        f'<button type="button" data-correct="{str(a["correct"]).lower()}" data-feedback="{escape(a["feedback"])}">{escape(a["text"])}</button>'
+        for a in answers
+    )
+    params["checks"] = "\n".join(
+        f'<label><input type="checkbox" autocomplete="off"><span>{escape(t)}</span></label>'
+        for t in lesson["checks"]
+    )
+    params["steps"] = "\n".join(
+        f'<section class="model-card step" id="step-{i}"><span class="step-number">{i:02}</span><div><h3>{escape(step["title"])}</h3>{step["html"]}</div></section>'
+        for i, step in enumerate(lesson["steps"], 1)
+    )
+    params["compare"] = params["compare_button"] = ""
+    if lesson.get("compare"):
+        params["compare"] = f'data-compare="assets/{lesson["compare"]}.stl"'
+        params["compare_button"] = (
+            '<button type="button" data-view="compare" aria-pressed="false">До обработки</button>'
+        )
+    html = (
+        "\n".join(
+            line.rstrip() for line in template.substitute(params, source=lesson["source"]).splitlines()
+        )
+        + "\n"
+    )
+    for url in re.findall(r'(?:src|href)=["\x27](assets/[^"\x27]+)', html):
+        if not (OUTPUT / urlsplit(url).path).is_file():
+            raise FileNotFoundError(url)
+    return html
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--export", action="store_true")
+    args = parser.parse_args()
+    template = Template((SOURCE / "template.html.in").read_text(encoding="utf-8"))
+    pages = {}
+    models = set()
+    for path in sorted(SOURCE.glob("*.json")):
+        lesson = json.loads(path.read_text(encoding="utf-8"))
+        lesson["source"] = path.name
+        models.add(lesson["model"])
+        if lesson.get("compare"):
+            models.add(lesson["compare"])
+        pages[OUTPUT / (path.stem + ".html")] = render(template, lesson)
+    catalog = json.loads((ROOT / "server/progress-catalog.json").read_text(encoding="utf-8"))
+    course = next(s for s in catalog["sections"] if s["id"] == "solidcraft")
+    expected = [item["page"] for g in course["groups"] for item in g["items"] if "page" in item]
+    if sorted(expected) != sorted(page.name for page in pages):
+        raise ValueError("Check SolidCraft page names in progress-catalog.json and server/solidcraft")
+    for model in sorted(models):
+        mesh(model, args.export)
+    for page, html in pages.items():
+        if args.check:
+            if page.read_text(encoding="utf-8") != html:
+                raise ValueError(f"{page}: run scripts/build_solidcraft.py")
+        else:
+            page.write_bytes(html.encode())
+    print(f"SolidCraft: {len(pages)} lessons, {len(models)} previews")
+
+
+if __name__ == "__main__":
+    main()

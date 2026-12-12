@@ -16,6 +16,17 @@ function render(course) {
   if (active < 0) throw new Error("Урок отсутствует в каталоге");
   nav.querySelector("p").textContent =
     "Покажи работы преподавателю. За все работы раздела ты получишь награду.";
+  const toggle = node("button", "Все уроки");
+  toggle.className = "model-nav-toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  nav.classList.add("is-folded");
+  nav.querySelector("h2").after(toggle);
+  toggle.onclick = () => {
+    const folded = nav.classList.toggle("is-folded");
+    toggle.setAttribute("aria-expanded", String(!folded));
+    toggle.textContent = folded ? "Все уроки" : "Свернуть";
+  };
   let order = 0;
   course.groups.forEach((group, index) => {
     const section = node("section");

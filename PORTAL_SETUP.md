@@ -81,7 +81,9 @@ AllowOverride и не заменяет проверку настройки Apach
 
 ### Как менять курсы
 
-- Для SolidCraft используйте раздел `solidcraft` в `server/progress-catalog.json`.
+- Для SolidCraft см. [план развития](lessons/print3d/SOLIDCRAFT_PLAN.md)
+  и [сборку из общего шаблона](lessons/print3d/COURSE-NOTES.md#исходники-и-сборка).
+  Для прогресса используйте раздел `solidcraft` в `server/progress-catalog.json`.
   [Пример добавления урока с прогрессом](lessons/print3d/COURSE-NOTES.md#как-добавить-урок-с-прогрессом).
   Преподаватель подтверждает каждую работу. По одному токену даётся за все
   работы разделов «Знакомство с инструментами», «Составные модели» и «Свой проект».

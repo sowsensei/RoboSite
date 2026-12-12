@@ -222,6 +222,17 @@ class PortalTest(unittest.TestCase):
         self.login(other['code'])
         self.assertEqual(self.get(path), course)
 
+    def test_solidcraft_generated_lessons(self):
+        subprocess.run([sys.executable, "scripts/build_solidcraft.py", "--check"], cwd=ROOT, check=True)
+        for page in (ROOT/"lessons/print3d").glob("*.html"):
+            html = page.read_text(encoding="utf-8")
+            self.assertIn('src="/js/solidcraft/workshop.js"', html)
+            self.assertIn('class="part-view"', html)
+            self.assertIn('id="review"', html)
+            self.assertIn('id="practice"', html)
+            self.assertIn('data-correct="true"', html)
+            self.assertIn('data-correct="false"', html)
+
     def test_solidcraft_pages_match_catalog(self):
         catalog = json.loads((ROOT/'server/progress-catalog.json').read_text(encoding='utf-8'))
         course = next(s for s in catalog['sections'] if s['id']=='solidcraft')
