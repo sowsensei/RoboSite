@@ -25,7 +25,7 @@ export async function readMesh(url) {
     for (let j = 0; j < 3; j++) triangles[i + j] -= (low[j] + high[j]) / 2;
     radius = Math.max(radius, Math.hypot(triangles[i], triangles[i + 1], triangles[i + 2]));
   }
-  return { triangles, radius };
+  return { triangles, radius, top: (high[2]-low[2])/2 };
 }
 
 export function renderer(canvas) {
@@ -67,9 +67,11 @@ export function renderer(canvas) {
       const light = Math.max(0, -0.46 * nx + 0.78 * ny + 0.42 * nz);
       const rim = Math.pow(1 - Math.min(1, nz), 3);
       const shine = Math.pow(Math.max(0, -0.27 * nx + 0.46 * ny + 0.84 * nz), 24);
-      const red = 166 + 90 * light + 18 * rim;
-      const green = 67 + 93 * light + 24 * rim + 24 * shine;
-      const blue = 19 + 49 * light + 32 * rim + 45 * shine;
+      // Highlight the raised faces in the preview, including when viewed straight down.
+      const accent = mesh.relief && Math.min(data[i+5],data[i+8],data[i+11]) > mesh.top - mesh.relief + 0.001;
+      const red = accent ? 30 + light * 20 : 166 + 90 * light + 18 * rim;
+      const green = accent ? 46 + light * 24 : 67 + 93 * light + 24 * rim + 24 * shine;
+      const blue = accent ? 58 + light * 28 : 19 + 49 * light + 32 * rim + 45 * shine;
       const [x0, y0, z0, x1, y1, z1, x2, y2, z2] = coords;
       const ux = x1 - x0,
         uy = y1 - y0,

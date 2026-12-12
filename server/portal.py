@@ -27,6 +27,7 @@ PROTECTED = (
     "/lessons/python/",
     "/lessons/lego/",
     "/lessons/print3d/",
+    "/lessons/printing/",
     "/content/",
     "/js/python/",
     "/assets/video/",

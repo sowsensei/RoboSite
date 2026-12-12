@@ -22,7 +22,7 @@ function review(block) {
     const done = inputs.filter((input) => input.checked).length;
     status.textContent =
       done === inputs.length
-        ? "Всё проверено! Покажи обе работы преподавателю. Только он ставит зачёт."
+        ? block.dataset.message
         : "Проверено " + done + " из " + inputs.length + ". Зачёт ставит преподаватель.";
     block.classList.toggle("ready", done === inputs.length);
   });
@@ -32,12 +32,14 @@ async function viewer(root) {
   const canvas = root.querySelector("canvas");
   const reference = document.querySelector(".part-reference");
   const model = await readMesh(root.dataset.mesh);
+  model.relief = Number(root.dataset.relief || 0);
   const draw = renderer(canvas);
   let current = model,
     before;
   const startYaw = (Number(root.dataset.yaw || 32) * Math.PI) / 180;
+  const startElevation = root.dataset.elevation ? Number(root.dataset.elevation) * Math.PI / 180 : 0.59;
   let yaw = startYaw,
-    elevation = 0.59,
+    elevation = startElevation,
     zoom = 1,
     panX = 0,
     panY = 0;
@@ -124,7 +126,7 @@ async function viewer(root) {
       }
     } else {
       yaw = view === "home" ? startYaw : view === "side" ? Math.PI / 2 : 0;
-      elevation = { top: Math.PI / 2, bottom: -Math.PI / 2, side: 0, home: 0.59 }[view];
+      elevation = { top: Math.PI / 2, bottom: -Math.PI / 2, side: 0, home: startElevation }[view];
       zoom = 1;
       panX = panY = 0;
       root.querySelector("[data-view=pan]").setAttribute("aria-pressed", "false");

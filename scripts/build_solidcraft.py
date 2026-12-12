@@ -91,6 +91,14 @@ def render(template, lesson):
     }
     for key in ("intro", "title", "observe", "note"):
         params[key] = escape(lesson[key])
+    params["review_message"] = escape(
+        lesson.get(
+            "review_message", "Всё проверено! Покажи обе работы преподавателю. Только он ставит зачёт."
+        )
+    )
+    params["view_options"] = ""
+    if "relief" in lesson:
+        params["view_options"] = f'data-relief="{float(lesson["relief"])}" data-elevation="60"'
     params["yaw"] = int(lesson.get("yaw", 32))
     params["diagnosis"] = diagnosis(lesson.get("diagnosis"))
     params["question"] = escape(quiz["question"])

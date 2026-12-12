@@ -18,7 +18,7 @@
   <div class="model-layout">
     <nav class="model-nav" aria-label="Программа курса">
       <h2>Маршрут курса</h2><p>Загружаем уроки…</p>
-      <a class="resources-link" href="index.html#resources">Материалы о 3D-печати ↗</a>
+      <a class="resources-link" href="/lessons/printing/">Материалы о 3D-печати ↗</a>
     </nav>
     <article class="model-lesson" id="lesson">
       <div class="lesson-intro"><span class="lesson-label">SolidCraft</span><h2>$title</h2><p>$intro</p><div class="chips">$chips</div></div>
@@ -30,7 +30,7 @@
           <a class="download-project" href="assets/$model.sc" download>↓ Скачать модель .sc</a>
         </div>
         $result
-        <div class="part-view" data-mesh="assets/$model.stl" data-yaw="$yaw" $compare hidden>
+        <div class="part-view" $view_options data-mesh="assets/$model.stl" data-yaw="$yaw" $compare hidden>
           <div class="part-stage">
             <span class="part-caption">Готовая деталь</span>
             <canvas tabindex="0" aria-label="Объёмная модель. Стрелки поворачивают деталь, плюс и минус меняют масштаб."></canvas>
@@ -59,7 +59,7 @@
       $steps
       $diagnosis
       <section class="practice-card" id="practice"><span class="eyebrow">Твоя очередь</span><h3>Попробуй самостоятельно</h3>$practice</section>
-      <section class="model-card workshop-review" id="review">
+      <section class="model-card workshop-review" id="review" data-message="$review_message">
         <span class="eyebrow">Самопроверка</span><h3>Что показать преподавателю</h3>
         $checks
         <p role="status">Отметь, что уже проверено. Зачёт ставит преподаватель.</p>

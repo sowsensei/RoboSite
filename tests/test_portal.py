@@ -222,6 +222,44 @@ class PortalTest(unittest.TestCase):
         self.login(other['code'])
         self.assertEqual(self.get(path), course)
 
+    def test_tag_preserves_previous_award(self):
+        admin = self.login(self.admin_code, True)
+        uid = self.post('/api/admin/create', {
+            'first':'Тест', 'last':'Жетон', 'birth':'2016-01-01'
+        }, admin['csrf'])['id']
+        group = self.get('/api/courses/solidcraft')['groups'][0]
+        self.assertEqual(group['items'][7]['id'], 'solidcraft:tag')
+        db = sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')
+        with db:
+            db.executemany("INSERT INTO teacher_progress VALUES(?,?,1,0)",
+                           [(uid, item['id']) for item in group['items'][:7]])
+            db.execute("INSERT INTO token_ledger(user_id,amount,reason,source,created) VALUES(?,1,'Семь работ',?,0)",
+                       (uid,'adjust:' + group['reward']['id']))
+        db.close()
+        for checked in [False, True, True]:
+            result = self.post('/api/admin/progress-mark', {
+                'id':uid, 'item':'solidcraft:tag', 'checked':checked
+            }, admin['csrf'])
+            self.assertEqual(result['earned'], 1)
+
+    def test_printing_resources(self):
+        pdf = '/content/3d-print/theory/fdm-printing-mastery.pdf'
+        with self.client.open(self.base + '/lessons/printing/') as response:
+            self.assertTrue(response.url.endswith('/login.html'))
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.client.open(self.base + pdf)
+        self.assertEqual(error.exception.code, 403)
+        self.login(self.admin_code, True)
+        with self.client.open(self.base + '/lessons/printing/') as response:
+            self.assertIn(pdf, response.read().decode())
+        with self.client.open(self.base + '/lessons/print3d/') as response:
+            page = response.read().decode()
+            self.assertNotIn('.pdf', page)
+            self.assertIn('/lessons/printing/', page)
+        request = urllib.request.Request(self.base+pdf,headers={'Range':'bytes=0-4'})
+        with self.client.open(request) as response:
+            self.assertEqual(response.read(), b'%PDF-')
+
     def test_solidcraft_generated_lessons(self):
         subprocess.run([sys.executable, "scripts/build_solidcraft.py", "--check"], cwd=ROOT, check=True)
         for page in (ROOT/"lessons/print3d").glob("*.html"):

@@ -18,7 +18,7 @@
   <div class="model-layout">
     <nav class="model-nav" aria-label="Программа курса">
       <h2>Маршрут курса</h2><p>Загружаем уроки…</p>
-      <a class="resources-link" href="index.html#resources">Материалы о 3D-печати ↗</a>
+      <a class="resources-link" href="/lessons/printing/">Материалы о 3D-печати ↗</a>
     </nav>
     <article class="model-lesson" id="lesson">
       <div class="lesson-intro"><span class="lesson-label">SolidCraft</span><h2>Создаём первую пластину</h2><p>Познакомимся с рабочим окном, нарисуем прямоугольник и превратим его в объёмную деталь.</p><div class="chips"><span>Начальный уровень</span><span>80 × 50 × 5 мм</span></div></div>
@@ -30,7 +30,7 @@
           <a class="download-project" href="assets/plate.sc" download>↓ Скачать модель .sc</a>
         </div>
         <p>Прямоугольная пластина длиной 80 мм, шириной 50 мм и толщиной 5 мм. Открой файл в SolidCraft, чтобы посмотреть готовую модель.</p>
-        <div class="part-view" data-mesh="assets/plate.stl" data-yaw="32"  hidden>
+        <div class="part-view"  data-mesh="assets/plate.stl" data-yaw="32"  hidden>
           <div class="part-stage">
             <span class="part-caption">Готовая деталь</span>
             <canvas tabindex="0" aria-label="Объёмная модель. Стрелки поворачивают деталь, плюс и минус меняют масштаб."></canvas>
@@ -64,7 +64,7 @@
 <section class="model-card step" id="step-4"><span class="step-number">04</span><div><h3>Сохрани работу</h3><p>Выбери значок сохранения или команду в меню «Файл». Назови проект, например, «Моя пластина», и выбери удобную папку.</p></div></section>
       <section class="model-card workshop-question workshop-diagnosis"><span class="eyebrow">Найди ошибку · схемы не в масштабе</span><h3>Какой эскиз получится выдавить без дорисовки?</h3><div class="workshop-answers"><button type="button" data-correct="false" data-feedback="Посмотри внимательнее и попробуй ещё раз."><svg viewBox="0 0 160 108" aria-hidden="true"><path d="M108 20H24V88H136V20H122"/></svg>Схема А</button><button type="button" data-correct="true" data-feedback="На схеме А сверху есть разрыв. Увеличь этот участок и соедини концы линий."><svg viewBox="0 0 160 108" aria-hidden="true"><path d="M24 20H136V88H24Z"/></svg>Схема Б</button></div><p role="status" hidden></p></section>
       <section class="practice-card" id="practice"><span class="eyebrow">Твоя очередь</span><h3>Попробуй самостоятельно</h3><p>Создай ещё одну пластину размером <b>100 × 40 × 3 мм</b>. Сначала определи размеры прямоугольника, затем толщину выдавливания. Сохрани результат под новым именем.</p><details><summary>Нужна подсказка?</summary><p>Две стороны эскиза — 100 и 40 мм, а расстояние выдавливания — 3 мм.</p></details></section>
-      <section class="model-card workshop-review" id="review">
+      <section class="model-card workshop-review" id="review" data-message="Всё проверено! Покажи обе работы преподавателю. Только он ставит зачёт.">
         <span class="eyebrow">Самопроверка</span><h3>Что показать преподавателю</h3>
         <label><input type="checkbox" autocomplete="off"><span>У первой пластины стороны 80 и 50 мм, толщина 5 мм.</span></label>
 <label><input type="checkbox" autocomplete="off"><span>У второй пластины стороны 100 и 40 мм, толщина 3 мм.</span></label>
@@ -74,7 +74,7 @@
       </section>
       <section class="model-card"><h3>Если что-то пошло не так</h3><ul><li><b>Не получается выбрать область:</b> проверь, что линии образуют замкнутый прямоугольник и эскиз завершён.</li><li><b>Деталь слишком толстая:</b> проверь расстояние выдавливания — в примере это 5 мм.</li><li><b>Размеры не видны:</b> вернись к редактированию эскиза и проверь размеры его сторон.</li></ul></section>
       <details class="draft-note"><summary>Преподавателю · что проверено</summary><p>Модель и показанные состояния проверены. Снимок окна выдавливания сделан в режиме редактирования операции. Выбор плоскости и ввод размеров через интерфейс ещё предстоит проверить с учениками.</p></details>
-      <section class="model-card resources" id="resources"><span class="eyebrow">Дополнительно</span><h3>Материалы о 3D-печати</h3><p>После моделирования можно познакомиться с подготовкой и печатью деталей.</p><div class="resource-links"><a href="/content/3d-print/theory/fdm-printing-mastery.pdf" target="_blank" rel="noopener">📘 FDM Printing Mastery <span>Открыть PDF ↗</span></a><a href="/content/3d-print/theory/KOMPAS-3D_Idea_to_Reality.pdf" target="_blank" rel="noopener">📗 КОМПАС-3D: от идеи к реальности <span>Открыть PDF ↗</span></a></div></section>
+
       <nav class="lesson-pager" aria-label="Переход между уроками"></nav>
     </article>
   </div>

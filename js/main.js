@@ -60,7 +60,7 @@
             var notice = document.createElement('div'); notice.className = 'portal-expiry'; notice.textContent = 'Сессия завершена. Войдите снова, чтобы сохранять результаты.'; document.body.prepend(notice);
           }, remaining);
         }
-        if (/^\/lessons\/(scratch|python|lego|print3d)\//.test(location.pathname)) {
+        if (/^\/lessons\/(scratch|python|lego|print3d|printing)\//.test(location.pathname)) {
           api('/api/activity', {kind:'lesson', detail:'Открыт раздел: ' + document.title}).catch(function () {});
         }
       } else if (session.role === 'admin') { account.textContent = '👤 Админка'; account.href = '/admin.html'; }

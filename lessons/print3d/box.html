@@ -18,7 +18,7 @@
   <div class="model-layout">
     <nav class="model-nav" aria-label="Программа курса">
       <h2>Маршрут курса</h2><p>Загружаем уроки…</p>
-      <a class="resources-link" href="index.html#resources">Материалы о 3D-печати ↗</a>
+      <a class="resources-link" href="/lessons/printing/">Материалы о 3D-печати ↗</a>
     </nav>
     <article class="model-lesson" id="lesson">
       <div class="lesson-intro"><span class="lesson-label">SolidCraft</span><h2>Небольшая коробочка</h2><p>Создадим прямоугольную заготовку и превратим её в открытую коробку инструментом «Оболочка».</p><div class="chips"><span>Новый инструмент: оболочка</span><span>80 × 60 × 40 мм</span><span>Стенки и дно 3 мм</span></div></div>
@@ -30,7 +30,7 @@
           <a class="download-project" href="assets/box.sc" download>↓ Скачать модель .sc</a>
         </div>
         <p>Открытая коробочка размером <b>80 × 60 × 40 мм</b>. Толщина стенок и дна — <b>3 мм</b>. Это один корпус без крышки и перегородок.</p>
-        <div class="part-view" data-mesh="assets/box.stl" data-yaw="32"  hidden>
+        <div class="part-view"  data-mesh="assets/box.stl" data-yaw="32"  hidden>
           <div class="part-stage">
             <span class="part-caption">Готовая деталь</span>
             <canvas tabindex="0" aria-label="Объёмная модель. Стрелки поворачивают деталь, плюс и минус меняют масштаб."></canvas>
@@ -64,7 +64,7 @@
 <section class="model-card step" id="step-6"><span class="step-number">06</span><div><h3>Сохрани модель</h3><p>Сохрани проект под именем «Коробочка». Файл в начале урока поможет сравнить результат.</p></div></section>
       <section class="model-card workshop-question workshop-diagnosis"><span class="eyebrow">Найди ошибку · схемы не в масштабе</span><h3>Коробку разрезали поперёк. На какой схеме можно хранить мелкие детали?</h3><div class="workshop-answers"><button type="button" data-correct="false" data-feedback="Посмотри внимательнее и попробуй ещё раз."><svg viewBox="0 0 160 108" aria-hidden="true"><path d="M18 94V14H142V94H132V24H28V94Z"/></svg>Схема А</button><button type="button" data-correct="true" data-feedback="У схемы А открыта нижняя сторона. При создании оболочки удали верхнюю грань и сохрани дно."><svg viewBox="0 0 160 108" aria-hidden="true"><path d="M18 14V94H142V14H132V84H28V14Z"/></svg>Схема Б</button></div><p role="status" hidden></p></section>
       <section class="practice-card" id="practice"><span class="eyebrow">Твоя очередь</span><h3>Попробуй самостоятельно</h3><p>Сохрани копию и измени высоту выдавливания с <b>40 до 45 мм</b>. Стенки и дно оставь по 3 мм. Проверь, что коробка перестроилась и остаётся открытой сверху.</p><details><summary>Нужна подсказка?</summary><p>Открой выдавливание в истории, измени расстояние и подтверди. Проверь операцию оболочки.</p></details></section>
-      <section class="model-card workshop-review" id="review">
+      <section class="model-card workshop-review" id="review" data-message="Всё проверено! Покажи обе работы преподавателю. Только он ставит зачёт.">
         <span class="eyebrow">Самопроверка</span><h3>Что показать преподавателю</h3>
         <label><input type="checkbox" autocomplete="off"><span>Сверху коробка открыта, на дне нет отверстия.</span></label>
 <label><input type="checkbox" autocomplete="off"><span>Снаружи размеры 80 × 60 × 40 мм, внутри 74 × 54 мм, глубина 37 мм.</span></label>
@@ -74,8 +74,8 @@
       </section>
       <section class="model-card"><h3>Если что-то пошло не так</h3><ul><li><b>Коробка открылась снизу:</b> в оболочке выбери верхнюю грань заготовки.</li><li><b>Коробка получилась сплошной:</b> проверь выбор грани и подтверди операцию оболочки.</li><li><b>Размеры снаружи изменились:</b> проверь направление «Внутри».</li></ul></section>
       <details class="draft-note"><summary>Преподавателю · что проверено</summary><p>Модель и её размеры проверены, изменение высоты с 40 до 45 мм перестраивает оболочку. Снимки показывают редактирование готовых операций; последовательность создания с нуля через интерфейс ещё нужно проверить с учениками. Печать не проверялась.</p></details>
-      <section class="model-card finish-challenge"><span class="eyebrow">Финиш первого раздела · по желанию</span><h3>Придумай свою версию</h3><p>Выбери одну задачу и сначала набросай эскиз на бумаге. Поставь размеры, построй модель и объясни одно своё решение. Эти задачи не влияют на токен.</p>
-<details><summary>Жетон для рюкзака</summary><p>Начни с диска Ø 40 мм толщиной 4 мм. Добавь отверстие Ø 5 мм для шнурка. Выбери его положение так, чтобы от края отверстия до края жетона осталось не меньше 3 мм.</p><details><summary>Проверить расчёт</summary><p>Радиус диска 20 мм. От центра диска до центра отверстия должно быть не больше 20 − 2,5 − 3 = 14,5 мм. Например, при 14 мм останется 3,5 мм.</p></details></details>
+      <section class="model-card finish-challenge"><span class="eyebrow">Дополнительная практика · по желанию</span><h3>Придумай свою версию</h3><p>Выбери одну задачу и сначала набросай эскиз на бумаге. Поставь размеры, построй модель и объясни одно своё решение. Эти задачи не влияют на токен.</p>
+
 <details><summary>Стакан для коротких карандашей</summary><p>Построй вращением стакан высотой 55 мм. Внутренний диаметр 44 мм, стенка и дно по 3 мм. Самостоятельно определи наружный радиус и глубину.</p><details><summary>Проверить расчёт</summary><p>Наружный радиус 44 ÷ 2 + 3 = 25 мм. Глубина 55 − 3 = 52 мм.</p></details></details>
 <details><summary>Лоток под набор деталей</summary><p>Внутри нужно ровно 90 × 40 мм при глубине 20 мм. Стенки и дно по 3 мм. Определи размеры сплошной заготовки для оболочки внутрь.</p><details><summary>Проверить расчёт</summary><p>Нужна заготовка 96 × 46 × 23 мм. К длине и ширине прибавляются две стенки, к высоте только дно.</p></details></details></section>
       <nav class="lesson-pager" aria-label="Переход между уроками"></nav>

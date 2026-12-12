@@ -18,7 +18,7 @@
   <div class="model-layout">
     <nav class="model-nav" aria-label="Программа курса">
       <h2>Маршрут курса</h2><p>Загружаем уроки…</p>
-      <a class="resources-link" href="index.html#resources">Материалы о 3D-печати ↗</a>
+      <a class="resources-link" href="/lessons/printing/">Материалы о 3D-печати ↗</a>
     </nav>
     <article class="model-lesson" id="lesson">
       <div class="lesson-intro"><span class="lesson-label">SolidCraft</span><h2>Фланец с отверстиями</h2><p>Создадим круглый диск, добавим одно отверстие и повторим его вокруг центра с помощью кругового массива.</p><div class="chips"><span>Круговой массив</span><span>Диск Ø 60 × 5 мм</span><span>4 отверстия Ø 5 мм</span></div></div>
@@ -30,7 +30,7 @@
           <a class="download-project" href="assets/flange.sc" download>↓ Скачать модель .sc</a>
         </div>
         <p>Круглая пластина диаметром 60 мм и толщиной 5 мм. На ней четыре сквозных отверстия диаметром 5 мм, равномерно расположенные вокруг центра. Центр каждого отверстия находится в 20 мм от центра диска.</p>
-        <div class="part-view" data-mesh="assets/flange.stl" data-yaw="32"  hidden>
+        <div class="part-view"  data-mesh="assets/flange.stl" data-yaw="32"  hidden>
           <div class="part-stage">
             <span class="part-caption">Готовая деталь</span>
             <canvas tabindex="0" aria-label="Объёмная модель. Стрелки поворачивают деталь, плюс и минус меняют масштаб."></canvas>
@@ -63,7 +63,7 @@
 <section class="model-card step" id="step-5"><span class="step-number">05</span><div><h3>Сохрани модель</h3><p>Сохрани проект под именем «Фланец». Готовый файл для сравнения можно скачать в начале урока.</p></div></section>
       <section class="model-card workshop-question workshop-diagnosis"><span class="eyebrow">Найди ошибку · схемы не в масштабе</span><h3>Где четыре отверстия расположены с одинаковым шагом?</h3><div class="workshop-answers"><button type="button" data-correct="false" data-feedback="Посмотри внимательнее и попробуй ещё раз."><svg viewBox="0 0 160 108" aria-hidden="true"><circle cx="80" cy="54" r="45"/><circle cx="80" cy="24" r="5"/><circle cx="110" cy="54" r="5"/><circle cx="80" cy="84" r="5"/><circle cx="54" cy="69" r="5"/></svg>Схема А</button><button type="button" data-correct="true" data-feedback="На схеме А левое отверстие сдвинуто вниз. Проверь ось массива и полный угол 360°."><svg viewBox="0 0 160 108" aria-hidden="true"><circle cx="80" cy="54" r="45"/><circle cx="80" cy="24" r="5"/><circle cx="110" cy="54" r="5"/><circle cx="80" cy="84" r="5"/><circle cx="50" cy="54" r="5"/></svg>Схема Б</button></div><p role="status" hidden></p></section>
       <section class="practice-card" id="practice"><span class="eyebrow">Твоя очередь</span><h3>Попробуй самостоятельно</h3><p>Сохрани копию и измени количество отверстий в круговом массиве с <b>4 на 6</b>, оставив полный угол 360°. Посмотри, как изменилось расстояние между отверстиями, и проверь, что все они остаются внутри диска.</p><details><summary>Нужна подсказка?</summary><p>Открой операцию массива в истории и измени поле «Количество». Это общее число отверстий вместе с исходным.</p></details></section>
-      <section class="model-card workshop-review" id="review">
+      <section class="model-card workshop-review" id="review" data-message="Всё проверено! Покажи обе работы преподавателю. Только он ставит зачёт.">
         <span class="eyebrow">Самопроверка</span><h3>Что показать преподавателю</h3>
         <label><input type="checkbox" autocomplete="off"><span>На диске Ø 60 мм четыре сквозных отверстия Ø 5 мм.</span></label>
 <label><input type="checkbox" autocomplete="off"><span>От центра диска до центра каждого отверстия 20 мм.</span></label>
