@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<!-- MIT License
+Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
+-->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TypeMaster">
+    <link rel="icon" type="image/x-icon" href="favicon.ico"/>
+    <title>Тренажёр печати — Кружок робототехники</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 20px;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .language-btn {
+            padding: 8px 16px;
+            border: 2px solid #764ba2;
+            background: white;
+            color: #764ba2;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9em;
+            position: relative;
+        }
+
+        .language-btn .lang-shortcut {
+            text-decoration: underline;
+            text-decoration-color: #764ba2;
+            text-underline-offset: 2px;
+        }
+
+        .language-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .language-btn.active .lang-shortcut {
+            text-decoration-color: white;
+        }
+
+        .language-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+        }
+
+        .keyboard-shortcuts {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.8em;
+            color: #999;
+        }
+
+        .keyboard-shortcuts kbd {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+            font-family: monospace;
+            font-size: 0.9em;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .level-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .level-badge {
+            font-size: 1.1em;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.9);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        .text-display {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+            position: relative;
+            min-height: 120px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        .text-display span {
+            position: relative;
+            transition: all 0.1s;
+        }
+
+        .text-display span.correct {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .text-display span.incorrect {
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.2);
+            animation: shake 0.3s;
+        }
+
+        .text-display span.current {
+            background: #ffc107;
+            animation: pulse 1s infinite;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+
+        .input-area {
+            margin-bottom: 15px;
+        }
+
+        #typeInput {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        #typeInput:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            touch-action: manipulation;
+            position: relative;
+        }
+
+        button .shortcut-hint {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #333;
+            color: white;
+            font-size: 0.7em;
+            padding: 2px 5px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        button:hover .shortcut-hint {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover, .btn-primary:active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover, .btn-secondary:active {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover, .btn-success:active {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-warning:hover, .btn-warning:active {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover, .btn-danger:active {
+            background: #c82333;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover, .btn-info:active {
+            background: #138496;
+            transform: translateY(-2px);
+        }
+
+        /* Help Modal */
+        .help-content {
+            line-height: 1.8;
+        }
+
+        .help-section {
+            margin-bottom: 20px;
+        }
+
+        .help-section h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .shortcut-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .shortcut-key {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .shortcut-key kbd {
+            background: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            font-family: monospace;
+            font-weight: bold;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+        }
+
+        .shortcut-description {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Calendar Styles */
+        .calendar-container {
+            margin: 20px 0;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .calendar-nav button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 5px 10px;
+            font-size: 1.2em;
+            border-radius: 5px;
+        }
+
+        .calendar-nav button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .calendar-language-indicator {
+            font-size: 0.9em;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: bold;
+            color: #764ba2;
+            padding: 5px;
+            font-size: 0.9em;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            min-height: 40px;
+        }
+
+        .calendar-day:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.3;
+        }
+
+        .calendar-day.today {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .calendar-day.today .calendar-day-number {
+            color: white;
+        }
+
+        .calendar-day.today .calendar-day-stats {
+            color: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .calendar-day.today .progress-indicator {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1px 4px;
+            border-radius: 8px;
+        }
+
+        .calendar-day.has-data {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+        }
+
+        .calendar-day.today.has-data {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 3px solid #4caf50;
+        }
+
+        .calendar-day-number {
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .calendar-day-stats {
+            font-size: 0.7em;
+            margin-top: 2px;
+        }
+
+        .progress-indicator {
+            position: absolute;
+            bottom: 2px;
+            font-size: 0.6em;
+            font-weight: bold;
+        }
+
+        .progress-indicator.positive {
+            color: #28a745;
+        }
+
+        .progress-indicator.negative {
+            color: #dc3545;
+        }
+
+        /* Daily Stats Display */
+        .daily-stats {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .daily-stats-header {
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .daily-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .daily-stat-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .daily-stat-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .daily-stat-label {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .progress-comparison {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .progress-arrow {
+            font-size: 1.5em;
+        }
+
+        /* Custom Dialog Styles */
+        .dialog-overlay {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .dialog-box {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: dialogSlideIn 0.3s;
+        }
+
+        @keyframes dialogSlideIn {
+            from {
+                transform: translate(-50%, -50%) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .dialog-header {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dialog-content {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .dialog-stats {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .dialog-stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+
+        .dialog-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .dialog-buttons button {
+            padding: 8px 20px;
+        }
+
+        .dialog-buttons button.dialog-primary {
+            animation: subtlePulse 2s infinite;
+        }
+
+        @keyframes subtlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover, .close:active {
+            color: #000;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:active {
+            transform: scale(0.95);
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.8em;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .achievement {
+            background: #ffd700;
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9em;
+        }
+
+        .achievement::before {
+            content: "🏆";
+            font-size: 1.3em;
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+
+            .container {
+                padding: 15px;
+                border-radius: 15px;
+                max-height: 100vh;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .header p {
+                font-size: 0.8em;
+            }
+
+            .keyboard-shortcuts {
+                display: none;
+            }
+            
+            .text-display {
+                font-size: 1em;
+                padding: 15px;
+                min-height: 100px;
+                line-height: 1.5;
+            }
+
+            .level-info {
+                padding: 12px;
+            }
+
+            .stat-item {
+                padding: 5px 10px;
+                font-size: 0.85em;
+            }
+
+            button {
+                padding: 8px 16px;
+                font-size: 0.85em;
+            }
+
+            button .shortcut-hint {
+                display: none;
+            }
+
+            #typeInput {
+                padding: 10px;
+                font-size: 16px;
+            }
+
+            .modal-content {
+                margin: 10px auto;
+                padding: 15px;
+                width: 98%;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-card {
+                padding: 12px;
+            }
+
+            .stat-value {
+                font-size: 1.5em;
+            }
+
+            .dialog-box {
+                width: 95%;
+                padding: 20px;
+            }
+
+            .dialog-header {
+                font-size: 1.1em;
+            }
+
+            .achievement {
+                font-size: 0.85em;
+                padding: 8px 12px;
+            }
+
+            .calendar-grid {
+                gap: 2px;
+            }
+
+            .calendar-day {
+                min-height: 35px;
+            }
+
+            .calendar-day-number {
+                font-size: 0.8em;
+            }
+
+            .calendar-day-stats {
+                font-size: 0.6em;
+            }
+
+            .daily-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .language-selector {
+                gap: 5px;
+            }
+
+            .language-btn {
+                padding: 6px 12px;
+                font-size: 0.8em;
+            }
+        }
+
+        /* Landscape mode adjustments */
+        @media (max-height: 500px) {
+            .container {
+                max-height: 100vh;
+                overflow-y: auto;
+            }
+
+            .text-display {
+                min-height: 60px;
+                max-height: 100px;
+                overflow-y: auto;
+            }
+
+            .header {
+                margin-bottom: 10px;
+            }
+
+            h1 {
+                font-size: 1.3em;
+                margin-bottom: 2px;
+            }
+
+            .keyboard-shortcuts {
+                display: none;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) {
+            button:active {
+                transform: scale(0.95);
+            }
+
+            .stat-card:hover {
+                transform: none;
+            }
+        }
+
+        /* Virtual keyboard handling */
+        @supports (-webkit-touch-callout: none) {
+            input[type="text"] {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+<style>
+.home-link { display:inline-block; margin-bottom:12px; color:#51408e; font-weight:700; }
+.storage-note,.source-note { margin:14px auto 0; color:#555; font-size:.85rem; text-align:center; }
+.source-note a { color:#51408e; }
+body { background:#fffbf2; padding:16px; align-items:flex-start; }
+.container { max-width:1100px; max-height:none; overflow:visible; box-shadow:none; border:2px solid #2e1a0e; border-radius:16px; animation:none; }
+.header { text-align:left; margin-bottom:14px; }
+.header h1 { color:#3a2415; font-size:1.55rem; text-shadow:none; }
+.header p { color:#5a4632; }
+.training-toolbar { display:grid; grid-template-columns:125px 205px 1fr; gap:12px; margin:14px 0; align-items:stretch; }
+.language-selector { flex-direction:column; margin:0; gap:7px; }
+.language-btn { border-radius:9px; border-color:#006b89; color:#006b89; padding:9px; }
+.language-btn.active { background:#006b89; }
+.language-btn[hidden] { display:none; }
+.difficulty-selector { display:flex; flex-direction:column; gap:6px; }
+.difficulty-selector button { text-align:left; border:1px solid #aacdc9; border-radius:8px; padding:6px 9px; background:#fff; color:#315b58; font-weight:700; cursor:pointer; font-size:.8rem; }
+.difficulty-selector button[aria-pressed="true"] { background:#006b89; border-color:#006b89; color:#fff; }
+.difficulty-selector button:focus-visible { outline:3px solid #e79400; outline-offset:2px; }
+.difficulty-note { font-size:.8rem; color:#5a4632; margin:0 0 8px; }
+.practice-modes { display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:14px 0; }
+.practice-modes button { border:2px solid #006b89; border-radius:9px; padding:9px 14px; background:#fff; color:#006b89; font-weight:800; cursor:pointer; }
+.practice-modes .competition-button { background:#006b89; color:#fff; }
+.practice-modes button:disabled { opacity:.55; cursor:not-allowed; }
+.competition-note { font-size:.83rem; color:#5a4632; margin:0; }
+#practice-level[hidden],#competition-level[hidden],.progress-bar[hidden]{display:none!important}
+.level-info { margin:0; padding:12px; justify-content:center; gap:10px; background:#e4f3f1; color:#2e1a0e; }
+.level-badge { text-align:left; }
+.stats-row { justify-content:flex-start; }
+.stat-item { border:1px solid #c8dfdc; }
+.keyboard-shortcuts { text-align:left; font-size:.9rem; color:#5a4632; }
+.text-display { font-family:Consolas, 'Courier New', monospace; font-size:1.35rem; min-height:160px; line-height:1.8; color:#9a9187; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; }
+.text-display span.correct { color:#2e1a0e; background:transparent; }
+.text-display span.incorrect { color:#ad2637; background:#ffe3e3; text-decoration:underline 2px; text-underline-offset:4px; }
+.text-display span.current { background:transparent; animation:none; padding:0; border-radius:0; }
+.text-display span.current::before, .text-display .end-caret::before { content:''; position:absolute; left:-2px; top:0; height:1.3em; border-left:3px solid #e79400; animation:pulse 1.2s infinite; }
+.text-display:has(+ .input-area input:focus-visible) { outline:3px solid #006b89; outline-offset:3px; }
+.input-area { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.typing-feedback { margin:0 0 12px; padding:10px 12px; border-radius:8px; background:#fff0dd; color:#743b06; font-weight:700; line-height:1.45; }
+.typing-feedback[hidden] { display:none; }
+.input-area input { font-size:1.2rem; }
+.home-link { color:#006b89; }
+body.embedded .home-link { display:none; }
+@media (max-width:760px) { .training-toolbar { grid-template-columns:105px 1fr; } .level-info { grid-column:1 / -1; } }
+@media (max-width:560px) { body { padding:8px; } .container { padding:15px; } .stats-row { gap:5px; } .stat-item { font-size:.8rem; padding:5px 8px; } .text-display { font-size:1.15rem; min-height:140px; } }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a class="home-link" href="/index.html">← На главную</a>
+            <h1>⌨️ Тренажёр печати</h1>
+            <p>Тренируйся на русском и английском: сначала точность, потом скорость!</p>
+        </div>
+        <div class="training-toolbar">
+            <div class="language-selector" aria-label="Язык упражнения">
+                <button class="language-btn" onclick="switchLanguage('en')" id="langEnBtn">
+                    <span class="lang-shortcut">E</span>nglish
+                </button>
+                <button class="language-btn" onclick="switchLanguage('uk')" id="langUkBtn" hidden>
+                    <span class="lang-shortcut">U</span>kraїнська
+                </button>
+                <button class="language-btn active" onclick="switchLanguage('ru')" id="langRuBtn">
+                    <span class="lang-shortcut">Р</span>усский
+                </button>
+                <button class="language-btn" onclick="switchLanguage('de')" id="langDeBtn" hidden>
+                    <span class="lang-shortcut">D</span>eutsch
+                </button>
+                <button class="language-btn" onclick="switchLanguage('fr')" id="langFrBtn" hidden>
+                    <span class="lang-shortcut">F</span>rançais
+                </button>
+                <button class="language-btn" onclick="switchLanguage('es')" id="langEsBtn" hidden>
+                    <span class="lang-shortcut">S</span>pañol
+                </button>
+            </div>
+            <div class="difficulty-selector" role="group" aria-label="Сложность практики">
+                <button type="button" data-difficulty="1" aria-pressed="true">1 · Буквы и знаки</button>
+                <button type="button" data-difficulty="2" aria-pressed="false">2 · Цифры и − =</button>
+                <button type="button" data-difficulty="3" aria-pressed="false">3 · Символы с Shift</button>
+            </div>
+            <div class="level-info">
+            <div class="level-badge"><span id="practice-level">Упражнение <span id="currentLevel">1</span> / 20</span><span id="competition-level" hidden>🏁 Зачёт</span></div>
+            <div class="stats-row">
+                <div class="stat-item">⏱️ <span id="timer">0</span> с</div>
+                <div class="stat-item">⚡ <span id="cpm">0</span> зн/мин</div>
+                <div class="stat-item">📝 <span id="wpm">0</span> усл. слов/мин</div>
+                <div class="stat-item">🎯 <span id="accuracy">100</span>%</div>
+            </div>
+            </div>
+        </div>
+        <p class="difficulty-note" id="difficultyNote">Сложность 1: буквы, пробелы и простая пунктуация. Для заглавных букв нужен Shift.</p>
+        <div class="keyboard-shortcuts">Нажми «Начать» и печатай прямо в поле. Серый текст ещё впереди, красный нужно исправить. Стрелки перемещают курсор, Backspace стирает знак слева.</div>
+        <div class="practice-modes"><button type="button" class="competition-button" id="competition-start" disabled>🏁 Начать зачёт</button><p class="competition-note" id="competition-note">Для зачёта войди в профиль. Текст — около 200–300 знаков; результат попадёт в таблицу лидеров.</p></div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 5%">
+                <span id="progressText">5%</span>
+            </div>
+        </div>
+
+        <div class="text-display" id="textDisplay">
+            Нажми «Начать» или Enter и набери текст.
+        </div>
+        <div class="input-area">
+            <input type="text" id="typeInput" aria-label="Набор текста упражнения" aria-describedby="typingFeedback" disabled autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <p class="typing-feedback" id="typingFeedback" role="status" aria-live="polite" hidden></p>
+
+        <div class="buttons">
+            <button class="btn-primary" id="startBtn" onclick="startTyping()">
+                Начать практику
+                <span class="shortcut-hint">Enter</span>
+            </button>
+            <button class="btn-secondary" onclick="resetLevel()">
+                Заново
+                <span class="shortcut-hint">Alt+R</span>
+            </button>
+            <button class="btn-warning" onclick="confirmRestart()">
+                🔄 С первого уровня
+                <span class="shortcut-hint">Alt+N</span>
+            </button>
+            <button class="btn-success" id="show-stats" onclick="showStats()">
+                📊 Статистика
+                <span class="shortcut-hint">Alt+T</span>
+            </button>
+        </div>
+        <p class="storage-note">Гостевая практика не сохраняется. Войди в профиль, чтобы сохранять результаты и участвовать в зачёте.</p>
+        <p class="source-note">На основе <a href="https://github.com/typemasterjs/typemasterjs.github.io" target="_blank" rel="noopener">TypeMaster</a> · <a href="LICENSE">лицензия MIT</a></p>
+    </div>
+    <!-- Custom Dialog Overlay -->
+    <div id="dialogOverlay" class="dialog-overlay">
+        <div class="dialog-box">
+            <div class="dialog-header" id="dialogHeader">
+                <span id="dialogIcon">📢</span>
+                <span id="dialogTitle">Message</span>
+            </div>
+            <div class="dialog-content" id="dialogContent">
+                Content goes here
+            </div>
+            <div class="dialog-buttons" id="dialogButtons">
+                <button class="btn-primary dialog-primary" onclick="closeDialog()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHelp()">&times;</span>
+            <h2 style="color: #764ba2; margin-bottom: 15px; font-size: 1.5em;">❓ Help & Keyboard Shortcuts</h2>
+            
+            <div class="help-content">
+                <div class="help-section">
+                    <h3>🎮 Game Controls</h3>
+                    <div class="shortcut-list">
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Start typing session</span>
+                            <div class="shortcut-key">
+                                <kbd>Enter</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Reset current level</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>R</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Restart from Level 1</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>N</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>🌐 Language Selection</h3>
+                    <div class="shortcut-list">
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Switch to English</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>E</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Switch to Ukrainian</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>U</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Switch to Russian</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>R</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Switch to German</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>D</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Switch to French</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>F</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Switch to Spanish</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>S</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>📊 Navigation</h3>
+                    <div class="shortcut-list">
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Open Statistics</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>T</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Open Calendar</span>
+                            <div class="shortcut-key">
+                                <kbd>Alt</kbd> + <kbd>C</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Show this help</span>
+                            <div class="shortcut-key">
+                                <kbd>?</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>🗓️ Calendar Navigation</h3>
+                    <div class="shortcut-list">
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Previous month</span>
+                            <div class="shortcut-key">
+                                <kbd>←</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Next month</span>
+                            <div class="shortcut-key">
+                                <kbd>→</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Today</span>
+                            <div class="shortcut-key">
+                                <kbd>T</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>🚪 General</h3>
+                    <div class="shortcut-list">
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Close dialog/modal</span>
+                            <div class="shortcut-key">
+                                <kbd>Esc</kbd>
+                            </div>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-description">Confirm dialog (OK button)</span>
+                            <div class="shortcut-key">
+                                <kbd>Enter</kbd>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>💡 Tips</h3>
+                    <ul style="margin-left: 20px; color: #666;">
+                        <li>Focus on accuracy first, speed will come naturally</li>
+                        <li>Practice daily to see consistent improvement</li>
+                        <li>Use the calendar to track your progress over time</li>
+                        <li>Complete all 20 levels to become a TypeMaster!</li>
+                        <li>CPM (Characters Per Minute) is the primary metric</li>
+                        <li>WPM (Words Per Minute) is calculated as CPM ÷ 5</li>
+                        <li>Practice in multiple languages to become a polyglot typist!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div id="calendarModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCalendar()">&times;</span>
+            <h2 style="color: #764ba2; margin-bottom: 15px; font-size: 1.5em;">📅 Activity Calendar</h2>
+            
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button onclick="previousMonth()">◀</button>
+                    <div class="calendar-nav">
+                        <span id="currentMonth">January 2024</span>
+                        <span class="calendar-language-indicator" id="calendarLangIndicator">English</span>
+                    </div>
+                    <button onclick="nextMonth()">▶</button>
+                </div>
+                
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be generated here -->
+                </div>
+                
+                <div class="daily-stats" id="dailyStats" style="display: none;">
+                    <div class="daily-stats-header">
+                        <span>📊</span>
+                        <span id="selectedDate">Select a date</span>
+                    </div>
+                    <div class="daily-stats-grid" id="dailyStatsGrid">
+                        <!-- Daily stats will be shown here -->
+                    </div>
+                    <div class="progress-comparison" id="progressComparison">
+                        <!-- Progress comparison will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Modal -->
+    <div id="statsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeStats()">&times;</span>
+            <h2 style="color: #764ba2; margin-bottom: 15px; font-size: 1.5em;">📈 Статистика в этом браузере</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTime">0</div>
+                    <div class="stat-label">Всего минут</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgCpm">0</div>
+                    <div class="stat-label">В среднем знаков/мин</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgWpm">0</div>
+                    <div class="stat-label">В среднем усл. слов/мин</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgAccuracy">0</div>
+                    <div class="stat-label">Средняя точность %</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="completedLevels">0</div>
+                    <div class="stat-label">Пройдено уровней</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalChars">0</div>
+                    <div class="stat-label">Напечатано символов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalWords">0</div>
+                    <div class="stat-label">Напечатано слов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="bestCpm">0</div>
+                    <div class="stat-label">Лучший результат знаков/мин</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="bestWpm">0</div>
+                    <div class="stat-label">Лучший результат усл. слов/мин</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 20px; color: #764ba2; font-size: 1.2em;">🏆 Достижения</h3>
+            <div id="achievements"></div>
+
+            <button class="btn-danger" style="margin-top: 15px; width: 100%;" onclick="confirmClearProgress()">Очистить всю статистику</button>
+        </div>
+    </div>
+
+    <script>
+        if (new URLSearchParams(location.search).has('embed')) {
+            document.body.classList.add('embedded');
+            document.addEventListener('keydown', function (event) {
+                if (event.key !== 'Escape') return;
+                const hasOpenDialog = ['dialogOverlay', 'statsModal', 'calendarModal', 'helpModal'].some(function (id) {
+                    return getComputedStyle(document.getElementById(id)).display !== 'none';
+                });
+                if (!hasOpenDialog) {
+                    event.preventDefault();
+                    window.parent.postMessage({ type: 'robosite-close-typing' }, location.origin);
+                }
+            }, true);
+        }
+        // Language texts
+        const textsEn = [
+            "The quick brown fox jumps over the lazy dog near the river.",
+            "Practice makes perfect when you dedicate time every single day.",
+            "Technology is rapidly changing how we communicate with each other daily.",
+            "Success comes to those who work hard and never give up on dreams.",
+            "Learning to type faster will save you countless hours in the future.",
+            "The beautiful sunset painted the sky with shades of orange and pink.",
+            "Reading books expands your vocabulary and improves your writing skills significantly.",
+            "Coffee shops provide the perfect atmosphere for productive work sessions.",
+            "Mountain climbing requires both physical strength and mental determination to succeed.",
+            "Programming languages help us communicate instructions to computers effectively.",
+            "The ancient library contained thousands of manuscripts from different civilizations.",
+            "Healthy eating habits combined with regular exercise lead to better lifestyle.",
+            "Space exploration continues to reveal mysteries about our vast universe.",
+            "Music has the power to evoke emotions and bring people together harmoniously.",
+            "Environmental conservation is crucial for preserving our planet for future generations.",
+            "Artificial intelligence is transforming industries and creating new opportunities worldwide.",
+            "The Renaissance period marked significant advancements in art, science, and culture.",
+            "Effective communication skills are essential for success in professional environments.",
+            "Traveling to different countries broadens perspectives and creates lasting memories.",
+            "The complexity of quantum physics challenges our understanding of reality itself."
+        ];
+
+        const textsUk = [
+            "Швидка коричнева лисиця стрибає через ледачого пса біля річки.",
+            "Практика робить досконалим коли ви присвячуєте час кожного дня.",
+            "Технології швидко змінюють те як ми спілкуємося один з одним щодня.",
+            "Успіх приходить до тих хто наполегливо працює і ніколи не здається.",
+            "Навчання швидкого друку заощадить вам незліченні години в майбутньому.",
+            "Прекрасний захід сонця розфарбував небо відтінками помаранчевого та рожевого.",
+            "Читання книг розширює ваш словниковий запас та покращує навички письма.",
+            "Кав'ярні забезпечують ідеальну атмосферу для продуктивних робочих сесій.",
+            "Альпінізм вимагає як фізичної сили так і ментальної рішучості для успіху.",
+            "Мови програмування допомагають нам передавати інструкції комп'ютерам ефективно.",
+            "Стародавня бібліотека містила тисячі рукописів з різних цивілізацій.",
+            "Здорові звички харчування разом з регулярними вправами ведуть до кращого життя.",
+            "Дослідження космосу продовжує розкривати таємниці нашого величезного всесвіту.",
+            "Музика має силу викликати емоції та об'єднувати людей гармонійно.",
+            "Охорона навколишнього середовища є вирішальною для збереження планети для майбутніх поколінь.",
+            "Штучний інтелект трансформує індустрії та створює нові можливості у всьому світі.",
+            "Період Ренесансу ознаменував значні досягнення в мистецтві науці та культурі.",
+            "Ефективні навички комунікації є необхідними для успіху в професійному середовищі.",
+            "Подорожі до різних країн розширюють перспективи та створюють незабутні спогади.",
+            "Складність квантової фізики кидає виклик нашому розумінню самої реальності."
+        ];
+
+        const textsRu = [
+            "Быстрая коричневая лиса прыгает через ленивую собаку возле реки.",
+            "Практика делает совершенным когда вы посвящаете время каждый день.",
+            "Технологии быстро меняют то как мы общаемся друг с другом ежедневно.",
+            "Успех приходит к тем кто усердно работает и никогда не сдается.",
+            "Обучение быстрой печати сэкономит вам бесчисленные часы в будущем.",
+            "Прекрасный закат раскрасил небо оттенками оранжевого и розового.",
+            "Чтение книг расширяет ваш словарный запас и улучшает навыки письма.",
+            "Кофейни обеспечивают идеальную атмосферу для продуктивных рабочих сессий.",
+            "Альпинизм требует как физической силы так и ментальной решимости для успеха.",
+            "Языки программирования помогают нам передавать инструкции компьютерам эффективно.",
+            "Древняя библиотека содержала тысячи рукописей из разных цивилизаций.",
+            "Здоровые привычки питания вместе с регулярными упражнениями ведут к лучшей жизни.",
+            "Исследование космоса продолжает раскрывать тайны нашей огромной вселенной.",
+            "Музыка имеет силу вызывать эмоции и объединять людей гармонично.",
+            "Охрана окружающей среды имеет решающее значение для сохранения планеты для будущих поколений.",
+            "Искусственный интеллект трансформирует индустрии и создает новые возможности во всем мире.",
+            "Период Ренессанса ознаменовал значительные достижения в искусстве науке и культуре.",
+            "Эффективные навыки коммуникации необходимы для успеха в профессиональной среде.",
+            "Путешествия в разные страны расширяют перспективы и создают незабываемые воспоминания.",
+            "Сложность квантовой физики бросает вызов нашему пониманию самой реальности."
+        ];
+
+        const textsDe = [
+            "Der schnelle braune Fuchs springt über den faulen Hund am Fluss.",
+            "Übung macht den Meister wenn du jeden Tag Zeit investierst.",
+            "Technologie verändert rasant wie wir täglich miteinander kommunizieren.",
+            "Erfolg kommt zu denen die hart arbeiten und niemals aufgeben.",
+            "Schneller tippen zu lernen spart dir unzählige Stunden in der Zukunft.",
+            "Der wunderschöne Sonnenuntergang färbte den Himmel orange und rosa.",
+            "Bücher lesen erweitert deinen Wortschatz und verbessert deine Schreibfähigkeiten erheblich.",
+            "Cafés bieten die perfekte Atmosphäre für produktive Arbeitssitzungen.",
+            "Bergsteigen erfordert sowohl körperliche Kraft als auch mentale Entschlossenheit zum Erfolg.",
+            "Programmiersprachen helfen uns Anweisungen effektiv an Computer zu übermitteln.",
+            "Die antike Bibliothek enthielt Tausende von Manuskripten verschiedener Zivilisationen.",
+            "Gesunde Essgewohnheiten kombiniert mit regelmäßiger Bewegung führen zu besserem Lebensstil.",
+            "Weltraumforschung enthüllt weiterhin Geheimnisse über unser riesiges Universum.",
+            "Musik hat die Kraft Emotionen zu wecken und Menschen harmonisch zusammenzubringen.",
+            "Umweltschutz ist entscheidend für die Erhaltung unseres Planeten für zukünftige Generationen.",
+            "Künstliche Intelligenz transformiert Industrien und schafft weltweit neue Möglichkeiten.",
+            "Die Renaissance markierte bedeutende Fortschritte in Kunst Wissenschaft und Kultur.",
+            "Effektive Kommunikationsfähigkeiten sind essentiell für Erfolg in professionellen Umgebungen.",
+            "Reisen in verschiedene Länder erweitert Perspektiven und schafft bleibende Erinnerungen.",
+            "Die Komplexität der Quantenphysik fordert unser Verständnis der Realität selbst heraus."
+        ];
+
+        const textsFr = [
+            "Le rapide renard brun saute par-dessus le chien paresseux près de la rivière.",
+            "La pratique rend parfait quand vous consacrez du temps chaque jour.",
+            "La technologie change rapidement notre façon de communiquer quotidiennement.",
+            "Le succès vient à ceux qui travaillent dur et n'abandonnent jamais leurs rêves.",
+            "Apprendre à taper plus vite vous fera gagner d'innombrables heures à l'avenir.",
+            "Le magnifique coucher de soleil a peint le ciel d'orange et de rose.",
+            "Lire des livres élargit votre vocabulaire et améliore considérablement vos compétences rédactionnelles.",
+            "Les cafés offrent l'atmosphère parfaite pour des sessions de travail productives.",
+            "L'alpinisme nécessite à la fois force physique et détermination mentale pour réussir.",
+            "Les langages de programmation nous aident à communiquer efficacement des instructions aux ordinateurs.",
+            "L'ancienne bibliothèque contenait des milliers de manuscrits de différentes civilisations.",
+            "Des habitudes alimentaires saines combinées à un exercice régulier mènent à un meilleur mode de vie.",
+            "L'exploration spatiale continue de révéler des mystères sur notre vaste univers.",
+            "La musique a le pouvoir d'évoquer des émotions et de rassembler les gens harmonieusement.",
+            "La conservation environnementale est cruciale pour préserver notre planète pour les générations futures.",
+            "L'intelligence artificielle transforme les industries et crée de nouvelles opportunités dans le monde entier.",
+            "La période de la Renaissance a marqué des avancées significatives dans l'art la science et la culture.",
+            "Des compétences de communication efficaces sont essentielles pour réussir dans les environnements professionnels.",
+            "Voyager dans différents pays élargit les perspectives et crée des souvenirs durables.",
+            "La complexité de la physique quantique défie notre compréhension de la réalité elle-même."
+        ];
+
+        const textsEs = [
+            "El rápido zorro marrón salta sobre el perro perezoso cerca del río.",
+            "La práctica hace al maestro cuando dedicas tiempo cada día.",
+            "La tecnología está cambiando rápidamente cómo nos comunicamos diariamente.",
+            "El éxito llega a quienes trabajan duro y nunca se rinden con sus sueños.",
+            "Aprender a escribir más rápido te ahorrará innumerables horas en el futuro.",
+            "La hermosa puesta de sol pintó el cielo con tonos naranjas y rosas.",
+            "Leer libros amplía tu vocabulario y mejora significativamente tus habilidades de escritura.",
+            "Las cafeterías proporcionan la atmósfera perfecta para sesiones de trabajo productivas.",
+            "El montañismo requiere tanto fuerza física como determinación mental para tener éxito.",
+            "Los lenguajes de programación nos ayudan a comunicar instrucciones efectivamente a las computadoras.",
+            "La antigua biblioteca contenía miles de manuscritos de diferentes civilizaciones.",
+            "Los hábitos alimenticios saludables combinados con ejercicio regular conducen a un mejor estilo de vida.",
+            "La exploración espacial continúa revelando misterios sobre nuestro vasto universo.",
+            "La música tiene el poder de evocar emociones y unir a las personas armoniosamente.",
+            "La conservación ambiental es crucial para preservar nuestro planeta para las generaciones futuras.",
+            "La inteligencia artificial está transformando industrias y creando nuevas oportunidades en todo el mundo.",
+            "El período del Renacimiento marcó avances significativos en arte ciencia y cultura.",
+            "Las habilidades de comunicación efectiva son esenciales para el éxito en entornos profesionales.",
+            "Viajar a diferentes países amplía perspectivas y crea recuerdos duraderos.",
+            "La complejidad de la física cuántica desafía nuestra comprensión de la realidad misma."
+        ];
+
+        // Game state
+        // Дополнительные фразы для практики; исходные 20 фраз каждого языка сохранены.
+        textsRu.push(
+            'Робот осторожно едет к яркой звезде на карте.',
+            'Кот нашёл ключ и открыл дверь в мастерскую.',
+            'На столе лежат три колеса и четыре детали.',
+            'Мы построили мост для маленького робота.',
+            'Нажми кнопку и посмотри на экран.',
+            'Каждая ошибка помогает найти верное решение.',
+            'Сначала придумай план, затем проверь его.',
+            'Синий робот умеет рисовать ровный квадрат.',
+            'Наш корабль летит к далёкой планете.',
+            'Друзья вместе собирают новую модель машины.',
+            'Клавиатура помогает писать слова и команды.',
+            'Поверни направо, сделай шаг и остановись.',
+            'В коробке хранятся шестерёнки и провода.',
+            'Сегодня мы напечатаем детали на принтере.',
+            'Кошка прыгнула выше и поймала звезду.',
+            'В игре за каждую звезду дают одно очко.',
+            'Два датчика помогают роботу видеть линию.',
+            'Хорошая команда слушает идеи каждого.',
+            'Попробуй ещё раз и сравни результаты.',
+            'Из маленьких шагов складывается большой путь.'
+        );
+        textsEn.push(
+            'The little robot finds a star on the map.',
+            'A curious cat jumps over the blue box.',
+            'We build a bridge with bright yellow blocks.',
+            'Press the button and watch the robot move.',
+            'A good idea can begin with a small question.',
+            'The orange robot draws a square on paper.',
+            'Our spaceship travels to a distant planet.',
+            'Two friends make a car with four wheels.',
+            'The keyboard helps us write words and code.',
+            'Turn right, take one step, and stop.',
+            'A tiny dragon sits beside the printer.',
+            'We learn by trying and fixing mistakes.',
+            'The robot has a sensor and two motors.',
+            'Every star adds one point to the score.',
+            'A red light shines above the open door.',
+            'Small steps can lead to great discoveries.',
+            'The team shares ideas and works together.',
+            'Look at the screen and follow the path.',
+            'The blue wheel turns around very slowly.',
+            'Practice carefully and enjoy your progress.'
+        );
+        const practiceTexts = {
+            ru: {
+                2: ['Робот 2 едет на 5 шагов.', 'В наборе 12 деталей и 3 колеса.', 'Модель-5 готова к запуску.', 'У кота 9 очков, а у робота 10.', 'На карте есть точки 1, 2 и 3.', 'Команда-7 строит мост из 20 деталей.', 'Уровень 4 открыт после 3 заданий.', 'Робот-01 нашёл 8 звёзд.', 'Счёт = 15, осталось 2 попытки.', 'Температура равна -5 градусов.', 'Время работы мотора = 10 секунд.', 'Код модели: robot-23.'],
+                3: ['За точность 95% получи приз №3!', 'Почта робота: robot@example.com', 'Команда "Искра" набрала 100%!', 'Стоимость детали: $5 + $3 = $8.', 'Готов? Нажми Shift + 2!', 'Задание №7: найди 50% от 20.', 'Пароль для игры: robot_2026!', 'На экране: "Привет, робот!"', 'Проверь: 5 + 2 = 7?', 'Скидка 10% на приз №1!', 'Имя файла: robot_01.txt', 'Робот спросил: "Готов?"']
+            },
+            en: {
+                2: ['Robot 2 moves 5 steps.', 'There are 12 blocks and 3 wheels.', 'Model-5 is ready for a test.', 'The cat has 9 points and the robot has 10.', 'Find points 1, 2 and 3 on the map.', 'Team-7 builds a bridge with 20 blocks.', 'Level 4 opens after 3 tasks.', 'Robot-01 found 8 stars.', 'Score = 15, with 2 tries left.', 'The temperature is -5 degrees.', 'Motor time = 10 seconds.', 'The model code is robot-23.'],
+                3: ['Type robot@example.com to send a note.', 'The robot has 95% accuracy!', 'A small part costs $5 + $3 = $8.', 'Can team #2 find the star?', 'The name is "Robot_01".', 'Ready? Press Shift + 2 for @.', 'Score 100% and win prize #3!', 'Print the file robot_2026.txt.', 'Is 5 + 2 = 7?', 'The robot says: "Hello!"', 'The code is #Robot_42!', 'Try again for a 10% bonus.']
+            }
+        };
+        const recentTexts = {};
+        let portalTypingSession = null;
+        let portalTypingData = null;
+        let portalTypingQueue = Promise.resolve();
+        let currentDifficulty = 1;
+        let competitionId = null;
+        let currentLanguage = 'ru';
+        let currentLevel = 1;
+        let currentText = '';
+        let userInput = '';
+        let startTime = null;
+        let timerInterval = null;
+        let correctChars = 0;
+        let totalChars = 0;
+        let isTyping = false;
+        let dialogCallback = null;
+        let currentOpenModal = null;
+        let accuracy = 100;
+
+        // Calendar state
+        let currentCalendarMonth = new Date().getMonth();
+        let currentCalendarYear = new Date().getFullYear();
+        let selectedDateData = null;
+
+        // Statistics - now tracking both CPM and WPM with language-specific daily stats
+        let stats = {
+            totalTime: 0,
+            totalChars: 0,
+            totalWords: 0,
+            totalSessions: 0,
+            avgCpm: 0,
+            avgWpm: 0,
+            avgAccuracy: 0,
+            bestCpm: 0,
+            bestWpm: 0,
+            completedLevels: [],
+            achievements: [],
+            dailyStats: {
+                en: {},
+                uk: {},
+                ru: {},
+                de: {},
+                fr: {},
+                es: {}
+            },
+            languageStats: {
+                en: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                uk: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                ru: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                de: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                fr: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                es: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 }
+            }
+        };
+
+        // Switch language
+        function switchLanguage(lang) {
+            if (lang !== 'en' && lang !== 'ru') return;
+            if (isTyping) {
+                showAlert('Сначала заверши упражнение', 'Заверши упражнение или нажми «Заново», чтобы сменить язык.', '⚠️');
+                return;
+            }
+            
+            currentLanguage = lang;
+            
+            // Update button states
+            document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
+            document.getElementById('langUkBtn').classList.toggle('active', lang === 'uk');
+            document.getElementById('langRuBtn').classList.toggle('active', lang === 'ru');
+            document.getElementById('langDeBtn').classList.toggle('active', lang === 'de');
+            document.getElementById('langFrBtn').classList.toggle('active', lang === 'fr');
+            document.getElementById('langEsBtn').classList.toggle('active', lang === 'es');
+            
+            resetLevel();
+            saveProgress();
+        }
+
+        function setDifficulty(level) {
+            if (isTyping) {
+                showAlert('Сначала заверши упражнение', 'Заверши упражнение или нажми «Заново», чтобы изменить сложность.', '⚠️');
+                return;
+            }
+            currentDifficulty = level;
+            document.querySelectorAll('[data-difficulty]').forEach(button => {
+                button.setAttribute('aria-pressed', String(Number(button.dataset.difficulty) === level));
+            });
+            const notes = {
+                1: 'Сложность 1: буквы, пробелы и простая пунктуация. Для заглавных букв нужен Shift.',
+                2: 'Сложность 2: добавляются цифры, дефис и знак =. Для заглавных букв по-прежнему нужен Shift.',
+                3: 'Сложность 3: добавляются символы с Shift: +, %, ! и другие. Для латинских слов и @ переключайся на английскую раскладку.'
+            };
+            document.getElementById('difficultyNote').textContent = notes[level];
+            saveProgress();
+        }
+        document.querySelectorAll('[data-difficulty]').forEach(button => {
+            button.addEventListener('click', () => setDifficulty(Number(button.dataset.difficulty)));
+        });
+
+        // Get current texts based on language
+        function getCurrentTexts() {
+            switch(currentLanguage) {
+                case 'en': return textsEn;
+                case 'uk': return textsUk;
+                case 'ru': return textsRu;
+                case 'de': return textsDe;
+                case 'fr': return textsFr;
+                case 'es': return textsEs;
+                default: return textsEn;
+            }
+        }
+
+        // Get language display name
+        function getLanguageDisplayName(lang) {
+            switch(lang) {
+                case 'en': return 'English';
+                case 'uk': return 'Українська';
+                case 'ru': return 'Русский';
+                case 'de': return 'Deutsch';
+                case 'fr': return 'Français';
+                case 'es': return 'Español';
+                default: return 'English';
+            }
+        }
+
+        // Get metric label based on language (WPM for English, CPM for Ukrainian/Russian)
+        function getMetricLabel(lang) {
+            return lang === 'en' ? 'WPM' : 'CPM';
+        }
+
+        // Get metric value based on language
+        function getMetricValue(cpm, wpm, lang) {
+            return lang === 'en' ? wpm : cpm;
+        }
+
+        // Keyboard shortcuts handler
+        document.addEventListener('keydown', function(e) {
+            // Don't trigger shortcuts when typing
+            if (document.activeElement === document.getElementById('typeInput') && isTyping) {
+                return;
+            }
+
+            // Global shortcuts
+            if (e.key === 'Escape') {
+                // Close any open modal or dialog
+                if (document.getElementById('dialogOverlay').style.display === 'block') {
+                    closeDialog();
+                } else if (document.getElementById('statsModal').style.display === 'block') {
+                    closeStats();
+                } else if (document.getElementById('calendarModal').style.display === 'block') {
+                    closeCalendar();
+                } else if (document.getElementById('helpModal').style.display === 'block') {
+                    closeHelp();
+                }
+                return;
+            }
+
+            // Enter key handling
+            if (e.key === 'Enter') {
+                // If dialog is open, trigger OK button
+                if (document.getElementById('dialogOverlay').style.display === 'block') {
+                    const primaryBtn = document.querySelector('.dialog-buttons .dialog-primary');
+                    if (primaryBtn) {
+                        primaryBtn.click();
+                    }
+                    return;
+                }
+                
+                // If no modal is open and not typing, start typing
+                if (!isTyping && !currentOpenModal) {
+                    e.preventDefault();
+                    startTyping();
+                    return;
+                }
+            }
+
+            // Help shortcut
+            if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+                e.preventDefault();
+                showHelp();
+                return;
+            }
+
+            // Alt key combinations
+            if (e.altKey) {
+                switch(e.key.toLowerCase()) {
+                    case 'e':
+                        e.preventDefault();
+                        switchLanguage('en');
+                        break;
+                    case 'u':
+                        e.preventDefault();
+                        switchLanguage('uk');
+                        break;
+                    case 'r':
+                        e.preventDefault();
+                        if (!isTyping) {
+                            switchLanguage('ru');
+                        } else {
+                            resetLevel();
+                        }
+                        break;
+                    case 'd':
+                        e.preventDefault();
+                        switchLanguage('de');
+                        break;
+                    case 'f':
+                        e.preventDefault();
+                        switchLanguage('fr');
+                        break;
+                    case 's':
+                        e.preventDefault();
+                        switchLanguage('es');
+                        break;
+                    case 'n':
+                        e.preventDefault();
+                        confirmRestart();
+                        break;
+                    case 't':
+                        e.preventDefault();
+                        showStats();
+                        break;
+                    case 'c':
+                        e.preventDefault();
+                        showCalendar();
+                        break;
+                }
+            }
+
+            // Calendar navigation shortcuts (when calendar is open)
+            if (document.getElementById('calendarModal').style.display === 'block') {
+                switch(e.key) {
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        previousMonth();
+                        break;
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        nextMonth();
+                        break;
+                    case 't':
+                    case 'T':
+                        if (!e.altKey) {
+                            e.preventDefault();
+                            // Go to today
+                            currentCalendarMonth = new Date().getMonth();
+                            currentCalendarYear = new Date().getFullYear();
+                            renderCalendar();
+                        }
+                        break;
+                }
+            }
+        });
+
+        // Custom dialog functions
+        function showDialog(title, content, icon = '📢', buttons = [{text: 'OK', action: closeDialog, style: 'btn-primary dialog-primary'}]) {
+            const overlay = document.getElementById('dialogOverlay');
+            document.getElementById('dialogTitle').textContent = title;
+            document.getElementById('dialogIcon').textContent = icon;
+            
+            if (typeof content === 'string') {
+                document.getElementById('dialogContent').innerHTML = content;
+            } else {
+                document.getElementById('dialogContent').innerHTML = '';
+                document.getElementById('dialogContent').appendChild(content);
+            }
+            
+            const buttonsDiv = document.getElementById('dialogButtons');
+            buttonsDiv.innerHTML = '';
+            buttons.forEach((btn, index) => {
+                const button = document.createElement('button');
+                button.className = btn.style || 'btn-primary';
+                if (index === 0) {
+                    button.classList.add('dialog-primary');
+                }
+                button.textContent = btn.text;
+                button.onclick = btn.action;
+                buttonsDiv.appendChild(button);
+            });
+            
+            overlay.style.display = 'block';
+            
+            // Focus the primary button for Enter key
+            setTimeout(() => {
+                const primaryBtn = document.querySelector('.dialog-buttons .dialog-primary');
+                if (primaryBtn) {
+                    primaryBtn.focus();
+                }
+            }, 100);
+        }
+
+        function closeDialog() {
+            document.getElementById('dialogOverlay').style.display = 'none';
+            if (dialogCallback) {
+                dialogCallback();
+                dialogCallback = null;
+            }
+        }
+
+        function showAlert(title, message, icon = '📢') {
+            showDialog(title, message, icon);
+        }
+
+        function showLevelComplete(level, cpm, wpm, accuracy, time) {
+            const content = document.createElement('div');
+            content.innerHTML = `
+                <div class="dialog-stats">
+                    <div class="dialog-stat-row">
+                        <span>⚡ Знаков/мин:</span>
+                        <strong>${cpm}</strong>
+                    </div>
+                    <div class="dialog-stat-row">
+                        <span>📝 Усл. слов/мин:</span>
+                        <strong>${wpm}</strong>
+                    </div>
+                    <div class="dialog-stat-row">
+                        <span>🎯 Точность:</span>
+                        <strong>${accuracy}%</strong>
+                    </div>
+                    <div class="dialog-stat-row">
+                        <span>⏱️ Время:</span>
+                        <strong>${Math.round(time)} с</strong>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; text-align: center;">
+                    ${level < 20 ? `Готов к уровню ${level + 1}?` : '🏆 Все уровни пройдены!'}
+                </p>
+            `;
+            
+            showDialog(`Уровень ${level} пройден!`, content.innerHTML, '🎉');
+        }
+
+        function confirmRestart() {
+            showDialog(
+                'Начать с первого уровня?',
+                'Перейти к первому уровню? Статистика сохранится.',
+                '🔄',
+                [
+                    {text: 'Отмена', action: closeDialog, style: 'btn-secondary'},
+                    {text: 'Начать сначала', action: () => { restartFromLevel1(); closeDialog(); }, style: 'btn-warning dialog-primary'}
+                ]
+            );
+        }
+
+        function restartFromLevel1() {
+            currentLevel = 1;
+            resetLevel();
+            updateUI();
+            saveProgress();
+            showAlert('Готово!', 'Начинай с первого уровня. Удачи!', '✅');
+        }
+
+        function confirmClearProgress() {
+            showDialog(
+                'Очистить статистику?',
+                'Удалить всю статистику в этом браузере? Это действие нельзя отменить.',
+                '⚠️',
+                [
+                    {text: 'Отмена', action: closeDialog, style: 'btn-secondary'},
+                    {text: 'Очистить', action: () => { clearProgress(); closeDialog(); }, style: 'btn-danger dialog-primary'}
+                ]
+            );
+        }
+
+        // Show help modal
+        function showHelp() {
+            currentOpenModal = 'help';
+            document.getElementById('helpModal').style.display = 'block';
+        }
+
+        function closeHelp() {
+            currentOpenModal = null;
+            document.getElementById('helpModal').style.display = 'none';
+        }
+
+        // Get today's date string
+        function getDateString(date = new Date()) {
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        }
+
+        // Update daily statistics - now language-specific
+        function updateDailyStats(cpm, wpm, chars, words, time, acc) {
+            const today = getDateString();
+            const langDailyStats = stats.dailyStats[currentLanguage];
+            
+            if (!langDailyStats[today]) {
+                langDailyStats[today] = {
+                    cpm: 0,
+                    wpm: 0,
+                    accuracy: 0,
+                    chars: 0,
+                    words: 0,
+                    time: 0,
+                    sessions: 0,
+                    levels: [],
+                    bestCpm: 0,
+                    bestWpm: 0
+                };
+            }
+            
+            const todayStats = langDailyStats[today];
+            todayStats.sessions++;
+            todayStats.chars += chars;
+            todayStats.words += words;
+            todayStats.time += time;
+            
+            todayStats.cpm = Math.round((todayStats.cpm * (todayStats.sessions - 1) + cpm) / todayStats.sessions);
+            todayStats.wpm = Math.round((todayStats.wpm * (todayStats.sessions - 1) + wpm) / todayStats.sessions);
+            todayStats.accuracy = Math.round((todayStats.accuracy * (todayStats.sessions - 1) + acc) / todayStats.sessions);
+            
+            if (cpm > todayStats.bestCpm) {
+                todayStats.bestCpm = cpm;
+            }
+            
+            if (wpm > todayStats.bestWpm) {
+                todayStats.bestWpm = wpm;
+            }
+            
+            if (!todayStats.levels.includes(currentLevel)) {
+                todayStats.levels.push(currentLevel);
+            }
+        }
+
+        // Calculate progress between days - now language-specific
+        function calculateProgress(date1, date2, lang) {
+            const langDailyStats = stats.dailyStats[lang];
+            const stats1 = langDailyStats[date1];
+            const stats2 = langDailyStats[date2];
+            
+            if (!stats1 || !stats2) return null;
+            
+            const cpmChange = stats1.cpm > 0 ? ((stats2.cpm - stats1.cpm) / stats1.cpm * 100).toFixed(1) : 0;
+            const wpmChange = stats1.wpm > 0 ? ((stats2.wpm - stats1.wpm) / stats1.wpm * 100).toFixed(1) : 0;
+            const accuracyChange = stats1.accuracy > 0 ? ((stats2.accuracy - stats1.accuracy) / stats1.accuracy * 100).toFixed(1) : 0;
+            
+            return {
+                cpm: cpmChange,
+                wpm: wpmChange,
+                accuracy: accuracyChange,
+                cpmValue: stats2.cpm - stats1.cpm,
+                wpmValue: stats2.wpm - stats1.wpm,
+                accuracyValue: stats2.accuracy - stats1.accuracy
+            };
+        }
+
+        // Show calendar
+        function showCalendar() {
+            currentOpenModal = 'calendar';
+            document.getElementById('calendarLangIndicator').textContent = getLanguageDisplayName(currentLanguage);
+            renderCalendar();
+            document.getElementById('calendarModal').style.display = 'block';
+        }
+
+        function closeCalendar() {
+            currentOpenModal = null;
+            document.getElementById('calendarModal').style.display = 'none';
+        }
+
+        function renderCalendar() {
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            
+            document.getElementById('currentMonth').textContent = `${monthNames[currentCalendarMonth]} ${currentCalendarYear}`;
+            
+            const firstDay = new Date(currentCalendarYear, currentCalendarMonth, 1).getDay();
+            const daysInMonth = new Date(currentCalendarYear, currentCalendarMonth + 1, 0).getDate();
+            const daysInPrevMonth = new Date(currentCalendarYear, currentCalendarMonth, 0).getDate();
+            
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+            
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayHeaders.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'calendar-day-header';
+                header.textContent = day;
+                grid.appendChild(header);
+            });
+            
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.innerHTML = `<div class="calendar-day-number">${daysInPrevMonth - i}</div>`;
+                grid.appendChild(day);
+            }
+            
+            const today = new Date();
+            const todayString = getDateString(today);
+            const langDailyStats = stats.dailyStats[currentLanguage];
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                const currentDate = new Date(currentCalendarYear, currentCalendarMonth, day);
+                const dateString = getDateString(currentDate);
+                
+                if (dateString === todayString) {
+                    dayElement.classList.add('today');
+                }
+                
+                if (langDailyStats[dateString]) {
+                    dayElement.classList.add('has-data');
+                    const dayStats = langDailyStats[dateString];
+                    
+                    const prevDate = new Date(currentDate);
+                    prevDate.setDate(prevDate.getDate() - 1);
+                    const prevDateString = getDateString(prevDate);
+                    
+                    let progressIndicator = '';
+                    if (langDailyStats[prevDateString]) {
+                        const progress = calculateProgress(prevDateString, dateString, currentLanguage);
+                        if (progress) {
+                            // Use appropriate metric based on language
+                            const metricChange = currentLanguage === 'en' ? parseFloat(progress.wpm) : parseFloat(progress.cpm);
+                            if (metricChange > 0) {
+                                progressIndicator = `<div class="progress-indicator positive">↑${Math.abs(metricChange)}%</div>`;
+                            } else if (metricChange < 0) {
+                                progressIndicator = `<div class="progress-indicator negative">↓${Math.abs(metricChange)}%</div>`;
+                            }
+                        }
+                    }
+                    
+                    // Display WPM for English, CPM for Ukrainian/Russian
+                    const metricValue = getMetricValue(dayStats.cpm, dayStats.wpm, currentLanguage);
+                    const metricLabel = getMetricLabel(currentLanguage);
+                    
+                    dayElement.innerHTML = `
+                        <div class="calendar-day-number">${day}</div>
+                        <div class="calendar-day-stats">${metricValue} ${metricLabel}</div>
+                        ${progressIndicator}
+                    `;
+                } else {
+                    dayElement.innerHTML = `<div class="calendar-day-number">${day}</div>`;
+                }
+                
+                dayElement.onclick = () => showDayStats(dateString, day);
+                grid.appendChild(dayElement);
+            }
+            
+            const totalCells = grid.children.length - 7;
+            const remainingCells = 35 - totalCells;
+            for (let day = 1; day <= remainingCells; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day other-month';
+                dayElement.innerHTML = `<div class="calendar-day-number">${day}</div>`;
+                grid.appendChild(dayElement);
+            }
+        }
+
+        function previousMonth() {
+            currentCalendarMonth--;
+            if (currentCalendarMonth < 0) {
+                currentCalendarMonth = 11;
+                currentCalendarYear--;
+            }
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentCalendarMonth++;
+            if (currentCalendarMonth > 11) {
+                currentCalendarMonth = 0;
+                currentCalendarYear++;
+            }
+            renderCalendar();
+        }
+
+        function showDayStats(dateString, day) {
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            
+            const dailyStatsDiv = document.getElementById('dailyStats');
+            const selectedDateDiv = document.getElementById('selectedDate');
+            
+            selectedDateDiv.textContent = `${monthNames[currentCalendarMonth]} ${day}, ${currentCalendarYear}`;
+            
+            const langDailyStats = stats.dailyStats[currentLanguage];
+            const dayStats = langDailyStats[dateString];
+            
+            if (dayStats) {
+                const statsGrid = document.getElementById('dailyStatsGrid');
+                statsGrid.innerHTML = `
+                    <div class="daily-stat-item">
+                        <div class="daily-stat-value">${dayStats.cpm}</div>
+                        <div class="daily-stat-label">Avg CPM</div>
+                    </div>
+                    <div class="daily-stat-item">
+                        <div class="daily-stat-value">${dayStats.wpm}</div>
+                        <div class="daily-stat-label">Avg WPM</div>
+                    </div>
+                    <div class="daily-stat-item">
+                        <div class="daily-stat-value">${dayStats.accuracy}%</div>
+                        <div class="daily-stat-label">Accuracy</div>
+                    </div>
+                    <div class="daily-stat-item">
+                        <div class="daily-stat-value">${dayStats.sessions}</div>
+                        <div class="daily-stat-label">Sessions</div>
+                    </div>
+                    <div class="daily-stat-item">
+                        <div class="daily-stat-value">${dayStats.chars}</div>
+                        <div class="daily-stat-label">Characters</div>
+                    </div>
+                    <div class="daily-stat-item">
+                        <div class="daily-stat-value">${dayStats.words}</div>
+                        <div class="daily-stat-label">Words</div>
+                    </div>
+                    <div class="daily-stat-item">
+                        <div class="daily-stat-value">${Math.round(dayStats.time / 60)}</div>
+                        <div class="daily-stat-label">Minutes</div>
+                    </div>
+                    <div class="daily-stat-item">
+                        <div class="daily-stat-value">${dayStats.bestCpm}</div>
+                        <div class="daily-stat-label">Best CPM</div>
+                    </div>
+                    <div class="daily-stat-item">
+                        <div class="daily-stat-value">${dayStats.bestWpm}</div>
+                        <div class="daily-stat-label">Best WPM</div>
+                    </div>
+                `;
+                
+                const prevDate = new Date(currentCalendarYear, currentCalendarMonth, day - 1);
+                const prevDateString = getDateString(prevDate);
+                const progressDiv = document.getElementById('progressComparison');
+                
+                if (langDailyStats[prevDateString]) {
+                    const progress = calculateProgress(prevDateString, dateString, currentLanguage);
+                    if (progress) {
+                        const cpmArrow = progress.cpmValue >= 0 ? '📈' : '📉';
+                        const wpmArrow = progress.wpmValue >= 0 ? '📈' : '📉';
+                        const accArrow = progress.accuracyValue >= 0 ? '📈' : '📉';
+                        
+                        progressDiv.innerHTML = `
+                            <div style="text-align: center; width: 100%;">
+                                <strong>Progress from Previous Day:</strong><br>
+                                <span style="margin: 5px;">CPM: ${cpmArrow} ${progress.cpmValue >= 0 ? '+' : ''}${progress.cpmValue} (${progress.cpm >= 0 ? '+' : ''}${progress.cpm}%)</span><br>
+                                <span style="margin: 5px;">WPM: ${wpmArrow} ${progress.wpmValue >= 0 ? '+' : ''}${progress.wpmValue} (${progress.wpm >= 0 ? '+' : ''}${progress.wpm}%)</span><br>
+                                <span style="margin: 5px;">Accuracy: ${accArrow} ${progress.accuracyValue >= 0 ? '+' : ''}${progress.accuracyValue}% (${progress.accuracy >= 0 ? '+' : ''}${progress.accuracy}%)</span>
+                            </div>
+                        `;
+                    } else {
+                        progressDiv.innerHTML = '';
+                    }
+                } else {
+                    progressDiv.innerHTML = '<div style="text-align: center; color: #666;">No previous day data for comparison</div>';
+                }
+            } else {
+                const statsGrid = document.getElementById('dailyStatsGrid');
+                statsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #666;">No activity recorded for this day</div>';
+                document.getElementById('progressComparison').innerHTML = '';
+            }
+            
+            dailyStatsDiv.style.display = 'block';
+        }
+
+        // Load signed-in student's progress; guests start with an empty session.
+        function loadProgress() {
+            const saved = portalTypingSession && portalTypingSession.role === 'student' && portalTypingData ? JSON.stringify(portalTypingData) : null;
+            if (saved) {
+                const data = JSON.parse(saved);
+                currentLevel = data.currentLevel || 1;
+                currentLanguage = ['en', 'ru'].includes(data.currentLanguage) ? data.currentLanguage : 'ru';
+                stats = data.stats || stats;
+                
+                // Ensure language-specific daily stats structure exists
+                if (!stats.dailyStats || typeof stats.dailyStats !== 'object' || !stats.dailyStats.en) {
+                    stats.dailyStats = {
+                        en: {},
+                        uk: {},
+                        ru: {},
+                        de: {},
+                        fr: {},
+                        es: {}
+                    };
+                }
+                
+                if (!stats.languageStats) {
+                    stats.languageStats = {
+                        en: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                        uk: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                        ru: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                        de: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                        fr: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                        es: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 }
+                    };
+                }
+                
+                // Update language buttons
+                document.getElementById('langEnBtn').classList.toggle('active', currentLanguage === 'en');
+                document.getElementById('langUkBtn').classList.toggle('active', currentLanguage === 'uk');
+                document.getElementById('langRuBtn').classList.toggle('active', currentLanguage === 'ru');
+                document.getElementById('langDeBtn').classList.toggle('active', currentLanguage === 'de');
+                document.getElementById('langFrBtn').classList.toggle('active', currentLanguage === 'fr');
+                document.getElementById('langEsBtn').classList.toggle('active', currentLanguage === 'es');
+                setDifficulty([1, 2, 3].includes(data.currentDifficulty) ? data.currentDifficulty : 1);
+                updateUI();
+            }
+        }
+
+        // Only signed-in students save progress.
+        function saveProgress() {
+            const data = {
+                currentLevel: currentLevel,
+                currentLanguage: currentLanguage,
+                currentDifficulty: currentDifficulty,
+                stats: stats
+            };
+            if (portalTypingSession && portalTypingSession.role === 'student') {
+                data.sessions = stats.totalSessions;
+                data.bestCpm = stats.bestCpm;
+                const requestBody = JSON.stringify({kind:'typing',payload:data});
+                portalTypingQueue = portalTypingQueue.then(() => fetch('/api/progress', { method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json', 'X-CSRF-Token':portalTypingSession.csrf }, body:requestBody })).then(response => {
+                    if (!response.ok) throw new Error('save failed');
+                }).catch(() => { document.querySelector('.storage-note').textContent = 'Не удалось сохранить результат в профиль. Проверьте вход и соединение.'; });
+            }
+        }
+
+        // Update UI elements
+        function updateUI() {
+            document.getElementById('currentLevel').textContent = currentLevel;
+            const progress = (currentLevel / 20) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = Math.round(progress) + '%';
+        }
+
+        // Start typing session
+        function prepareText(text) {
+            currentText = text;
+            userInput = '';
+            correctChars = 0;
+            totalChars = 0;
+            accuracy = 100;
+            isTyping = true;
+            document.getElementById('typeInput').value = '';
+            document.getElementById('typeInput').disabled = false;
+            displayText();
+            document.getElementById('typeInput').focus();
+            if (window.innerWidth <= 600) {
+                setTimeout(() => { document.getElementById('textDisplay').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+            }
+            startTime = Date.now();
+            startTimer();
+        }
+
+        function startTyping() {
+            if (isTyping) return;
+            
+            const texts = currentDifficulty === 1 ? getCurrentTexts() : practiceTexts[currentLanguage][currentDifficulty];
+            const recentKey = currentLanguage + '-' + currentDifficulty;
+            const recent = recentTexts[recentKey] || (recentTexts[recentKey] = []);
+            const choices = texts.map((_, index) => index).filter(index => !recent.includes(index));
+            const selected = choices[Math.floor(Math.random() * choices.length)];
+            const text = texts[selected];
+            recent.push(selected);
+            if (recent.length > Math.min(10, texts.length - 1)) recent.shift();
+            competitionId = null;
+            document.getElementById('competition-note').textContent = 'Практика: результат не попадает в таблицу лидеров.';
+            prepareText(text);
+        }
+
+        document.getElementById('competition-start').addEventListener('click', async function () {
+            if (isTyping || !portalTypingSession || portalTypingSession.role !== 'student') return;
+            const button = this;
+            button.disabled = true;
+            try {
+                const response = await fetch('/api/typing/start', {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-Token':portalTypingSession.csrf}, body:JSON.stringify({language:currentLanguage,difficulty:currentDifficulty})});
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || 'Не удалось начать зачёт.');
+                competitionId = result.id;
+                document.getElementById('practice-level').hidden = true;
+                document.getElementById('competition-level').hidden = false;
+                document.querySelector('.progress-bar').hidden = true;
+                document.getElementById('competition-note').textContent = 'Зачёт начался: исправь ошибки и напечатай весь текст. Результат сохранится в профиль.';
+                prepareText(result.text);
+            } catch (error) { showAlert('Зачёт', error.message, '⚠️'); }
+            finally { button.disabled = false; }
+        });
+
+        // Display text with formatting
+        function displayText() {
+            const display = document.getElementById('textDisplay');
+            display.innerHTML = '';
+            const caret = document.getElementById('typeInput').selectionStart;
+            
+            for (let i = 0; i < Math.max(currentText.length, userInput.length); i++) {
+                const span = document.createElement('span');
+                span.textContent = i < userInput.length ? userInput[i] : currentText[i];
+                span.dataset.index = i;
+                
+                if (i < userInput.length) {
+                    if (userInput[i] === currentText[i]) {
+                        span.classList.add('correct');
+                    } else {
+                        span.classList.add('incorrect');
+                    }
+                }
+                if (i === caret) span.classList.add('current');
+                
+                display.appendChild(span);
+            }
+            if (caret >= Math.max(currentText.length, userInput.length)) {
+                const end = document.createElement('span');
+                end.className = 'end-caret';
+                display.appendChild(end);
+            }
+
+            const feedback = document.getElementById('typingFeedback');
+            let firstError = -1;
+            for (let i = 0; i < userInput.length; i++) {
+                if (userInput[i] !== currentText[i]) { firstError = i; break; }
+            }
+            feedback.hidden = firstError < 0;
+            if (firstError >= 0) {
+                const describe = (character) => character === undefined ? 'лишний символ' : character === ' ' ? 'пробел' : `«${character}»`;
+                const expected = currentText[firstError];
+                const actual = userInput[firstError];
+                const caseHint = expected && actual && expected !== actual && expected.toLocaleLowerCase() === actual.toLocaleLowerCase()
+                    ? ' Обрати внимание на заглавную или строчную букву.' : '';
+                feedback.textContent = `Ошибка на позиции ${firstError + 1}: нужно ${describe(expected)}, введено ${describe(actual)}.${caseHint} Исправь её, чтобы закончить упражнение.`;
+            } else {
+                feedback.textContent = '';
+            }
+
+            if (window.innerWidth <= 600 && userInput.length > 0) {
+                const current = display.querySelector('.current');
+                if (current) {
+                    current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            }
+        }
+
+        // Start timer - now calculating both CPM and WPM
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                document.getElementById('timer').textContent = elapsed;
+                
+                if (elapsed > 0) {
+                    const minutes = elapsed / 60;
+                    
+                    // Calculate CPM (Characters Per Minute)
+                    const correctNow = Array.from(userInput).filter((char, index) => char === currentText[index]).length;
+                    const cpm = Math.round(correctNow / minutes);
+                    document.getElementById('cpm').textContent = cpm;
+                    
+                    // Calculate WPM (Words Per Minute) - standard is CPM / 5
+                    const wpm = Math.round(cpm / 5);
+                    document.getElementById('wpm').textContent = wpm;
+                }
+            }, 100);
+        }
+
+        // Stop timer
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        // The text display is the visible typing surface; the input retains native editing and keyboard support.
+        document.getElementById('textDisplay').addEventListener('mousedown', function (event) {
+            if (!isTyping) return;
+            event.preventDefault();
+            const input = document.getElementById('typeInput');
+            const index = event.target.dataset.index;
+            input.focus();
+            const position = index === undefined ? input.value.length : Math.min(Number(index), input.value.length);
+            input.setSelectionRange(position, position);
+            displayText();
+        });
+        document.getElementById('typeInput').addEventListener('keyup', function (event) {
+            if (isTyping && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) displayText();
+        });
+
+        // Handle input
+        document.getElementById('typeInput').addEventListener('input', function(e) {
+            if (!isTyping) return;
+            
+            userInput = e.target.value;
+            if (e.inputType && e.inputType.startsWith('insert') && e.data) {
+                const start = Math.max(0, e.target.selectionStart - e.data.length);
+                for (let i = 0; i < e.data.length; i++) {
+                    totalChars++;
+                    if (e.data[i] === currentText[start + i]) correctChars++;
+                }
+            }
+            
+            accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+            document.getElementById('accuracy').textContent = accuracy;
+            
+            displayText();
+            
+            if (userInput === currentText) {
+                completeLevel();
+            }
+        });
+
+        // Complete level - now tracking both CPM and WPM
+        function completeLevel() {
+            stopTimer();
+            isTyping = false;
+            if (competitionId) {
+                const id = competitionId;
+                const text = userInput;
+                document.getElementById('typeInput').disabled = true;
+                const reportedAccuracy = accuracy;
+                fetch('/api/typing/finish', {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-Token':portalTypingSession.csrf}, body:JSON.stringify({id:id,text:text,accuracy:reportedAccuracy})})
+                    .then(async response => { const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Не удалось сохранить зачёт.'); return result; })
+                    .then(result => { resetLevel(); if (window.parent !== window) window.parent.postMessage({type:'robosite-typing-result'}, location.origin); showDialog('Зачёт завершён!', `<p>Скорость: <strong>${result.cpm} знаков в минуту</strong> · точность: ${reportedAccuracy}%</p><p>Текст: ${result.chars} знаков · время: ${result.elapsed} с</p><p>Результат сохранён в профиле и таблице лидеров.</p>`, '🏁'); })
+                    .catch(error => { resetLevel(); showAlert('Зачёт не сохранён', error.message, '⚠️'); });
+                return;
+            }
+            
+            const elapsed = Math.max(0.1, (Date.now() - startTime) / 1000);
+            const chars = currentText.length;
+            const words = currentText.split(' ').length;
+            const minutes = elapsed / 60;
+            
+            // Calculate CPM (Characters Per Minute)
+            const cpm = Math.round(chars / minutes);
+            
+            // Calculate WPM (Words Per Minute)
+            const wpm = Math.round(cpm / 5);
+            
+            // Update daily stats with language specificity
+            updateDailyStats(cpm, wpm, chars, words, elapsed, accuracy);
+            
+            // Update overall stats
+            stats.totalTime += elapsed;
+            stats.totalChars += chars;
+            stats.totalWords += words;
+            stats.totalSessions++;
+            
+            // Update language-specific stats
+            const langStats = stats.languageStats[currentLanguage];
+            langStats.sessions++;
+            langStats.totalChars += chars;
+            langStats.totalWords += words;
+            langStats.totalTime = (langStats.totalTime || 0) + elapsed;
+            langStats.avgCpm = Math.round(langStats.totalChars / (langStats.totalTime / 60));
+            langStats.avgWpm = Math.round(langStats.avgCpm / 5);
+            
+            // Update best scores
+            if (cpm > stats.bestCpm) {
+                stats.bestCpm = cpm;
+            }
+            
+            if (wpm > stats.bestWpm) {
+                stats.bestWpm = wpm;
+            }
+            
+            if (!stats.completedLevels.includes(currentLevel)) {
+                stats.completedLevels.push(currentLevel);
+            }
+            
+            // Calculate averages
+            stats.avgCpm = Math.round(stats.totalChars / (stats.totalTime / 60));
+            stats.avgWpm = Math.round(stats.avgCpm / 5);
+            stats.avgAccuracy = Math.round((stats.avgAccuracy * (stats.totalSessions - 1) + accuracy) / stats.totalSessions);
+            
+            checkAchievements(cpm, wpm, accuracy);
+
+            if (portalTypingSession && portalTypingSession.role === 'student') {
+                fetch('/api/activity', { method:'POST', headers:{ 'Content-Type':'application/json', 'X-CSRF-Token':portalTypingSession.csrf }, body:JSON.stringify({kind:'typing',detail:`Тренажёр: ${cpm} знаков/мин, точность ${accuracy}%, язык ${currentLanguage}, сложность ${currentDifficulty}`}) });
+            }
+            
+            saveProgress();
+            
+            showLevelComplete(currentLevel, cpm, wpm, accuracy, elapsed);
+            
+            if (currentLevel < 20) {
+                currentLevel++;
+                updateUI();
+                saveProgress();
+            }
+            
+            resetLevel();
+        }
+
+        // Check and award achievements - updated for CPM and multilingual
+        function checkAchievements(cpm, wpm, acc) {
+            if (cpm >= 300 && !stats.achievements.includes('speed_demon_cpm')) {
+                stats.achievements.push('speed_demon_cpm');
+            }
+            if (wpm >= 60 && !stats.achievements.includes('speed_demon_wpm')) {
+                stats.achievements.push('speed_demon_wpm');
+            }
+            if (acc >= 95 && !stats.achievements.includes('perfectionist')) {
+                stats.achievements.push('perfectionist');
+            }
+            if (stats.completedLevels.length >= 10 && !stats.achievements.includes('halfway_there')) {
+                stats.achievements.push('halfway_there');
+            }
+            if (stats.completedLevels.length === 20 && !stats.achievements.includes('master_typist')) {
+                stats.achievements.push('master_typist');
+            }
+            
+            // Check for multilingual achievement
+            let languagesUsed = 0;
+            if (stats.languageStats.en.sessions > 0) languagesUsed++;
+            if (stats.languageStats.uk.sessions > 0) languagesUsed++;
+            if (stats.languageStats.ru.sessions > 0) languagesUsed++;
+            if (stats.languageStats.de.sessions > 0) languagesUsed++;
+            if (stats.languageStats.fr.sessions > 0) languagesUsed++;
+            if (stats.languageStats.es.sessions > 0) languagesUsed++;
+            
+            if (languagesUsed >= 2 && !stats.achievements.includes('bilingual')) {
+                stats.achievements.push('bilingual');
+            }
+            if (languagesUsed >= 3 && !stats.achievements.includes('trilingual')) {
+                stats.achievements.push('trilingual');
+            }
+            if (languagesUsed >= 5 && !stats.achievements.includes('polyglot')) {
+                stats.achievements.push('polyglot');
+            }
+            if (languagesUsed === 6 && !stats.achievements.includes('language_master')) {
+                stats.achievements.push('language_master');
+            }
+        }
+
+        // Reset current level
+        function resetLevel() {
+            stopTimer();
+            isTyping = false;
+            competitionId = null;
+            document.getElementById('practice-level').hidden = false;
+            document.getElementById('competition-level').hidden = true;
+            document.querySelector('.progress-bar').hidden = false;
+            document.getElementById('competition-note').textContent = portalTypingSession && portalTypingSession.role === 'student' ? 'Зачёт: длинный случайный текст, результат идёт в таблицу лидеров.' : 'Для зачёта войди в профиль. Текст — около 200–300 знаков; результат попадёт в таблицу лидеров.';
+            userInput = '';
+            accuracy = 100;
+            document.getElementById('typeInput').value = '';
+            document.getElementById('typeInput').disabled = true;
+            document.getElementById('typingFeedback').hidden = true;
+            document.getElementById('typingFeedback').textContent = '';
+            document.getElementById('timer').textContent = '0';
+            document.getElementById('cpm').textContent = '0';
+            document.getElementById('wpm').textContent = '0';
+            document.getElementById('accuracy').textContent = '100';
+            document.getElementById('textDisplay').textContent = 'Нажми «Начать» или Enter и набери текст.';
+        }
+
+        // Show statistics modal - updated for CPM and WPM
+        function showStats() {
+            if (!portalTypingSession || portalTypingSession.role !== 'student') { showAlert('Нужен вход', 'История результатов доступна после входа в профиль.', '🔒'); return; }
+            currentOpenModal = 'stats';
+            document.getElementById('totalTime').textContent = Math.round(stats.totalTime / 60);
+            document.getElementById('avgCpm').textContent = stats.avgCpm || 0;
+            document.getElementById('avgWpm').textContent = stats.avgWpm || 0;
+            document.getElementById('avgAccuracy').textContent = stats.avgAccuracy || 0;
+            document.getElementById('completedLevels').textContent = stats.completedLevels.length;
+            document.getElementById('totalChars').textContent = stats.totalChars;
+            document.getElementById('totalWords').textContent = stats.totalWords;
+            document.getElementById('bestCpm').textContent = stats.bestCpm;
+            document.getElementById('bestWpm').textContent = stats.bestWpm;
+            
+            const achievementsDiv = document.getElementById('achievements');
+            achievementsDiv.innerHTML = '';
+            
+            const achievementsList = [
+                { id: 'speed_demon_cpm', name: 'Быстрые пальцы', desc: 'Достичь 300 знаков в минуту' },
+                { id: 'speed_demon_wpm', name: 'Быстрая печать', desc: 'Достичь 60 условных слов в минуту' },
+                { id: 'perfectionist', name: 'Мастер точности', desc: 'Достичь точности 95%' },
+                { id: 'halfway_there', name: 'Половина пути', desc: 'Пройти 10 уровней' },
+                { id: 'master_typist', name: 'Мастер печати', desc: 'Пройти все 20 уровней' },
+                { id: 'bilingual', name: 'Два языка', desc: 'Тренироваться на двух языках' },
+                { id: 'trilingual', name: 'Три языка', desc: 'Тренироваться на трёх языках' },
+                { id: 'polyglot', name: 'Полиглот', desc: 'Тренироваться на пяти языках' },
+                { id: 'language_master', name: 'Знаток языков', desc: 'Тренироваться на шести языках' }
+            ];
+            
+            achievementsList.forEach(ach => {
+                if (stats.achievements.includes(ach.id)) {
+                    const div = document.createElement('div');
+                    div.className = 'achievement';
+                    div.innerHTML = `<div><strong>${ach.name}</strong><br><small>${ach.desc}</small></div>`;
+                    achievementsDiv.appendChild(div);
+                }
+            });
+            
+            if (stats.achievements.length === 0) {
+                achievementsDiv.innerHTML = '<p style="text-align: center; color: #666;">Достижений пока нет. Продолжай тренироваться!</p>';
+            }
+            
+            document.getElementById('statsModal').style.display = 'block';
+        }
+
+        // Close statistics modal
+        function closeStats() {
+            currentOpenModal = null;
+            document.getElementById('statsModal').style.display = 'none';
+        }
+
+        // Clear all progress
+        function clearProgress() {
+            if (!portalTypingSession || portalTypingSession.role !== 'student') localStorage.removeItem('typingGameProgress');
+            currentLevel = 1;
+            currentLanguage = 'ru';
+            stats = {
+                totalTime: 0,
+                totalChars: 0,
+                totalWords: 0,
+                totalSessions: 0,
+                avgCpm: 0,
+                avgWpm: 0,
+                avgAccuracy: 0,
+                bestCpm: 0,
+                bestWpm: 0,
+                completedLevels: [],
+                achievements: [],
+                dailyStats: {
+                    en: {},
+                    uk: {},
+                    ru: {},
+                    de: {},
+                    fr: {},
+                    es: {}
+                },
+                languageStats: {
+                    en: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                    uk: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                    ru: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                    de: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                    fr: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 },
+                    es: { sessions: 0, totalChars: 0, totalWords: 0, avgCpm: 0, avgWpm: 0 }
+                }
+            };
+            
+            document.getElementById('langEnBtn').classList.remove('active');
+            document.getElementById('langUkBtn').classList.remove('active');
+            document.getElementById('langRuBtn').classList.add('active');
+            document.getElementById('langDeBtn').classList.remove('active');
+            document.getElementById('langFrBtn').classList.remove('active');
+            document.getElementById('langEsBtn').classList.remove('active');
+            
+            updateUI();
+            if (portalTypingSession && portalTypingSession.role === 'student') saveProgress();
+            closeStats();
+            showAlert('Статистика очищена', 'Вся статистика в этом браузере удалена.', '✅');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('statsModal');
+            const calendarModal = document.getElementById('calendarModal');
+            const helpModal = document.getElementById('helpModal');
+            const overlay = document.getElementById('dialogOverlay');
+            
+            if (event.target === modal) {
+                closeStats();
+            }
+            
+            if (event.target === calendarModal) {
+                closeCalendar();
+            }
+            
+            if (event.target === helpModal) {
+                closeHelp();
+            }
+            
+            if (window.innerWidth > 600 && event.target === overlay) {
+                closeDialog();
+            }
+        }
+
+        // Initialize on load
+        window.onload = async function() {
+            try {
+                // Удаляем данные старого гостевого режима; новые гостевые результаты не сохраняются.
+                try { localStorage.removeItem('typingGameProgress'); } catch (_) {}
+                const response = await fetch('/api/session', {cache:'no-store'});
+                if (response.ok) portalTypingSession = await response.json();
+                if (portalTypingSession && portalTypingSession.role === 'student') {
+                    const progressResponse = await fetch('/api/progress', {cache:'no-store'});
+                    if (!progressResponse.ok) throw new Error('Не удалось загрузить прогресс');
+                    portalTypingData = (await progressResponse.json()).progress.typing || null;
+                    document.querySelector('.storage-note').textContent = 'Результаты сохраняются в вашем профиле.';
+                    document.getElementById('competition-start').disabled = false;
+                    document.getElementById('competition-note').textContent = 'Зачёт: длинный случайный текст, результат идёт в таблицу лидеров.';
+                }
+            } catch (_) {
+                document.querySelector('.storage-note').textContent = 'Не удалось загрузить профиль. Обновите страницу.';
+                return;
+            }
+            loadProgress();
+            document.getElementById('show-stats').hidden = !portalTypingSession || portalTypingSession.role !== 'student';
+            updateUI();
+            
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(event) {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+        };
+
+        // Prevent cheating with paste
+        document.getElementById('typeInput').addEventListener('paste', function(e) {
+            e.preventDefault();
+            showAlert('Набери самостоятельно', 'Вставка отключена: напечатай текст сам. 😊', '⚠️');
+        });
+
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            setTimeout(() => {
+                if (isTyping) {
+                    document.getElementById('typeInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 100);
+        });
+
+        // Prevent pull-to-refresh on mobile
+        let touchStartY = 0;
+        document.addEventListener('touchstart', function(e) {
+            touchStartY = e.touches[0].clientY;
+        }, { passive: false });
+
+        document.addEventListener('touchmove', function(e) {
+            const touchY = e.touches[0].clientY;
+            const touchDiff = touchY - touchStartY;
+            
+            if (touchDiff > 0 && window.scrollY === 0) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
+

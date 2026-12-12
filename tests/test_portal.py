@@ -1,0 +1,217 @@
+import http.cookiejar
+import json
+import os
+import socket
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PortalTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.env = dict(os.environ, ROBOSITE_DATA=self.tmp.name, PYTHONIOENCODING='utf-8')
+        result = subprocess.run([sys.executable, str(ROOT / 'server/portal.py'), '--init-admin'], env=self.env, capture_output=True, text=True, check=True)
+        self.admin_code = result.stdout.strip().split()[-1]
+        with socket.socket() as sock:
+            sock.bind(('127.0.0.1', 0)); self.port = sock.getsockname()[1]
+        self.base = f'http://127.0.0.1:{self.port}'
+        self.process = subprocess.Popen([sys.executable, str(ROOT / 'server/portal.py'), '--port', str(self.port)], env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        for _ in range(100):
+            try: self.get('/api/session'); break
+            except urllib.error.URLError: time.sleep(.02)
+        else: self.fail('server did not start')
+
+    def tearDown(self):
+        self.process.terminate(); self.process.wait(timeout=5); self.tmp.cleanup()
+
+    def get(self, path):
+        with self.client.open(self.base + path) as response: return json.load(response)
+
+    def post(self, path, body, csrf=''):
+        req = urllib.request.Request(self.base + path, data=json.dumps(body).encode(), headers={'Content-Type':'application/json', 'Origin':self.base, 'X-CSRF-Token':csrf}, method='POST')
+        with self.client.open(req) as response: return json.load(response)
+
+    def login(self, code, admin=False):
+        self.post('/api/login', {'code':code, 'admin':admin})
+        return self.get('/api/session')
+
+    def test_isolation_expiry_and_access(self):
+        with self.client.open(self.base + '/lessons/python/') as response: self.assertTrue(response.url.endswith('/login.html'))
+        for path in ['/content/scratch/theory/scratch-art.pdf', '/js/python/basics-data.js']:
+            with self.assertRaises(urllib.error.HTTPError) as error: self.client.open(self.base + path)
+            self.assertEqual(error.exception.code, 403)
+        with self.client.open(self.base + '/lessons/python/../python/index.html') as response: self.assertTrue(response.url.endswith('/login.html'))
+        admin = self.login(self.admin_code, True)
+        a = self.post('/api/admin/create', {'first':'Тест', 'last':'Первый', 'birth':'2016-01-01'}, admin['csrf'])
+        b = self.post('/api/admin/create', {'first':'Тест', 'last':'Второй', 'birth':'2017-01-01'}, admin['csrf'])
+        self.post('/api/logout', {}, admin['csrf'])
+        student = self.login(a['code'])
+        self.assertEqual(student['expires'] - int(time.time()) in range(7190,7201), True)
+        self.post('/api/progress', {'kind':'python', 'payload':{'completed':['one']}}, student['csrf'])
+        with self.assertRaises(urllib.error.HTTPError) as error: self.post('/api/progress', {'kind':'python', 'payload':{}}, 'wrong')
+        self.assertEqual(error.exception.code, 403)
+        req = urllib.request.Request(self.base + '/js/python/trace.py', headers={'Range':'bytes=0-9'})
+        with self.client.open(req) as response:
+            self.assertEqual(response.status, 206)
+            self.assertEqual(len(response.read()), 10)
+        self.post('/api/logout', {}, student['csrf'])
+        other = self.login(b['code'])
+        self.assertEqual(self.get('/api/progress')['progress'], {})
+        with self.assertRaises(urllib.error.HTTPError) as error: self.client.open(self.base + '/api/admin/users')
+        self.assertEqual(error.exception.code, 403)
+        db = sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')
+        with db: db.execute('UPDATE sessions SET expires=? WHERE role=?', (int(time.time())-1, 'student'))
+        db.close()
+        self.assertEqual(self.get('/api/session')['role'], 'guest')
+        with self.assertRaises(urllib.error.HTTPError): self.post('/api/progress', {'kind':'python', 'payload':{}}, other['csrf'])
+
+    def test_code_rotation_and_disabling(self):
+        admin = self.login(self.admin_code, True)
+        student = self.post('/api/admin/create', {'first':'Проверка', 'last':'Кодова', 'birth':'2015-03-02'}, admin['csrf'])
+        self.assertEqual(self.post('/api/admin/reveal-code', {'id':student['id']}, admin['csrf'])['code'], student['code'])
+        db = sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')
+        stored = db.execute('SELECT code_hash,code_cipher FROM users WHERE id=?', (student['id'],)).fetchone()
+        self.assertNotIn(student['code'], str(stored))
+        with db: db.execute('UPDATE users SET code_cipher=NULL WHERE id=?', (student['id'],))
+        db.close()
+        with self.assertRaises(urllib.error.HTTPError) as error: self.post('/api/admin/reveal-code', {'id':student['id']}, admin['csrf'])
+        self.assertEqual(error.exception.code, 409)
+        replacement = self.post('/api/admin/reset-code', {'id':student['id']}, admin['csrf'])['code']
+        self.assertEqual(self.post('/api/admin/reveal-code', {'id':student['id']}, admin['csrf'])['code'], replacement)
+        self.post('/api/logout', {}, admin['csrf'])
+        with self.assertRaises(urllib.error.HTTPError): self.login(student['code'])
+        active = self.login(replacement)
+        self.assertEqual(active['role'], 'student')
+        with self.assertRaises(urllib.error.HTTPError) as error: self.post('/api/admin/reveal-code', {'id':student['id']}, active['csrf'])
+        self.assertEqual(error.exception.code, 403)
+        self.post('/api/logout', {}, active['csrf'])
+        admin = self.login(self.admin_code, True)
+        self.post('/api/admin/status', {'id':student['id'], 'active':False}, admin['csrf'])
+        self.post('/api/logout', {}, admin['csrf'])
+        with self.assertRaises(urllib.error.HTTPError): self.login(replacement)
+
+    def test_throttling(self):
+        admin = self.login(self.admin_code, True)
+        student = self.post('/api/admin/create', {'first':'Тест', 'last':'Импорт', 'birth':'2016-05-01'}, admin['csrf'])
+        self.post('/api/logout', {}, admin['csrf'])
+        session = self.login(student['code'])
+        self.post('/api/logout', {}, session['csrf'])
+        for _ in range(12):
+            with self.assertRaises(urllib.error.HTTPError): self.login('BAD-CODE')
+        with self.assertRaises(urllib.error.HTTPError) as error: self.login(student['code'])
+        self.assertEqual(error.exception.code, 429)
+
+    def test_tokens_challenge_and_leaderboards(self):
+        with self.assertRaises(urllib.error.HTTPError) as error: self.post('/api/typing/start', {'language':'ru', 'difficulty':1})
+        self.assertEqual(error.exception.code, 401)
+        with self.assertRaises(urllib.error.HTTPError) as error: self.post('/api/progress', {'kind':'typing', 'payload':{}})
+        self.assertEqual(error.exception.code, 401)
+        admin = self.login(self.admin_code, True)
+        student = self.post('/api/admin/create', {'first':'Тест', 'last':'Лидер', 'birth':'2016-05-01'}, admin['csrf'])
+        self.post('/api/admin/tokens', {'id':student['id'], 'amount':4, 'reason':'Scratch'}, admin['csrf'])
+        with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/tokens', {'id':student['id'], 'amount':-1, 'reason':'Приз'}, admin['csrf'])
+        self.post('/api/logout', {}, admin['csrf'])
+        session = self.login(student['code'])
+        my_results = self.get('/api/my-results')
+        self.assertEqual(my_results['extra_tokens'][0]['reason'], 'Scratch')
+        self.assertTrue(my_results['teacher_progress']['sections'])
+        self.post('/api/profile', {'avatar':'fox', 'about':''}, session['csrf'])
+        self.post('/api/progress', {'kind':'python', 'payload':{'completed':['strings:sign','strings:divider','strings:length','strings:own-sign']}}, session['csrf'])
+        for language in ('ru', 'en'):
+            for difficulty in (1, 2, 3):
+                challenge = self.post('/api/typing/start', {'language':language, 'difficulty':difficulty}, session['csrf'])
+                self.assertTrue(200 <= len(challenge['text']) <= 300)
+        db = sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')
+        with db: db.execute('UPDATE typing_challenges SET started=?', (time.time()-60,))
+        db.close()
+        result = self.post('/api/typing/finish', {'id':challenge['id'], 'text':challenge['text'], 'accuracy':92}, session['csrf'])
+        self.assertTrue(200 <= result['cpm'] <= 300)
+        with self.assertRaises(urllib.error.HTTPError): self.post('/api/typing/finish', {'id':challenge['id'], 'text':challenge['text']}, session['csrf'])
+        board = self.get('/api/leaderboard?language=en&difficulty=3')
+        self.assertEqual(board['tokens'][0]['earned'], 4)
+        self.assertEqual(set(board['tokens'][0]), {'first','last','avatar','earned'})
+        self.assertEqual(board['tokens'][0]['avatar'], 'fox')
+        self.assertEqual(board['typing'][0]['avatar'], 'fox')
+        self.assertEqual(board['tokens'][0]['last'], 'Л.')
+        self.assertEqual(board['typing'][0]['last'], 'Л.')
+        self.assertEqual(board['typing'][0]['cpm'], result['cpm'])
+        self.post('/api/logout', {}, session['csrf'])
+        admin = self.login(self.admin_code, True)
+        activity = self.get('/api/admin/activity/' + student['id'])
+        self.assertEqual(activity['typing_results'][0]['accuracy'], 92)
+        lessons = activity['python_lessons']
+        self.post('/api/admin/typing-status', {'id':student['id'], 'result_id':activity['typing_results'][0]['id'], 'visible':False}, admin['csrf'])
+        self.assertEqual(self.get('/api/leaderboard?language=en&difficulty=3')['typing'], [])
+        self.assertTrue(next(x for x in lessons if x['id']=='strings')['completed'])
+        self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'stage:data', 'checked':True}, admin['csrf'])
+        self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'stage:data', 'checked':True}, admin['csrf'])
+        summary = self.get('/api/admin/users')['users'][0]
+        self.assertEqual((summary['completed_count'], summary['total_count']), (1, 12))
+        self.assertIn('Работа с данными', summary['last_activity']['detail'])
+        events = self.get('/api/admin/activity/' + student['id'])['events']
+        self.assertEqual(sum('Преподаватель подтвердил: Python' in e['detail'] for e in events), 1)
+        self.assertTrue(any('Собираем текст' in e['detail'] for e in events))
+        self.assertEqual(self.get('/api/leaderboard')['tokens'][0]['earned'], 5)
+        self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'stage:data', 'checked':False}, admin['csrf'])
+        self.assertEqual(self.get('/api/leaderboard')['tokens'][0]['earned'], 4)
+        self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'stage:data', 'checked':True}, admin['csrf'])
+        self.assertEqual(self.get('/api/leaderboard')['tokens'][0]['earned'], 5)
+        self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'scratch:own', 'checked':True}, admin['csrf'])
+        self.assertEqual(self.get('/api/leaderboard')['tokens'][0]['earned'], 6)
+        self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'scratch:own', 'checked':False}, admin['csrf'])
+        self.assertEqual(self.get('/api/leaderboard')['tokens'][0]['earned'], 5)
+        for item in ('lego:base-set:02-gyroboy','lego:any','lego:dual-set:03-elephant'):
+            self.post('/api/admin/progress-mark', {'id':student['id'], 'item':item, 'checked':True}, admin['csrf'])
+        self.assertEqual(self.get('/api/leaderboard')['tokens'][0]['earned'], 8)
+        self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'lego:any', 'checked':False}, admin['csrf'])
+        self.assertEqual(self.get('/api/leaderboard')['tokens'][0]['earned'], 7)
+        with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'scratch:slides', 'checked':True}, admin['csrf'])
+        with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'missing', 'checked':True}, admin['csrf'])
+
+    def test_catalog_matches_python_course(self):
+        catalog = json.loads((ROOT / 'server/progress-catalog.json').read_text(encoding='utf-8'))
+        lessons = json.loads((ROOT / 'server/python-lessons.json').read_text(encoding='utf-8-sig'))
+        groups = next(s['groups'] for s in catalog['sections'] if s['id']=='python')
+        self.assertEqual([lesson for group in groups for lesson in group['lesson_ids']], [x['id'] for x in lessons])
+        ids = [item['id'] for section in catalog['sections'] for group in section['groups'] for item in group.get('items', [])]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_existing_python_award_is_migrated(self):
+        admin = self.login(self.admin_code, True)
+        student = self.post('/api/admin/create', {'first':'Тест', 'last':'Миграция', 'birth':'2016-05-01'}, admin['csrf'])
+        db = sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')
+        with db:
+            db.execute("INSERT INTO token_ledger(user_id,amount,reason,source,created) VALUES(?,1,'Старая награда','python:strings',?)", (student['id'],int(time.time())))
+            db.execute("DELETE FROM settings WHERE key='teacher_progress_migrated_v1'")
+        db.close()
+        subprocess.run([sys.executable, str(ROOT / 'server/portal.py'), '--init-admin'], env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        activity = self.get('/api/admin/activity/' + student['id'])
+        self.assertEqual(activity['tokens']['earned'], 1)
+        self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'stage:data', 'checked':True}, admin['csrf'])
+        self.assertEqual(self.get('/api/admin/activity/' + student['id'])['tokens']['earned'], 2)
+
+    def test_scratch_rewards_migrated_once(self):
+        admin = self.login(self.admin_code, True)
+        student = self.post('/api/admin/create', {'first':'Тест', 'last':'Скретч', 'birth':'2016-05-01'}, admin['csrf'])
+        db = sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')
+        with db:
+            db.execute("INSERT INTO token_ledger(user_id,amount,reason,source,created) VALUES(?,2,'Старая игра','adjust:scratch:own',?)", (student['id'],int(time.time())))
+            db.execute("INSERT INTO token_ledger(user_id,amount,reason,source,created) VALUES(?,1,'Презентация','adjust:scratch:slides',?)", (student['id'],int(time.time())))
+            db.execute("DELETE FROM settings WHERE key='scratch_rewards_v2'")
+        db.close()
+        for _ in range(2):
+            subprocess.run([sys.executable, str(ROOT / 'server/portal.py'), '--init-admin'], env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.assertEqual(self.get('/api/admin/activity/' + student['id'])['tokens']['earned'], 1)
+
+
+if __name__ == '__main__': unittest.main()

@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up RoboSite database and key
+After=robosite.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /var/www/robo/deploy/backup.sh
+UMask=0077

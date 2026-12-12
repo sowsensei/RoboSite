@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "scratch",
+      "title": "Scratch",
+      "groups": [
+        {
+          "id": "games",
+          "title": "Игры и самостоятельный проект",
+          "items": [
+            {
+              "id": "scratch:geometry",
+              "title": "Geometry Dash",
+              "tokens": 1
+            },
+            {
+              "id": "scratch:flappy",
+              "title": "Flappy Bird",
+              "tokens": 1
+            },
+            {
+              "id": "scratch:arkanoid",
+              "title": "Arkanoid",
+              "tokens": 1
+            },
+            {
+              "id": "scratch:own",
+              "title": "Собственная игра",
+              "tokens": 1
+            }
+          ],
+          "reward": null
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "groups": [
+        {
+          "id": "data",
+          "title": "Работа с данными",
+          "lesson_ids": [
+            "strings",
+            "text",
+            "numbers",
+            "division",
+            "booleans",
+            "variables",
+            "fstrings",
+            "lists"
+          ],
+          "reward": {
+            "id": "python-stage:data",
+            "tokens": 1
+          }
+        },
+        {
+          "id": "robbie",
+          "title": "Задачи с Робби",
+          "lesson_ids": [
+            "if",
+            "for",
+            "while"
+          ],
+          "reward": {
+            "id": "python-stage:robbie",
+            "tokens": 1
+          }
+        },
+        {
+          "id": "practice",
+          "title": "Практика по основам",
+          "lesson_ids": [
+            "warehouse",
+            "deliveries"
+          ],
+          "reward": {
+            "id": "python-stage:practice",
+            "tokens": 1
+          }
+        },
+        {
+          "id": "functions",
+          "title": "Уровень 2 · Функции",
+          "lesson_ids": [
+            "functions",
+            "parameters",
+            "return"
+          ],
+          "reward": {
+            "id": "python-stage:functions",
+            "tokens": 1
+          }
+        },
+        {
+          "id": "control",
+          "title": "Контрольные задания",
+          "lesson_ids": [
+            "check-workshop",
+            "check-robbie"
+          ],
+          "reward": {
+            "id": "python-stage:control",
+            "tokens": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lego",
+      "title": "LEGO EV3",
+      "groups": [
+        {
+          "id": "achievements",
+          "title": "Задания LEGO EV3",
+          "items": [
+            {
+              "id": "lego:base-set:02-gyroboy",
+              "title": "Gyro Boy",
+              "tokens": 1
+            },
+            {
+              "id": "lego:any",
+              "title": "Произвольная модель",
+              "tokens": 1
+            },
+            {
+              "id": "lego:dual-set:03-elephant",
+              "title": "Слон",
+              "tokens": 1
+            }
+          ],
+          "reward": null
+        }
+      ]
+    }
+  ]
+}

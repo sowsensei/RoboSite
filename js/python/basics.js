@@ -3,6 +3,7 @@ import { practiceLessons, functionLessons, controlLessons, sandboxLesson } from 
 import { pythonBrackets } from "./brackets.js";
 import { createEditor } from "./editor.js?v=4";
 import { explainPythonError, runPython } from "./runtime.js?v=7";
+import { isStageLocked, isExerciseLocked, isLessonLocked } from "./course-access.js";
 
 const STORAGE_KEY = "robosite.python-basics.v2";
 const BOX_IMAGE = "/assets/python/basics/value-box-v2.webp";
@@ -21,9 +22,22 @@ const stageByLesson = new Map(stages.flatMap((stage) => stage.lessons.map((lesso
 const pages = [...basicLessons, sandboxLesson];
 const keys = pages.flatMap(({ id, exercises }) => exercises.map((task) => `${id}:${task.id}`));
 
+let portalSession;
+let savedServerState;
+try {
+  portalSession = await window.RoboPortal.session();
+  if (portalSession.role === 'student') {
+    const response = await fetch('/api/progress', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Не удалось загрузить прогресс.');
+    savedServerState = (await response.json()).progress.python;
+  }
+} catch (error) {
+  document.querySelector('#basics-save').textContent = 'Не удалось загрузить профиль. Обновите страницу.';
+  throw error;
+}
 function readState() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = portalSession.role === 'student' ? savedServerState : JSON.parse(localStorage.getItem(STORAGE_KEY));
     return {
       lesson: saved?.lesson,
       exercise: saved?.exercise,
@@ -76,10 +90,17 @@ const lessonLinks = new Map(basicLessons.map((lesson) => {
   return [lesson, link];
 }));
 
+let saveTimer;
 function saveState() {
   try {
     const { lesson, exercise, drafts, completed } = state;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ lesson, exercise, drafts, completed: [...completed] }));
+    const snapshot = { lesson, exercise, drafts, completed: [...completed] };
+    if (portalSession.role === 'student') {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => window.RoboPortal.post('/api/progress', { kind: 'python', payload: snapshot }).then(() => {
+        $('save').textContent = 'Код и прогресс сохранены в профиле.';
+      }).catch(() => { $('save').textContent = 'Не удалось сохранить прогресс. Проверьте вход и соединение.'; }), 400);
+    } else localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
   } catch {
     $("save").textContent = "Этот браузер не разрешил сохранить код и прогресс.";
   }
@@ -98,9 +119,7 @@ function previousExercise(lesson, exercise) {
 }
 
 function exerciseLocked(lesson, exercise) {
-  const previous = previousExercise(lesson, exercise);
-  if (previous && !completed(lesson, previous)) return true;
-  return Boolean(exercise.independent && lesson.exercises.some((task) => !task.independent && !completed(lesson, task)));
+  return isExerciseLocked(portalSession.role, lesson, exercise, (task) => completed(lesson, task));
 }
 
 function nextExercise(lesson) {
@@ -131,8 +150,8 @@ function renderStages(stage, passed, frontier) {
   for (const [index, candidate] of stages.entries()) {
     const { link, number, status } = stageLinks[index];
     const count = candidate.lessons.filter((lesson) => passed.has(lesson)).length;
-    const locked = index > frontier;
-    const done = index < frontier;
+    const locked = isStageLocked(portalSession.role, index, frontier);
+    const done = candidate.lessons.every((lesson) => passed.has(lesson));
     link.dataset.state = locked ? "locked" : done ? "complete" : "open";
     link.style.setProperty("--stage-progress", `${count / candidate.lessons.length * 100}%`);
     number.textContent = done ? "✓" : String(index + 1);
@@ -171,12 +190,18 @@ function renderLessonList(stage, passed) {
   for (const [index, lesson] of stage.lessons.entries()) {
     const link = lessonLinks.get(lesson);
     const done = passed.has(lesson);
+    const locked = isLessonLocked(portalSession.role, lesson, stage.lessons, passed);
     link.firstChild.textContent = done ? "✓" : String(index + 1);
     link.dataset.completed = String(done);
-    link.setAttribute("aria-label", `Урок ${index + 1}. ${lesson.title}${done ? ". Пройден" : ""}`);
+    link.setAttribute("aria-label", `Урок ${index + 1}. ${lesson.title}${done ? ". Пройден" : locked ? ". Закрыт" : ""}`);
+    if (locked) { link.removeAttribute("href"); link.setAttribute("aria-disabled", "true"); }
+    else { link.href = `#${lesson.id}`; link.removeAttribute("aria-disabled"); }
     if (lesson === activeLesson) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  if (activeLesson.sandbox) return;
+  const activeItem = lessonLinks.get(activeLesson)?.parentElement;
+  if (activeItem) activeItem.append($('exercises'));
 }
 
 function renderProgress() {
@@ -203,7 +228,7 @@ function renderProgress() {
   const note = activeExercise.independent
     ? activeLesson.group === "control"
       ? "Набери решение вручную. К пройденным урокам можно вернуться через меню курса."
-      : "Набери код вручную. За примерами можно вернуться к тренировочным заданиям выше."
+      : "Набери код вручную. За примерами можно вернуться к тренировочным заданиям в меню слева."
     : practicePending ? "Самостоятельная работа откроется после упражнений с образцом." : "";
   $("exercise-note").textContent = note;
   $("exercise-note").hidden = !note;
@@ -587,11 +612,13 @@ function lessonFromHash() {
 function openLesson(requested, focus = false) {
   const { passed, frontier } = courseProgress();
   const requestedStage = stageByLesson.get(requested);
-  const locked = stages.indexOf(requestedStage) > frontier;
-  const lesson = locked ? entryLesson(stages[frontier], passed) : requested;
+  const stageLocked = isStageLocked(portalSession.role, stages.indexOf(requestedStage), frontier);
+  const lessonLocked = requestedStage && isLessonLocked(portalSession.role, requested, requestedStage.lessons, passed);
+  const locked = stageLocked || lessonLocked;
+  const lesson = stageLocked ? entryLesson(stages[frontier], passed) : lessonLocked ? entryLesson(requestedStage, passed) : requested;
   $("lock-status").hidden = !locked;
   $("lock-status").textContent = locked
-    ? `Этап «${requestedStage.title}» пока закрыт. Сейчас доступен этап «${stages[frontier].title}».`
+    ? stageLocked ? `Этап «${requestedStage.title}» пока закрыт. Сейчас доступен этап «${stages[frontier].title}».` : `Сначала завершите предыдущие уроки раздела. Сейчас доступен урок «${lesson.title}».`
     : "";
   if (locked || !location.hash) history.replaceState(null, "", `#${lesson.id}`);
   if (!focus || lesson !== activeLesson) selectLesson(lesson, focus);

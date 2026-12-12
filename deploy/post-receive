@@ -1,48 +1,38 @@
 #!/bin/bash
-# ─── Хук деплоя RoboSite — устанавливается на СЕРВЕРЕ в bare-репозиторий ───
-# Путь на сервере: /var/repo/robo-site.git/hooks/post-receive
-# (этот файл в репозитории — эталонная копия для переезда/восстановления,
-#  git его отсюда НЕ запускает; см. DEPLOY.md).
-#
-# Срабатывает автоматически при `git push production main`. RoboSite —
-# статический сайт, весь контент (включая .exe и PDF) лежит прямо в git,
-# поэтому, в отличие от школьного хука, тут НЕ нужно ни доставать
-# подпапку site/, ни исключать «живые» папки — раскладываем всё дерево.
-set -e
+# Устанавливается отдельно: /var/repo/robo-site.git/hooks/post-receive.
+# Данные и резервные копии находятся вне каталога выкладки.
+set -euo pipefail
+REPO_DIR=/var/repo/robo-site.git
+DEPLOY_DIR=/var/www/robo
+DATA_DIR=/var/lib/robosite
+BACKUP_DIR=/var/backups/robosite
+PYTHON=/opt/robosite/venv/bin/python
+TMP_DIR=$(mktemp -d)
+trap 'rm -rf "$TMP_DIR"' EXIT
 
-REPO_DIR="/var/repo/robo-site.git"
-DEPLOY_DIR="/var/www/robo"
-TMP_DIR="$(mktemp -d)"
-
-# Весь коммит целиком (корень репо = веб-корень, подпапки site/ нет).
 git --git-dir="$REPO_DIR" archive main | tar -x -C "$TMP_DIR"
+"$PYTHON" -m pip install --disable-pip-version-check -r "$TMP_DIR/requirements.txt"
+"$PYTHON" -m py_compile "$TMP_DIR/server/portal.py"
+bash "$TMP_DIR/deploy/build-partials.sh" "$TMP_DIR"
 
-# Шапка и футер (partials/) вклеиваются в страницы ЗДЕСЬ, до выкладки, чтобы
-# они были в исходном HTML, а не подгружались потом через JS: поисковику нужна
-# индексируемая ссылка «Дата-центр itsoft» в футере (условие хостинга) и ссылки
-# меню в шапке. js/main.js остаётся страховкой на случай, если сборка не
-# отработает, — тогда сайт просто выкладывается как раньше.
-# ВАЖНО: папка partials/ должна уехать на сервер (её грузит эта страховка),
-# поэтому в rsync ниже она НЕ исключается.
-if ! bash "$TMP_DIR/deploy/build-partials.sh" "$TMP_DIR"; then
-  echo "⚠️  Сборка шапки/футера не отработала — выкладываю страницы как есть," >&2
-  echo "    в браузере их подставит js/main.js (но поисковик их не увидит)." >&2
+# SQLite backup API создаёт согласованный снимок даже во время работы портала.
+if [ -f "$DATA_DIR/portal.sqlite3" ]; then
+  install -d -m 700 "$BACKUP_DIR"
+  BACKUP_PATH=$(mktemp -d "$BACKUP_DIR/$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")
+  chmod 700 "$BACKUP_PATH"
+  "$PYTHON" - "$DATA_DIR/portal.sqlite3" "$BACKUP_PATH/portal.sqlite3" <<'PY'
+import sqlite3, sys
+with sqlite3.connect(f'file:{sys.argv[1]}?mode=ro', uri=True) as src:
+    with sqlite3.connect(sys.argv[2]) as dst:
+        src.backup(dst)
+PY
+  install -m 600 "$DATA_DIR/secret.key" "$BACKUP_PATH/secret.key"
+  chmod 600 "$BACKUP_PATH/portal.sqlite3"
 fi
 
-rsync -a --delete \
-  --exclude '/.git*' \
-  "$TMP_DIR/" "$DEPLOY_DIR/"
-#
-# ┌─ НА БУДУЩЕЕ (когда появится PHP-портал с логином учеников) ────────────┐
-# │ Данные учеников (прогресс, аккаунты) будут редактироваться прямо на    │
-# │ сервере и НЕ должны затираться версией с компьютера. Тогда добавить    │
-# │ сюда исключения — по образцу школьного deploy/post-receive, напр.:     │
-# │   --exclude '/data/'      # JSON/SQLite с прогрессом                    │
-# │   --exclude '/uploads/'   # то, что грузят через портал                 │
-# │ и переносить эти папки вручную (rsync), как «живой контент», не код.   │
-# └───────────────────────────────────────────────────────────────────────┘
-
-rm -rf "$TMP_DIR"
+rsync -a --delete --exclude '/.git*' "$TMP_DIR/" "$DEPLOY_DIR/"
 chown -R www-data:www-data "$DEPLOY_DIR"
-
-echo "✅ RoboSite задеплоен: $(date '+%Y-%m-%d %H:%M:%S')"
+systemctl restart robosite.service
+systemctl is-active --quiet robosite.service
+curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8080/api/session >/dev/null
+echo "RoboSite deployed: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"

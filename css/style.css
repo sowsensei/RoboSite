@@ -920,7 +920,7 @@ body.landing-body .landing-screen {
 /* Бейдж "УРОК" поверх картинки */
 .landing-panel-badge {
   position: absolute;
-  top: 10px;
+  bottom: 10px;
   left: 10px;
   background: var(--ginger-500);
   color: var(--ink);
@@ -1025,8 +1025,6 @@ body.landing-body .landing-screen {
 .subject-card--lego     { border-top-color: #e63946; }
 .subject-card--3dprint  { border-top-color: var(--cyan-500); }
 .subject-card--python   { border-top-color: #3b82f6; }
-.subject-card--python .subject-card-img { background: #e5efff; }
-.subject-card--python .subject-card-img code { font: 700 1.65rem 'JetBrains Mono', Consolas, monospace; color: #1d4f88; }
 
 .subject-card-stage {
   align-self: flex-start;
@@ -1879,3 +1877,36 @@ kbd {
   .hero h1 { font-size: 1.5rem; }
   .section { padding: 40px 0; }
 }
+
+/* Карточка подготовительного этапа */
+.subject-card--start { border-top-color: #006b89; }
+
+@media (min-width: 640px) { .landing-panels { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .landing-panels { grid-template-columns: repeat(4, 1fr); } }
+.landing-panel--typing { background: var(--cream-50); }
+.typing-dialog { width:min(1100px, 96vw); max-width:none; height:min(850px, 94vh); max-height:none; margin:auto; padding:0; border:2px solid var(--ink); border-radius:16px; background:var(--cream-50); box-shadow:var(--pop-lg); overflow:hidden; }
+.typing-dialog::backdrop { background:rgba(46,26,14,.68); }
+.typing-dialog[open] { display:flex; flex-direction:column; }
+.typing-dialog-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 16px; color:var(--ink); background:var(--cream-100); border-bottom:2px solid var(--ink); }
+.typing-dialog-close { width:42px; height:42px; border:2px solid var(--ink); border-radius:10px; background:white; font-size:1.2rem; cursor:pointer; }
+.typing-dialog-close:focus-visible { outline:3px solid var(--cyan-700); outline-offset:2px; }
+.typing-frame { width:100%; flex:1; min-height:0; border:0; background:var(--cream-50); }
+.portal-nav-avatar { width:28px; height:28px; object-fit:cover; border-radius:50%; margin-right:6px; }
+.portal-expiry { position:sticky; top:0; z-index:2000; padding:10px 16px; background:#fff0c8; color:#4e3215; font-weight:800; text-align:center; }
+.leaderboards { width:100%; max-width:1100px; margin:4px auto 0; }
+.leaderboards-heading h2 { font-size:1.55rem; margin-bottom:4px; }
+.leaderboards-heading p,.leaderboard-card p { color:var(--brown-500); font-size:.9rem; margin:0 0 12px; }
+.leaderboards-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.leaderboard-card { border:2px solid var(--ink); border-radius:14px; padding:18px; background:#fff; box-shadow:var(--pop-sm); }
+.leaderboard-card h3 { font-size:1.1rem; margin:0 0 8px; }
+.leaderboard-card ol { margin:12px 0 0; padding-left:1.6rem; }
+.leaderboard-card li { padding:5px 0; }
+.leaderboard-row { display:flex; justify-content:space-between; gap:12px; }
+.leaderboard-row strong { white-space:nowrap; color:#006b89; }
+.leaderboard-filters { display:flex; flex-wrap:wrap; gap:8px; font-size:.85rem; }
+.leaderboard-filters select { border:1px solid var(--sand-400); border-radius:7px; padding:4px; background:#fff; }
+@media(max-width:700px){.leaderboards-grid{grid-template-columns:1fr;}}
+.avatar-sprite{display:inline-block;background-image:url('/assets/img/profile-avatars-anime.png');background-size:500% 200%;background-repeat:no-repeat;aspect-ratio:1}
+.avatar-robot{background-position:0 0}.avatar-cat{background-position:25% 0}.avatar-fox{background-position:50% 0}.avatar-panda{background-position:75% 0}.avatar-rocket{background-position:100% 0}.avatar-star{background-position:0 100%}.avatar-dragon{background-position:25% 100%}.avatar-owl{background-position:50% 100%}.avatar-alien{background-position:75% 100%}.avatar-tiger{background-position:100% 100%}
+.portal-nav-avatar{vertical-align:middle}
+.leaderboard-row{align-items:center}.leaderboard-identity{display:flex;align-items:center;gap:10px;min-width:0}.leaderboard-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid #e8dfd1}

@@ -1,5 +1,18 @@
 // Подключаем общую шапку/подвал (partials/) и подсвечиваем активный пункт меню
 (function () {
+  var currentSession = { role: 'guest' };
+  function getSession() {
+    return fetch('/api/session', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('Сервер профилей недоступен.');
+      return r.json();
+    }).then(function (session) { currentSession = session; return session; });
+  }
+  function api(path, body) {
+    return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': currentSession.csrf || '' }, body: JSON.stringify(body) }).then(function (r) {
+      return r.json().then(function (data) { if (!r.ok) throw new Error(data.error || 'Ошибка запроса.'); return data; });
+    });
+  }
+  window.RoboPortal = { session: getSession, post: api };
   function include(placeholderId, url) {
     var el = document.getElementById(placeholderId);
     if (!el) return Promise.resolve();
@@ -20,5 +33,37 @@
   Promise.all([
     include('site-header', '/partials/header.html'),
     include('site-footer', '/partials/footer.html')
-  ]).then(highlightActiveNav);
+  ]).then(function () {
+    highlightActiveNav();
+    var account = document.getElementById('portal-account');
+    getSession().then(function (session) {
+      if (!account) return;
+      if (session.role === 'student') {
+        var avatarNames = ['robot','cat','fox','panda','rocket','star','dragon','owl','alien','tiger'];
+        function showAccountAvatar(avatar) {
+          account.textContent = session.user.first + ' ' + session.user.last;
+          var icon = document.createElement(avatar === 'uploaded' ? 'img' : 'span');
+          if (avatar === 'uploaded') { icon.src = '/api/avatar/' + encodeURIComponent(session.user.id); icon.alt = ''; }
+          else { icon.className = 'avatar-sprite avatar-' + (avatarNames.indexOf(avatar) >= 0 ? avatar : 'robot'); icon.setAttribute('aria-hidden', 'true'); }
+          icon.classList.add('portal-nav-avatar'); account.prepend(icon);
+        }
+        showAccountAvatar(session.user.avatar);
+        window.addEventListener('robosite-avatar-updated', function (event) { showAccountAvatar(event.detail); });
+        account.href = '/profile.html';
+        var remaining = session.expires * 1000 - Date.now();
+        if (remaining > 0) {
+          setTimeout(function () {
+            var notice = document.createElement('div'); notice.className = 'portal-expiry'; notice.textContent = 'Сессия скоро завершится. Убедитесь, что работа сохранена.'; document.body.prepend(notice);
+          }, Math.max(0, remaining - 300000));
+          setTimeout(function () {
+            account.textContent = '👤 Войти'; account.href = '/login.html';
+            var notice = document.createElement('div'); notice.className = 'portal-expiry'; notice.textContent = 'Сессия завершена. Войдите снова, чтобы сохранять результаты.'; document.body.prepend(notice);
+          }, remaining);
+        }
+        if (/^\/lessons\/(scratch|python|lego|print3d)\//.test(location.pathname)) {
+          api('/api/activity', {kind:'lesson', detail:'Открыт раздел: ' + document.title}).catch(function () {});
+        }
+      } else if (session.role === 'admin') { account.textContent = '👤 Админка'; account.href = '/admin.html'; }
+    }).catch(function () {});
+  });
 })();

@@ -1,0 +1,4 @@
+# Safety net when Apache accidentally serves this checkout as static files.
+# In portal mode Apache proxies all requests to the Python service instead.
+RewriteEngine On
+RewriteRule ^(lessons/(scratch|python|lego|print3d)(/|$)|content/|js/python/|assets/video/|server/) - [F,END,NC]

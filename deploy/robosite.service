@@ -1,0 +1,25 @@
+[Unit]
+Description=RoboSite portal
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/robo
+Environment=ROBOSITE_DATA=/var/lib/robosite
+Environment=ROBOSITE_HTTPS=1
+Environment=ROBOSITE_TRUST_PROXY=1
+Environment=ROBOSITE_ORIGIN=https://robo.markovo-school.ru
+ExecStart=/opt/robosite/venv/bin/python /var/www/robo/server/portal.py --port 8080
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/robosite
+
+[Install]
+WantedBy=multi-user.target

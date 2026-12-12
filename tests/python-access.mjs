@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { isStageLocked, isExerciseLocked, isLessonLocked } from '../js/python/course-access.js';
+
+const lesson = { exercises: [{id:'first'}, {id:'second',continues:'first'}, {id:'own',independent:true}] };
+const done = new Set();
+const completed = (task) => done.has(task.id);
+assert.equal(isStageLocked('student', 1, 0), true);
+assert.equal(isStageLocked('admin', 1, 0), false);
+assert.equal(isExerciseLocked('student', lesson, lesson.exercises[1], completed), true);
+assert.equal(isExerciseLocked('admin', lesson, lesson.exercises[1], completed), false);
+assert.equal(isExerciseLocked('student', lesson, lesson.exercises[2], completed), true);
+assert.equal(isExerciseLocked('admin', lesson, lesson.exercises[2], completed), false);
+const independentSequence = {exercises:[{id:'one'}, {id:'two'}]};
+assert.equal(isExerciseLocked('student', independentSequence, independentSequence.exercises[1], () => false), true);
+assert.equal(isExerciseLocked('admin', independentSequence, independentSequence.exercises[1], () => false), false);
+done.add('first'); done.add('second');
+assert.equal(isExerciseLocked('student', lesson, lesson.exercises[2], completed), false);
+const lessons = [{id:'a'}, {id:'b'}];
+assert.equal(isLessonLocked('student', lessons[1], lessons, new Set()), true);
+assert.equal(isLessonLocked('admin', lessons[1], lessons, new Set()), false);
+assert.equal(isLessonLocked('student', lessons[1], lessons, new Set([lessons[0]])), false);
+console.log('Python access checks passed');
