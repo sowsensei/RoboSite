@@ -8,9 +8,30 @@ function node(tag, text) {
   return element;
 }
 
+// The route is built after the API response, too late for native scroll restoration.
+const routeKey = "solidcraft:route-scroll";
+
+function restoreRoute() {
+  const active = nav.querySelector('[aria-current="page"]');
+  if (!active || !active.getClientRects().length) return;
+  try {
+    nav.scrollTop = Number(sessionStorage.getItem(routeKey)) || 0;
+  } catch {
+    // The active lesson still needs to be visible when storage is disabled.
+  }
+  const top = active.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+  if (top < 0 || top + active.offsetHeight > nav.clientHeight) {
+    nav.scrollTop += top - (nav.clientHeight - active.offsetHeight) / 2;
+  }
+}
+
 function render(course) {
   const current = location.pathname.split("/").pop() || "index.html";
-  const lessons = course.groups.flatMap((group) => group.items);
+  const itemsFor = group => group.page ? [{
+    page: group.page, title: group.title, skill: "От замысла до защиты",
+    checked: group.items.every(item => item.checked),
+  }] : group.orientation ? [group.orientation, ...group.items] : group.items;
+  const lessons = course.groups.flatMap(itemsFor);
   const pages = lessons.filter((item) => item.page);
   const active = pages.findIndex((item) => item.page === current);
   if (active < 0) throw new Error("Урок отсутствует в каталоге");
@@ -24,6 +45,7 @@ function render(course) {
   nav.querySelector("h2").after(toggle);
   toggle.onclick = () => {
     const folded = nav.classList.toggle("is-folded");
+    if (!folded) restoreRoute();
     toggle.setAttribute("aria-expanded", String(!folded));
     toggle.textContent = folded ? "Все уроки" : "Свернуть";
   };
@@ -36,7 +58,7 @@ function render(course) {
     const earned = group.reward.credited;
     const status = node(
       "p",
-      "Зачтено " +
+      (group.page ? "Этапов зачтено " : "Зачтено ") +
         done +
         " / " +
         group.items.length +
@@ -46,31 +68,41 @@ function render(course) {
     status.className = "model-progress";
     const list = node("ol");
     section.append(title, status, list);
-    for (const item of group.items) {
-      order++;
+    for (const item of itemsFor(group)) {
+      const orientation = item === group.orientation;
+      if (!group.page && !orientation) order++;
       const row = node("li");
       const link = node(item.page ? "a" : "div");
-      if (item.page) link.href = course.path + item.page;
+      if (item.page) link.href = course.path + item.page + "#lesson";
       else link.className = "upcoming";
       if (item.page === current) {
         link.href = "#lesson";
         link.setAttribute("aria-current", "page");
-        document.querySelector(".lesson-label").textContent = "Урок " + number(order) + " · " + group.title;
+        document.querySelector(".lesson-label").textContent = group.page ? "Итоговая мастерская" : "Урок " + number(order) + " · " + group.title;
       }
       const text = node("span", item.title);
       text.append(node("small", (item.checked ? "✓ Зачтено · " : "") + (item.page ? item.skill : "Скоро")));
       if (item.checked) link.classList.add("is-credited");
-      link.append(node("b", order), text);
+      link.append(node("b", group.page ? "★" : orientation ? "00" : order), text);
       row.append(link);
       list.append(row);
     }
     nav.insertBefore(section, nav.querySelector(".resources-link"));
   });
+  restoreRoute();
+  window.addEventListener("pagehide", () => {
+    if (nav.scrollHeight <= nav.clientHeight) return;
+    try {
+      sessionStorage.setItem(routeKey, String(nav.scrollTop));
+    } catch {
+      // Storage may be disabled in a private tab.
+    }
+  });
   for (const step of [-1, 1]) {
     const item = pages[active + step];
     if (!item) continue;
     const link = node("a", step < 0 ? "← " + item.title : item.title + " →");
-    link.href = course.path + item.page;
+    link.href = course.path + item.page + "#lesson";
     pager.append(link);
   }
 }

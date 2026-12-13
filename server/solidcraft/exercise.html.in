@@ -1,0 +1,48 @@
+      <nav class="workshop-jumps" aria-label="В этом уроке">
+        <a href="#result">Модель</a><a href="#build">Построение</a><a href="#practice">Практика</a><a href="#review">Самопроверка</a>
+      </nav>
+      <section id="result" class="model-card">
+        <div class="card-heading"><div><span class="eyebrow">Результат</span><h3>Что получится</h3></div>
+          <a class="download-project" href="assets/$model.sc" download>↓ Скачать модель .sc</a>
+        </div>
+        $result
+        <div class="part-view" $view_options data-mesh="assets/$model.stl" data-yaw="$yaw" $compare hidden>
+          <div class="part-stage">
+            <span class="part-caption">$main_caption</span>
+            <canvas tabindex="0" aria-label="Объёмная модель. Стрелки поворачивают деталь, плюс и минус меняют масштаб."></canvas>
+            <div class="part-scale"><button type="button" data-view="in" aria-label="Приблизить">+</button><button type="button" data-view="out" aria-label="Отдалить">−</button></div>
+          </div>
+          <div class="part-controls">
+            <button type="button" data-view="home">Исходный вид</button>
+            <button type="button" data-view="top">Сверху</button>
+            <button type="button" data-view="side">Сбоку</button>
+            <button type="button" data-view="bottom">Снизу</button>
+            <button type="button" data-view="pan" aria-pressed="false">Сдвиг</button>
+            $compare_button
+          </div>
+          <p>Потяни мышью или пальцем, чтобы повернуть деталь. $observe</p>
+        </div>
+        <details class="part-reference" open><summary>Снимок готовой модели в SolidCraft</summary>$reference</details>
+      </section>
+      <section class="model-card real-example">$application</section>
+      <section class="model-card workshop-question">
+        <span class="eyebrow">Сначала подумай</span><h3>$question</h3>
+        <div class="workshop-answers">$choices</div>
+        <p role="status" hidden></p>
+      </section>
+      <section id="build" class="model-card">
+        <div class="tool-heading"><h3>Порядок действий</h3><a href="tools/" target="_blank" rel="noopener">Справочник инструментов ↗</a></div>
+        $route
+      </section>
+      $before
+      $steps
+      $diagnosis
+      <section class="practice-card" id="practice"><span class="eyebrow">Твоя очередь</span><h3>Попробуй самостоятельно</h3>$practice</section>
+      <section class="model-card workshop-review" id="review" data-message="$review_message">
+        <span class="eyebrow">Самопроверка</span><h3>Что показать преподавателю</h3>
+        $checks
+        <p role="status">Отметь, что уже проверено. Зачёт ставит преподаватель.</p>
+      </section>
+      <section class="model-card"><h3>Если что-то пошло не так</h3>$trouble</section>
+      <details class="draft-note"><summary>Преподавателю · что проверено</summary><p>$note</p></details>
+      $resources

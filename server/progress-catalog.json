@@ -76,6 +76,11 @@
         {
           "id": "tools",
           "title": "Знакомство с инструментами",
+          "orientation": {
+            "page": "interface.html",
+            "title": "Знакомство с интерфейсом",
+            "skill": "Видео · 2 мин 40 с · без зачёта"
+          },
           "reward": {
             "id": "solidcraft:section:tools",
             "tokens": 1
@@ -192,6 +197,7 @@
         {
           "id": "project",
           "title": "Свой проект",
+          "page": "project.html",
           "reward": {
             "id": "solidcraft:section:project",
             "tokens": 1

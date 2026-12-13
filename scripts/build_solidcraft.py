@@ -113,6 +113,33 @@ def diagnosis(task):
 
 
 def render(template, lesson):
+    project = lesson.get("kind") == "project"
+    body = {"project": "project.html.in", "video": "video.html.in"}.get(lesson.get("kind"), "exercise.html.in")
+    template = Template(template.template.replace("$body", (SOURCE / body).read_text(encoding="utf-8").rstrip()))
+    if lesson.get("kind") == "video":
+        chapters = "".join(
+            f'<button type="button" data-start="{t}"><b>{t//60}:{t%60:02}</b>{escape(name)}</button>'
+            for t, name in lesson["chapters"]
+        )
+        return template.substitute(
+            source=lesson["source"], title=escape(lesson["title"]), intro=escape(lesson["intro"]),
+            chips="", video=lesson["video"], chapters=chapters,
+        )
+    if project:
+        cards = "".join(
+            f'<div><img src="assets/{image}.svg" alt=""><h4>{escape(title)}</h4><p>{escape(prompt)}</p></div>'
+            for image, title, prompt in lesson["ideas"]
+        )
+        return template.substitute(
+            source=lesson["source"], title=escape(lesson["title"]), intro=escape(lesson["intro"]),
+            chips="", ideas=cards,
+            checks="\n".join(f'<label><input type="checkbox" autocomplete="off"><span>{escape(t)}</span></label>'
+                             for t in lesson["checks"]),
+        )
+    return render_exercise(template, lesson)
+
+
+def render_exercise(template, lesson):
     quiz = lesson["quiz"]
     answers = quiz["answers"]
     if (
@@ -209,6 +236,17 @@ def main():
     for path in sorted(SOURCE.glob("*.json")):
         lesson = json.loads(path.read_text(encoding="utf-8"))
         lesson["source"] = path.name
+        lessons[OUTPUT / (path.stem + ".html")] = lesson
+        if lesson.get("kind") == "video":
+            for ext in (".mp4", ".jpg"):
+                asset = ASSETS / (lesson["video"] + ext)
+                if not asset.stat().st_size:
+                    raise ValueError(asset)
+            continue
+        if lesson.get("kind") == "project":
+            for image, _, _ in lesson["ideas"]:
+                ElementTree.parse(ASSETS / (image + ".svg"))
+            continue
         models[lesson["model"]] = lesson.get("palette")
         if lesson.get("spread"):
             spreads[lesson["model"]] = lesson["spread"]
@@ -217,10 +255,11 @@ def main():
             # CLI can discard driven joint positions. Rotate the original bodies instead.
             if lesson.get("compare_turn_z"):
                 rotations[lesson["compare"]] = (lesson["model"], lesson["compare_turn_z"])
-        lessons[OUTPUT / (path.stem + ".html")] = lesson
     catalog = json.loads((ROOT / "server/progress-catalog.json").read_text(encoding="utf-8"))
     course = next(s for s in catalog["sections"] if s["id"] == "solidcraft")
     expected = [item["page"] for g in course["groups"] for item in g["items"] if "page" in item]
+    expected.extend(g["page"] for g in course["groups"] if "page" in g)
+    expected.extend(g["orientation"]["page"] for g in course["groups"] if "orientation" in g)
     if sorted(expected) != sorted(page.name for page in lessons):
         raise ValueError("Check SolidCraft page names in progress-catalog.json and server/solidcraft")
     for model in sorted(models):

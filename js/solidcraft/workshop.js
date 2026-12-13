@@ -162,9 +162,10 @@ async function viewer(root) {
 }
 
 document.querySelectorAll(".workshop-question").forEach(question);
-review(document.querySelector(".workshop-review"));
+const checklist = document.querySelector(".workshop-review");
+if (checklist) review(checklist);
 const root = document.querySelector(".part-view");
-viewer(root).catch((error) => {
+if (root) viewer(root).catch((error) => {
   root.hidden = true;
   document.querySelector(".part-reference").open = true;
   console.warn(error);

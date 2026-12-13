@@ -269,6 +269,18 @@ class PortalTest(unittest.TestCase):
         for page in (ROOT/"lessons/solidcraft").glob("*.html"):
             html = page.read_text(encoding="utf-8")
             self.assertIn('href="tools/"', html)
+            if page.name == "interface.html":
+                self.assertIn('<video controls playsinline', html)
+                self.assertIn('src="assets/interface.mp4"', html)
+                self.assertIn('data-start="0"', html)
+                self.assertNotIn('autoplay', html)
+                continue
+            if page.name == "project.html":
+                self.assertIn('id="review"', html)
+                self.assertIn('id="ideas"', html)
+                self.assertNotIn('class="part-view"', html)
+                self.assertNotIn('download>', html)
+                continue
             self.assertIn('class="tool-route"', html)
             self.assertIn('class="inline-tool"', html)
             self.assertNotIn('[[tool:', html)
@@ -286,6 +298,9 @@ class PortalTest(unittest.TestCase):
         pages = []
         for group in course['groups']:
             self.assertTrue(group['items'])
+            if group['id'] == 'project':
+                self.assertEqual(group['page'], 'project.html')
+                pages.append(group['page'])
             for item in group['items']:
                 self.assertNotIn('tokens',item)
                 self.assertTrue(item['id'].startswith('solidcraft:'))
@@ -293,6 +308,10 @@ class PortalTest(unittest.TestCase):
                     self.assertTrue(item['skill'])
                     pages.append(item['page'])
         self.assertEqual(pages[0], 'index.html')
+        orientation = course['groups'][0]['orientation']['page']
+        self.assertEqual(orientation, 'interface.html')
+        self.assertNotIn(orientation, pages)
+        pages.append(orientation)
         self.assertCountEqual(pages, [p.name for p in folder.glob('*.html')])
         for page in pages:
             html = (folder/page).read_text(encoding='utf-8')
