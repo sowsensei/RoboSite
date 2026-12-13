@@ -252,7 +252,7 @@ class PortalTest(unittest.TestCase):
         self.login(self.admin_code, True)
         with self.client.open(self.base + '/lessons/printing/') as response:
             self.assertIn(pdf, response.read().decode())
-        with self.client.open(self.base + '/lessons/print3d/') as response:
+        with self.client.open(self.base + '/lessons/solidcraft/') as response:
             page = response.read().decode()
             self.assertNotIn('.pdf', page)
             self.assertIn('/lessons/printing/', page)
@@ -262,11 +262,11 @@ class PortalTest(unittest.TestCase):
 
     def test_solidcraft_generated_lessons(self):
         subprocess.run([sys.executable, "scripts/build_solidcraft.py", "--check"], cwd=ROOT, check=True)
-        glossary = (ROOT/"lessons/print3d/tools/index.html").read_text(encoding="utf-8")
+        glossary = (ROOT/"lessons/solidcraft/tools/index.html").read_text(encoding="utf-8")
         tools = json.loads((ROOT/"server/solidcraft/tools/catalog.json").read_text(encoding="utf-8"))
         for key in tools:
-            self.assertEqual(glossary.count(f'src="/lessons/print3d/assets/tools/{key}.svg"'), 1)
-        for page in (ROOT/"lessons/print3d").glob("*.html"):
+            self.assertEqual(glossary.count(f'src="/lessons/solidcraft/assets/tools/{key}.svg"'), 1)
+        for page in (ROOT/"lessons/solidcraft").glob("*.html"):
             html = page.read_text(encoding="utf-8")
             self.assertIn('href="tools/"', html)
             self.assertIn('class="tool-route"', html)

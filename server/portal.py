@@ -26,6 +26,7 @@ PROTECTED = (
     "/lessons/scratch/",
     "/lessons/python/",
     "/lessons/lego/",
+    "/lessons/solidcraft/",
     "/lessons/print3d/",
     "/lessons/printing/",
     "/content/",
@@ -227,6 +228,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_error(403)
             if path.startswith("/api/"):
                 return self.reply(404, {"error": "Не найдено."})
+            if path == "/lessons/print3d" or path.startswith("/lessons/print3d/"):
+                self.send_response(301)
+                self.send_header("Location", path.replace("/lessons/print3d", "/lessons/solidcraft", 1))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                return
             self.static(path)
 
     def static(self, path):

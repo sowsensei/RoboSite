@@ -33,7 +33,7 @@
         $result
         <div class="part-view" $view_options data-mesh="assets/$model.stl" data-yaw="$yaw" $compare hidden>
           <div class="part-stage">
-            <span class="part-caption">Готовая деталь</span>
+            <span class="part-caption">$main_caption</span>
             <canvas tabindex="0" aria-label="Объёмная модель. Стрелки поворачивают деталь, плюс и минус меняют масштаб."></canvas>
             <div class="part-scale"><button type="button" data-view="in" aria-label="Приблизить">+</button><button type="button" data-view="out" aria-label="Отдалить">−</button></div>
           </div>
@@ -78,7 +78,7 @@
 <div id="site-footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/main.js"></script>
-<script src="/js/solidcraft-screenshot-zoom.js?v=2" defer></script>
+<script src="/js/solidcraft-screenshot-zoom.js?v=3" defer></script>
 <script type="module" src="/js/solidcraft-course.js"></script>
 <script type="module" src="/js/solidcraft/workshop.js"></script>
 </body></html>

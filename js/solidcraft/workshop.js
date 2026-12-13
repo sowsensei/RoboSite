@@ -30,6 +30,8 @@ function review(block) {
 
 async function viewer(root) {
   const canvas = root.querySelector("canvas");
+  const caption = root.querySelector(".part-caption");
+  const mainCaption = caption.textContent;
   const reference = document.querySelector(".part-reference");
   const model = await readMesh(root.dataset.mesh);
   model.relief = Number(root.dataset.relief || 0);
@@ -116,9 +118,11 @@ async function viewer(root) {
         before ??= await readMesh(root.dataset.compare);
         current = current === model ? before : model;
         control.setAttribute("aria-pressed", String(current === before));
-        control.textContent = current === before ? "После обработки" : "До обработки";
-        root.querySelector(".part-caption").textContent =
-          current === before ? "Исходная деталь" : "Готовая деталь";
+        control.textContent = current === before
+          ? (root.dataset.showMain || "После обработки")
+          : (root.dataset.showAlt || "До обработки");
+        caption.textContent =
+          current === before ? (root.dataset.altCaption || "Исходная деталь") : mainCaption;
       } catch {
         control.textContent = "Повторить загрузку";
       } finally {

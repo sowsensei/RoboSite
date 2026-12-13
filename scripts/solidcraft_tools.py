@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "server/solidcraft/tools"
-ICONS = ROOT / "lessons/print3d/assets/tools"
+ICONS = ROOT / "lessons/solidcraft/assets/tools"
 TOOLS = json.loads((SOURCE / "catalog.json").read_text(encoding="utf-8"))
 MARKER = re.compile(r"\[\[tool:([^\]\n]+)\]\]")
 
@@ -17,7 +17,7 @@ MARKER = re.compile(r"\[\[tool:([^\]\n]+)\]\]")
 def icon(key):
     if key not in TOOLS:
         raise ValueError(f"Unknown SolidCraft tool: {key}")
-    return f'<img class="tool-symbol" src="/lessons/print3d/assets/tools/{key}.svg" width="64" height="64" alt="">'
+    return f'<img class="tool-symbol" src="/lessons/solidcraft/assets/tools/{key}.svg" width="64" height="64" alt="">'
 
 
 def parts(token):

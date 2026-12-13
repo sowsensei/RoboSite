@@ -71,7 +71,7 @@
       "id": "solidcraft",
       "title": "SolidCraft · 3D-моделирование",
       "tab_title": "SolidCraft",
-      "path": "/lessons/print3d/",
+      "path": "/lessons/solidcraft/",
       "groups": [
         {
           "id": "tools",
@@ -141,11 +141,27 @@
           "items": [
             {
               "id": "solidcraft:lid",
-              "title": "Коробка с крышкой"
+              "title": "Коробка с крышкой",
+              "page": "lid.html",
+              "skill": "Посадка крышки и зазор"
+            },
+            {
+              "id": "solidcraft:wheel",
+              "title": "Колесо и ось",
+              "page": "wheel.html",
+              "skill": "Соосность и вращение"
             },
             {
               "id": "solidcraft:hinge",
-              "title": "Простой шарнир"
+              "title": "Простой шарнир",
+              "page": "hinge.html",
+              "skill": "Общая ось и пределы поворота"
+            },
+            {
+              "id": "solidcraft:tray",
+              "title": "Коробка с перегородками",
+              "page": "tray.html",
+              "skill": "Параметры, формулы и равные отсеки"
             }
           ]
         },

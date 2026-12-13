@@ -1,5 +1,7 @@
 (() => {
-  const screenshots = document.querySelectorAll('.model-card:not(.real-example) figure img[src$=".png"]');
+  const screenshots = document.querySelectorAll(
+    '.model-card:not(.real-example) figure img:is([src$=".png"], [src$=".jpg"])'
+  );
   if (!screenshots.length) return;
 
   const dialog = document.createElement('dialog');

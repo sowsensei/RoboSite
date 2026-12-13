@@ -18,7 +18,7 @@ class BuildPartialsTest(unittest.TestCase):
                 'login.html': ('id="login-form"', '/js/portal.js', '<meta charset="utf-8">'),
                 'admin.html': ('id="admin-login-form"', 'id="student-dialog"', '/js/portal.js'),
                 'profile.html': ('id="profile-name"', '/js/portal.js'),
-                'lessons/print3d/box.html': ('Небольшая коробочка', 'assets/box.sc', '/js/solidcraft-screenshot-zoom.js'),
+                'lessons/solidcraft/box.html': ('Небольшая коробочка', 'assets/box.sc', '/js/solidcraft-screenshot-zoom.js'),
             }
             for name in pages:
                 target = root / name

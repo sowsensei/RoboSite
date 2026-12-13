@@ -16,7 +16,7 @@ import solidcraft_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "server/solidcraft"
-OUTPUT = ROOT / "lessons/print3d"
+OUTPUT = ROOT / "lessons/solidcraft"
 ASSETS = OUTPUT / "assets"
 
 
@@ -121,10 +121,18 @@ def render(template, lesson):
         for i, step in enumerate(lesson["steps"], 1)
     )
     params["compare"] = params["compare_button"] = ""
+    params["main_caption"] = escape(lesson.get("main_caption", "Готовая деталь"))
     if lesson.get("compare"):
-        params["compare"] = f'data-compare="assets/{lesson["compare"]}.stl"'
+        show_alt = escape(lesson.get("compare_label", "До обработки"))
+        show_main = escape(lesson.get("main_label", "После обработки"))
+        alt_caption = escape(lesson.get("compare_caption", "Исходная деталь"))
+        params["compare"] = (
+            f'data-compare="assets/{lesson["compare"]}.stl" '
+            f'data-show-main="{show_main}" data-show-alt="{show_alt}" '
+            f'data-alt-caption="{alt_caption}"'
+        )
         params["compare_button"] = (
-            '<button type="button" data-view="compare" aria-pressed="false">До обработки</button>'
+            f'<button type="button" data-view="compare" aria-pressed="false">{show_alt}</button>'
         )
     html = (
         "\n".join(
