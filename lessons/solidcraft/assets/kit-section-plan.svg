@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" font-family="Arial,sans-serif" font-size="19" fill="#eaf4ff" text-anchor="middle">
+<rect width="640" height="100%" rx="16" fill="#182739"/>
+<path d="M90 243 A105 105 0 1 1 233 243 Z" fill="#225362" stroke="#5edfc9" stroke-width="3"/>
+<path d="M25 245H306M162 166V243M154 166H170" stroke="#ffb452" stroke-width="3"/>
+<text x="214" y="211">2,2</text><text x="163" y="278">Стол принтера</text>
+<text x="464" y="87">Радиус стержня 3 мм</text><text x="464" y="133">Снизу снимаем 0,8 мм</text>
+<text x="464" y="179">До стола 3 − 0,8 = 2,2 мм</text><text x="464" y="224">Ширина грани ≈ 4,08 мм</text>
+</svg>

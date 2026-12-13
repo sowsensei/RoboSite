@@ -162,6 +162,30 @@
               "title": "Коробка с перегородками",
               "page": "tray.html",
               "skill": "Параметры, формулы и равные отсеки"
+            },
+            {
+              "id": "solidcraft:frame",
+              "title": "Рама шасси",
+              "page": "frame.html",
+              "skill": "Окно, пазы и каналы для осей"
+            },
+            {
+              "id": "solidcraft:axle",
+              "title": "Ось для печати лёжа",
+              "page": "axle.html",
+              "skill": "Профиль вращения и плоская грань"
+            },
+            {
+              "id": "solidcraft:retainer",
+              "title": "Стопор колеса",
+              "page": "retainer.html",
+              "skill": "Кольцо с разрезом и посадка в канавку"
+            },
+            {
+              "id": "solidcraft:chassis",
+              "title": "Шасси для вашего проекта",
+              "page": "chassis.html",
+              "skill": "Сборка шасси и подготовка к 3D-печати"
             }
           ]
         },

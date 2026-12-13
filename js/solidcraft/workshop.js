@@ -36,8 +36,22 @@ async function viewer(root) {
   const model = await readMesh(root.dataset.mesh);
   model.relief = Number(root.dataset.relief || 0);
   const draw = renderer(canvas);
-  let current = model,
-    before;
+  let current = model;
+  const alternatives = {
+    compare: {
+      button: root.querySelector('[data-view="compare"]'),
+      url: root.dataset.compare,
+      caption: root.dataset.altCaption || "Исходная деталь",
+      label: root.dataset.showAlt || "До обработки",
+      reset: root.dataset.showMain || "После обработки",
+    },
+    spread: {
+      button: root.querySelector('[data-view="spread"]'),
+      caption: "Детали по отдельности",
+      label: "Раздвинуть детали",
+      reset: "Собрать",
+    },
+  };
   const startYaw = (Number(root.dataset.yaw || 32) * Math.PI) / 180;
   const startElevation = root.dataset.elevation ? Number(root.dataset.elevation) * Math.PI / 180 : 0.59;
   let yaw = startYaw,
@@ -112,21 +126,25 @@ async function viewer(root) {
       control.setAttribute("aria-pressed", String(control.getAttribute("aria-pressed") !== "true"));
       return;
     }
-    if (view === "compare") {
-      control.disabled = true;
+    if (view === "compare" || view === "spread") {
+      const choice = alternatives[view];
+      const options = Object.values(alternatives).filter(o => o.button);
+      for (const option of options) option.button.disabled = true;
       try {
-        before ??= await readMesh(root.dataset.compare);
-        current = current === model ? before : model;
-        control.setAttribute("aria-pressed", String(current === before));
-        control.textContent = current === before
-          ? (root.dataset.showMain || "После обработки")
-          : (root.dataset.showAlt || "До обработки");
-        caption.textContent =
-          current === before ? (root.dataset.altCaption || "Исходная деталь") : mainCaption;
+        choice.mesh ??= await readMesh(choice.url || control.dataset.src);
+        current = current === choice.mesh ? model : choice.mesh;
+        for (const option of options) {
+          const active = current === option.mesh;
+          option.button.setAttribute("aria-pressed", String(active));
+          option.button.textContent = active ? option.reset : option.label;
+        }
+        caption.textContent = current === model ? mainCaption : choice.caption;
+        zoom = 1;
+        panX = panY = 0;
       } catch {
         control.textContent = "Повторить загрузку";
       } finally {
-        control.disabled = false;
+        for (const option of options) option.button.disabled = false;
       }
     } else {
       yaw = view === "home" ? startYaw : view === "side" ? Math.PI / 2 : 0;

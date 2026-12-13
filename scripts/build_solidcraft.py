@@ -3,7 +3,10 @@
 import argparse
 import hashlib
 import json
+import math
 import re
+import zipfile
+from xml.etree import ElementTree
 import struct
 import subprocess
 import tempfile
@@ -20,15 +23,56 @@ OUTPUT = ROOT / "lessons/solidcraft"
 ASSETS = OUTPUT / "assets"
 
 
-def mesh(name, export):
+def color_parts(path, bodies, palette, offsets, turns):
+    """Keep touching parts distinct using named objects from SolidCraft's 3MF."""
+    with zipfile.ZipFile(path) as archive:
+        root = ElementTree.fromstring(archive.read("3D/3dmodel.model"))
+    objects = {o.get("id"): o for o in root.findall(".//{*}object")}
+    items = root.findall(".//{*}item")
+    if len(items) != len(bodies) or root.get("unit") != "millimeter":
+        raise ValueError("Unexpected SolidCraft assembly")
+    data = bytearray(84)
+    for item in items:
+        if item.get("transform"):
+            raise ValueError("Expected world-space coordinates")
+        obj = objects[item.get("objectid")]
+        name = re.sub(r" \(\d+\)$", "", obj.attrib["name"])
+        r, g, b = bytes.fromhex(palette[name])
+        word = 0x8000 | (r >> 3) << 10 | (g >> 3) << 5 | (b >> 3)
+        shift = offsets[name] if offsets else (0, 0, 0)
+        vertices = [tuple(float(v.attrib[k]) + d for k, d in zip("xyz", shift))
+                    for v in obj.findall(".//{*}vertex")]
+        if name in turns:
+            angle = math.radians(turns[name])
+            co, si = math.cos(angle), math.sin(angle)
+            vertices = [(co*x - si*y, si*x + co*y, z) for x, y, z in vertices]
+        triangles = obj.findall(".//{*}triangle")
+        if not triangles:
+            raise ValueError(name)
+        for tri in triangles:
+            a, b, c = [vertices[int(tri.attrib[k])] for k in ("v1", "v2", "v3")]
+            u = [x-y for x, y in zip(b, a)]
+            v = [x-y for x, y in zip(c, a)]
+            normal = [u[i-2]*v[i-1] - u[i-1]*v[i-2] for i in range(3)]
+            length = math.hypot(*normal)
+            if length:
+                data.extend(struct.pack("<12fH", *(x/length for x in normal), *a, *b, *c, word))
+    struct.pack_into("<I", data, 80, (len(data)-84)//50)
+    return data
+
+
+def mesh(name, export, palette, offsets=None, source=None, turns=None):
     if not re.fullmatch(r"[a-z0-9-]+", name):
         raise ValueError(name)
-    project = ASSETS / (name + ".sc")
-    dest = project.with_suffix(".stl")
+    project = ASSETS / ((source or name) + ".sc")
+    dest = ASSETS / (name + ("-spread" if offsets else "") + ".stl")
     stamp = b"RoboSite " + hashlib.sha256(project.read_bytes()).hexdigest().encode()
+    if palette:
+        stamp = b"RoboRGB " + hashlib.sha256(project.read_bytes() + json.dumps(
+            [palette, offsets, turns], sort_keys=True).encode()).hexdigest().encode()
     if export:
         with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp) / "preview.stl"
+            path = Path(temp) / ("preview.3mf" if palette else "preview.stl")
             result = subprocess.run(
                 ["solidcraft-cli", "run", "--in", str(project), "--out", str(path), "--chord", "0.04"],
                 check=True,
@@ -37,7 +81,7 @@ def mesh(name, export):
             bodies = json.loads(result.stdout)["bodies"]
             if not bodies or any(b["volume_mm3"] <= 0 for b in bodies):
                 raise ValueError(project)
-            data = path.read_bytes()
+            data = color_parts(path, bodies, palette, offsets, turns or {}) if palette else path.read_bytes()
             # Binary STL reserves an 80-byte comment before the triangle count.
             dest.write_bytes(stamp.ljust(80, b" ") + data[80:])
     data = dest.read_bytes()
@@ -134,6 +178,11 @@ def render(template, lesson):
         params["compare_button"] = (
             f'<button type="button" data-view="compare" aria-pressed="false">{show_alt}</button>'
         )
+    if lesson.get("spread"):
+        params["compare_button"] += (
+            f'<button type="button" data-view="spread" aria-pressed="false" '
+            f'data-src="assets/{lesson["model"]}-spread.stl">Раздвинуть детали</button>'
+        )
     html = (
         "\n".join(
             line.rstrip() for line in template.substitute(params, source=lesson["source"]).splitlines()
@@ -153,22 +202,33 @@ def main():
     mode.add_argument("--export", action="store_true")
     args = parser.parse_args()
     template = Template((SOURCE / "template.html.in").read_text(encoding="utf-8"))
-    pages = {}
-    models = set()
+    lessons = {}
+    models = {}
+    spreads = {}
+    rotations = {}
     for path in sorted(SOURCE.glob("*.json")):
         lesson = json.loads(path.read_text(encoding="utf-8"))
         lesson["source"] = path.name
-        models.add(lesson["model"])
+        models[lesson["model"]] = lesson.get("palette")
+        if lesson.get("spread"):
+            spreads[lesson["model"]] = lesson["spread"]
         if lesson.get("compare"):
-            models.add(lesson["compare"])
-        pages[OUTPUT / (path.stem + ".html")] = render(template, lesson)
+            models[lesson["compare"]] = lesson.get("palette")
+            # CLI can discard driven joint positions. Rotate the original bodies instead.
+            if lesson.get("compare_turn_z"):
+                rotations[lesson["compare"]] = (lesson["model"], lesson["compare_turn_z"])
+        lessons[OUTPUT / (path.stem + ".html")] = lesson
     catalog = json.loads((ROOT / "server/progress-catalog.json").read_text(encoding="utf-8"))
     course = next(s for s in catalog["sections"] if s["id"] == "solidcraft")
     expected = [item["page"] for g in course["groups"] for item in g["items"] if "page" in item]
-    if sorted(expected) != sorted(page.name for page in pages):
+    if sorted(expected) != sorted(page.name for page in lessons):
         raise ValueError("Check SolidCraft page names in progress-catalog.json and server/solidcraft")
     for model in sorted(models):
-        mesh(model, args.export)
+        source, turns = rotations.get(model, (None, None))
+        mesh(model, args.export, models[model], source=source, turns=turns)
+    for model, offsets in spreads.items():
+        mesh(model, args.export, models[model], offsets)
+    pages = {page: render(template, lesson) for page, lesson in lessons.items()}
     lesson_count = len(pages)
     pages[OUTPUT / "tools/index.html"] = solidcraft_tools.glossary()
     for page, html in pages.items():
@@ -178,7 +238,7 @@ def main():
         else:
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_bytes(html.encode())
-    print(f"SolidCraft: {lesson_count} lessons, {len(models)} previews, {len(solidcraft_tools.TOOLS)} tools")
+    print(f"SolidCraft: {lesson_count} lessons, {len(models) + len(spreads)} previews, {len(solidcraft_tools.TOOLS)} tools")
 
 
 if __name__ == "__main__":

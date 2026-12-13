@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" font-family="Arial,sans-serif" font-size="19" fill="#eaf4ff" text-anchor="middle">
+<rect width="640" height="100%" rx="16" fill="#182739"/>
+<path fill="#215a68" stroke="#52e1cf" stroke-width="3" d="M50 246V96H190V126H310V96H584V246Z"/>
+<path stroke="#bce3f6" stroke-dasharray="7 5" d="M24 246H612"/>
+<path stroke="#eeba69" fill="none" d="M50 86V43M190 86V43M310 86V43M50 50H310M180 96H200M176 126H196M180 96V126M480 96V246M472 96H488M472 246H488"/>
+<text x="120" y="35">2,8</text><text x="250" y="35">2,4</text>
+<text x="124" y="139">↓ 0,6</text><text x="253" y="168">R 2,4</text><text x="535" y="179">R 3</text>
+<text x="320" y="283">От торца до центра оси по длине — 48 мм</text>
+</svg>
