@@ -1908,7 +1908,7 @@ kbd {
 .leaderboard-filters { display:flex; flex-wrap:wrap; gap:8px; font-size:.85rem; }
 .leaderboard-filters select { border:1px solid var(--sand-400); border-radius:7px; padding:4px; background:#fff; }
 @media(max-width:700px){.leaderboards-grid{grid-template-columns:1fr;}}
-.avatar-sprite{display:inline-block;background-image:url('/assets/img/profile-avatars-anime.png');background-size:500% 200%;background-repeat:no-repeat;aspect-ratio:1}
+.avatar-sprite{display:inline-block;background-image:url('/assets/img/profile-avatars-anime.webp');background-size:500% 200%;background-repeat:no-repeat;aspect-ratio:1}
 .avatar-robot{background-position:0 0}.avatar-cat{background-position:25% 0}.avatar-fox{background-position:50% 0}.avatar-panda{background-position:75% 0}.avatar-rocket{background-position:100% 0}.avatar-star{background-position:0 100%}.avatar-dragon{background-position:25% 100%}.avatar-owl{background-position:50% 100%}.avatar-alien{background-position:75% 100%}.avatar-tiger{background-position:100% 100%}
 .portal-nav-avatar{vertical-align:middle}
 .leaderboard-row{align-items:center}.leaderboard-identity{display:flex;align-items:center;gap:10px;min-width:0}.leaderboard-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid #e8dfd1}
