@@ -22,6 +22,8 @@ from rewards import totals_for
 from students import AVATARS, admin, list_students, public_user, update_profile
 from typing_challenge import handle_typing
 
+mimetypes.add_type("image/webp", ".webp")
+
 PROTECTED = (
     "/lessons/scratch/",
     "/lessons/python/",
