@@ -48,14 +48,19 @@ CHALLENGE_PARTS = {
 
 
 def handle_typing(handler, db, path, data, session):
+    teacher = session["role"] == "admin"
+    session_hash = session["token_hash"]
+    # Admin sessions have no user record. Scope their challenges to the signed-in session.
+    participant = f"admin:{session_hash}" if teacher else session["user_id"]
     if path == "/api/typing/start":
         language, difficulty = data.get("language"), data.get("difficulty")
         if language not in CHALLENGE_PARTS or difficulty not in (1, 2, 3):
             raise ValueError("Выберите язык и сложность.")
+        db.execute("BEGIN IMMEDIATE")
         parts = CHALLENGE_PARTS[language][difficulty]
         previous = db.execute(
             "SELECT text FROM typing_challenges WHERE user_id=? AND language=? AND difficulty=? ORDER BY started DESC LIMIT 1",
-            (session["user_id"], language, difficulty),
+            (participant, language, difficulty),
         ).fetchone()
         candidates = [" ".join(choice) for choice in itertools.permutations(parts, 3)]
         if previous:
@@ -64,14 +69,14 @@ def handle_typing(handler, db, path, data, session):
         challenge_id = secrets.token_urlsafe(24)
         db.execute(
             "DELETE FROM typing_challenges WHERE user_id=? OR started<?",
-            (session["user_id"], time.time() - 1800),
+            (participant, time.time() - 1800),
         )
         db.execute(
             "INSERT INTO typing_challenges(id,user_id,session_hash,language,difficulty,text,started) VALUES(?,?,?,?,?,?,?)",
             (
                 challenge_id,
-                session["user_id"],
-                session["token_hash"],
+                participant,
+                session_hash,
                 language,
                 difficulty,
                 text,
@@ -83,7 +88,7 @@ def handle_typing(handler, db, path, data, session):
         db.execute("BEGIN IMMEDIATE")
         challenge = db.execute(
             "SELECT * FROM typing_challenges WHERE id=? AND user_id=? AND session_hash=? AND used=0",
-            (str(data.get("id", "")), session["user_id"], session["token_hash"]),
+            (str(data.get("id", "")), participant, session_hash),
         ).fetchone()
         if not challenge:
             return handler.reply(409, {"error": "Зачёт не найден или уже завершён. Начните заново."})
@@ -97,28 +102,35 @@ def handle_typing(handler, db, path, data, session):
             raise ValueError("Некорректная точность.")
         cpm = round(len(challenge["text"]) * 60 / elapsed)
         db.execute("UPDATE typing_challenges SET used=1 WHERE id=?", (challenge["id"],))
-        db.execute(
-            "INSERT INTO typing_results(user_id,language,difficulty,chars,elapsed,cpm,created,accuracy) VALUES(?,?,?,?,?,?,?,?)",
-            (
-                session["user_id"],
-                challenge["language"],
-                challenge["difficulty"],
-                len(challenge["text"]),
-                elapsed,
-                cpm,
-                int(time.time()),
-                accuracy,
-            ),
-        )
-        db.execute(
-            "INSERT INTO activity(user_id,kind,detail,created) VALUES(?,?,?,?)",
-            (
-                session["user_id"],
-                "typing",
-                f"Зачёт: {cpm} зн/мин, {challenge['language']}, сложность {challenge['difficulty']}",
-                int(time.time()),
-            ),
-        )
+        if teacher:
+            db.execute(
+                """INSERT INTO teacher_typing_bests(language,difficulty,cpm) VALUES(?,?,?)
+                   ON CONFLICT(language,difficulty) DO UPDATE SET cpm=MAX(cpm,excluded.cpm)""",
+                (challenge["language"], challenge["difficulty"], cpm),
+            )
+        else:
+            db.execute(
+                "INSERT INTO typing_results(user_id,language,difficulty,chars,elapsed,cpm,created,accuracy) VALUES(?,?,?,?,?,?,?,?)",
+                (
+                    participant,
+                    challenge["language"],
+                    challenge["difficulty"],
+                    len(challenge["text"]),
+                    elapsed,
+                    cpm,
+                    int(time.time()),
+                    accuracy,
+                ),
+            )
+            db.execute(
+                "INSERT INTO activity(user_id,kind,detail,created) VALUES(?,?,?,?)",
+                (
+                    participant,
+                    "typing",
+                    f"Зачёт: {cpm} зн/мин, {challenge['language']}, сложность {challenge['difficulty']}",
+                    int(time.time()),
+                ),
+            )
         return handler.reply(
             200, {"cpm": cpm, "elapsed": round(elapsed, 1), "chars": len(challenge["text"])}
         )

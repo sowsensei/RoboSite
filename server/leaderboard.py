@@ -22,6 +22,10 @@ def leaderboard(handler, db):
         GROUP BY u.id ORDER BY cpm DESC,u.last,u.first LIMIT 10""",
         (lang, difficulty),
     ).fetchall()
+    teacher = db.execute(
+        "SELECT cpm FROM teacher_typing_bests WHERE language=? AND difficulty=?",
+        (lang, difficulty),
+    ).fetchone()
 
     def public_leader(row):
         result = dict(row)
@@ -35,5 +39,6 @@ def leaderboard(handler, db):
         {
             "tokens": [public_leader(row) for row in token_rows],
             "typing": [public_leader(row) for row in typing_rows],
+            "teacher_cpm": teacher["cpm"] if teacher else None,
         },
     )

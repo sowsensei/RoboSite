@@ -2300,8 +2300,23 @@ body.embedded .home-link { display:none; }
             prepareText(text);
         }
 
+        function canTakeTypingChallenge() {
+            return ['student', 'admin'].includes(portalTypingSession?.role);
+        }
+
+        function updateCompetitionNote() {
+            const note = document.getElementById('competition-note');
+            if (portalTypingSession?.role === 'admin') {
+                note.textContent = 'Пройдите зачёт, чтобы задать ориентир ученикам. На главной появится ваш лучший результат.';
+            } else if (canTakeTypingChallenge()) {
+                note.textContent = 'Зачёт: длинный случайный текст, результат идёт в таблицу лидеров.';
+            } else {
+                note.textContent = 'Для зачёта войди в профиль. Текст — около 200–300 знаков; результат попадёт в таблицу лидеров.';
+            }
+        }
+
         document.getElementById('competition-start').addEventListener('click', async function () {
-            if (isTyping || !portalTypingSession || portalTypingSession.role !== 'student') return;
+            if (isTyping || !canTakeTypingChallenge()) return;
             const button = this;
             button.disabled = true;
             try {
@@ -2312,7 +2327,7 @@ body.embedded .home-link { display:none; }
                 document.getElementById('practice-level').hidden = true;
                 document.getElementById('competition-level').hidden = false;
                 document.querySelector('.progress-bar').hidden = true;
-                document.getElementById('competition-note').textContent = 'Зачёт начался: исправь ошибки и напечатай весь текст. Результат сохранится в профиль.';
+                document.getElementById('competition-note').textContent = 'Зачёт начался: напечатайте весь текст и исправьте ошибки.';
                 prepareText(result.text);
             } catch (error) { showAlert('Зачёт', error.message, '⚠️'); }
             finally { button.disabled = false; }
@@ -2447,7 +2462,14 @@ body.embedded .home-link { display:none; }
                 const reportedAccuracy = accuracy;
                 fetch('/api/typing/finish', {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-Token':portalTypingSession.csrf}, body:JSON.stringify({id:id,text:text,accuracy:reportedAccuracy})})
                     .then(async response => { const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Не удалось сохранить зачёт.'); return result; })
-                    .then(result => { resetLevel(); if (window.parent !== window) window.parent.postMessage({type:'robosite-typing-result'}, location.origin); showDialog('Зачёт завершён!', `<p>Скорость: <strong>${result.cpm} знаков в минуту</strong> · точность: ${reportedAccuracy}%</p><p>Текст: ${result.chars} знаков · время: ${result.elapsed} с</p><p>Результат сохранён в профиле и таблице лидеров.</p>`, '🏁'); })
+                    .then(result => {
+                        resetLevel();
+                        if (window.parent !== window) window.parent.postMessage({type:'robosite-typing-result'}, location.origin);
+                        const message = portalTypingSession.role === 'admin'
+                            ? 'На главной показан ваш лучший результат для этого языка и сложности.'
+                            : 'Результат сохранён в профиле и таблице лидеров.';
+                        showDialog('Зачёт завершён!', `<p>Скорость: <strong>${result.cpm} знаков в минуту</strong> · точность: ${reportedAccuracy}%</p><p>Текст: ${result.chars} знаков · время: ${result.elapsed} с</p><p>${message}</p>`, '🏁');
+                    })
                     .catch(error => { resetLevel(); showAlert('Зачёт не сохранён', error.message, '⚠️'); });
                 return;
             }
@@ -2567,7 +2589,7 @@ body.embedded .home-link { display:none; }
             document.getElementById('practice-level').hidden = false;
             document.getElementById('competition-level').hidden = true;
             document.querySelector('.progress-bar').hidden = false;
-            document.getElementById('competition-note').textContent = portalTypingSession && portalTypingSession.role === 'student' ? 'Зачёт: длинный случайный текст, результат идёт в таблицу лидеров.' : 'Для зачёта войди в профиль. Текст — около 200–300 знаков; результат попадёт в таблицу лидеров.';
+            updateCompetitionNote();
             userInput = '';
             accuracy = 100;
             document.getElementById('typeInput').value = '';
@@ -2716,9 +2738,12 @@ body.embedded .home-link { display:none; }
                     if (!progressResponse.ok) throw new Error('Не удалось загрузить прогресс');
                     portalTypingData = (await progressResponse.json()).progress.typing || null;
                     document.querySelector('.storage-note').textContent = 'Результаты сохраняются в вашем профиле.';
-                    document.getElementById('competition-start').disabled = false;
-                    document.getElementById('competition-note').textContent = 'Зачёт: длинный случайный текст, результат идёт в таблицу лидеров.';
                 }
+                if (portalTypingSession?.role === 'admin') {
+                    document.querySelector('.storage-note').textContent = 'Лучший результат зачёта виден ученикам на главной.';
+                }
+                document.getElementById('competition-start').disabled = !canTakeTypingChallenge();
+                updateCompetitionNote();
             } catch (_) {
                 document.querySelector('.storage-note').textContent = 'Не удалось загрузить профиль. Обновите страницу.';
                 return;

@@ -1903,6 +1903,8 @@ kbd {
 .leaderboard-card li { padding:5px 0; }
 .leaderboard-row { display:flex; justify-content:space-between; gap:12px; }
 .leaderboard-row strong { white-space:nowrap; color:#006b89; }
+.leaderboard-teacher:not([hidden]) { margin-top:12px; padding:8px 10px; border-radius:8px; background:var(--cream-50); }
+.leaderboard-teacher[hidden] { display:none; }
 .leaderboard-filters { display:flex; flex-wrap:wrap; gap:8px; font-size:.85rem; }
 .leaderboard-filters select { border:1px solid var(--sand-400); border-radius:7px; padding:4px; background:#fff; }
 @media(max-width:700px){.leaderboards-grid{grid-template-columns:1fr;}}

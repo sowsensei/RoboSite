@@ -323,10 +323,10 @@ class Handler(BaseHTTPRequestHandler):
                     if session["role"] != "admin":
                         return self.reply(403, {"error": "Требуется вход администратора."})
                     return admin(self, db, path, data)
+                if session["role"] in ("student", "admin") and path in ("/api/typing/start", "/api/typing/finish"):
+                    return handle_typing(self, db, path, data, session)
                 if session["role"] != "student":
                     return self.reply(403, {"error": "Требуется профиль ученика."})
-                if path in ("/api/typing/start", "/api/typing/finish"):
-                    return handle_typing(self, db, path, data, session)
                 if path == "/api/profile":
                     update_profile(db, session["user_id"], data)
                     return self.reply(200, {"ok": True})

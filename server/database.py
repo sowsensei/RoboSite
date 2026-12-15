@@ -53,6 +53,8 @@ def initialise():
           language TEXT NOT NULL, difficulty INTEGER NOT NULL, text TEXT NOT NULL, started REAL NOT NULL, used INTEGER NOT NULL DEFAULT 0);
         CREATE TABLE IF NOT EXISTS typing_results (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL, language TEXT NOT NULL,
           difficulty INTEGER NOT NULL, chars INTEGER NOT NULL, elapsed REAL NOT NULL, cpm INTEGER NOT NULL, created INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS teacher_typing_bests (language TEXT NOT NULL, difficulty INTEGER NOT NULL,
+          cpm INTEGER NOT NULL, PRIMARY KEY(language, difficulty));
         CREATE TABLE IF NOT EXISTS token_ledger (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL, amount INTEGER NOT NULL,
           reason TEXT NOT NULL, source TEXT NOT NULL, created INTEGER NOT NULL, FOREIGN KEY(user_id) REFERENCES users(id));
         CREATE TABLE IF NOT EXISTS teacher_progress (user_id TEXT NOT NULL, item TEXT NOT NULL, checked INTEGER NOT NULL,
