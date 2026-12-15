@@ -2,12 +2,19 @@ import { portal, $, status } from "./portal/ui.js";
 import { initAdmin } from "./portal/admin.js";
 import { initProfile } from "./portal/profile.js";
 function login(form, admin) {
+  const code = $(admin ? "admin-code" : "student-access-code");
+  if (!admin) {
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) form.reset();
+    });
+  }
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     status(form, "");
     try {
       await portal.session();
-      await portal.post("/api/login", { code: $(admin ? "admin-code" : "code").value, admin: admin });
+      await portal.post("/api/login", { code: code.value, admin: admin });
+      if (!admin) form.reset();
       location.href = admin ? "/admin.html" : "/profile.html";
     } catch (error) {
       status(form, error.message);
