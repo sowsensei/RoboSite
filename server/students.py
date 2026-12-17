@@ -45,7 +45,7 @@ def activity_course(row):
         return row["kind"]
     # Older events only contain the page title or the teacher's description.
     detail = row["detail"].casefold()
-    for name in ("scratch", "python", "lego", "solidcraft"):
+    for name in ("scratch", "python", "lego", "solidcraft", "photocraft"):
         if name in detail:
             return name
     if detail.startswith("открыт раздел: старт ·"):

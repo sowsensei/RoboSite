@@ -27,7 +27,7 @@ function lessonsPanel(group) {
 
 export const courses = {
   start: "Старт", scratch: "Scratch", python: "Python", lego: "LEGO EV3",
-  solidcraft: "SolidCraft", printing: "3D-печать", typing: "Зачёт по печати",
+  solidcraft: "SolidCraft", photocraft: "PhotoCraft", printing: "3D-печать", typing: "Зачёт по печати",
 };
 
 export function courseIcon(id) {

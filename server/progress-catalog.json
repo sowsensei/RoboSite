@@ -218,6 +218,196 @@
           ]
         }
       ]
+    },
+    {
+      "id": "photocraft",
+      "title": "PhotoCraft · 2D-графика и дизайн",
+      "tab_title": "PhotoCraft",
+      "path": "/lessons/photocraft/",
+      "groups": [
+        {
+          "id": "basics",
+          "title": "Справа · слои и цвет",
+          "reward": {
+            "id": "photocraft:section:basics",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "photocraft:layers",
+              "title": "Разбуди Робби",
+              "page": "index.html",
+              "skill": "Слои, порядок и видимость"
+            },
+            {
+              "id": "photocraft:palette",
+              "title": "Палитра лисы",
+              "page": "palette.html",
+              "skill": "Образцы цвета и пипетка"
+            },
+            {
+              "id": "photocraft:light",
+              "title": "Озеро в сумерках",
+              "page": "light.html",
+              "skill": "Тон, яркость и контраст"
+            },
+            {
+              "id": "photocraft:mask",
+              "title": "Золотая рыбка",
+              "page": "mask.html",
+              "skill": "Чёрное и белое на маске"
+            }
+          ]
+        },
+        {
+          "id": "editing",
+          "title": "Слева · перемещение и выделение",
+          "reward": {
+            "id": "photocraft:section:editing",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "photocraft:collage",
+              "title": "Планета с кольцом",
+              "page": "collage.html",
+              "skill": "Перемещение и поворот"
+            },
+            {
+              "id": "photocraft:selection",
+              "title": "Билет на концерт",
+              "page": "selection.html",
+              "skill": "Прямоугольник и овал"
+            },
+            {
+              "id": "photocraft:lasso",
+              "title": "Бумажные горы",
+              "page": "lasso.html",
+              "skill": "Прямолинейное лассо"
+            },
+            {
+              "id": "photocraft:wand",
+              "title": "Лиса без фона",
+              "page": "wand.html",
+              "skill": "Волшебная палочка"
+            },
+            {
+              "id": "photocraft:crop",
+              "title": "Домик у воды",
+              "page": "crop.html",
+              "skill": "Рамка, рука и масштаб"
+            }
+          ]
+        },
+        {
+          "id": "paint",
+          "title": "Слева · рисование и заливка",
+          "reward": {
+            "id": "photocraft:section:paint",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "photocraft:retouch",
+              "title": "Лишние пузырьки",
+              "page": "retouch.html",
+              "skill": "Восстановление и штамп"
+            },
+            {
+              "id": "photocraft:brush",
+              "title": "Цветочный ряд",
+              "page": "brush.html",
+              "skill": "Кисть и ластик"
+            },
+            {
+              "id": "photocraft:pencil",
+              "title": "Сердце из пикселей",
+              "page": "pencil.html",
+              "skill": "Карандаш и сетка"
+            },
+            {
+              "id": "photocraft:fill",
+              "title": "Радио в стиле ретро",
+              "page": "fill.html",
+              "skill": "Заливка и допуск"
+            },
+            {
+              "id": "photocraft:gradient",
+              "title": "Закат за горизонтом",
+              "page": "gradient.html",
+              "skill": "Два вида градиента"
+            },
+            {
+              "id": "photocraft:blend",
+              "title": "Из дня в ночь",
+              "page": "blend.html",
+              "skill": "Градиент на маске"
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "title": "Слева · контуры и текст",
+          "reward": {
+            "id": "photocraft:section:design",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "photocraft:pen",
+              "title": "Лист одним контуром",
+              "page": "pen.html",
+              "skill": "Перо и опорные точки"
+            },
+            {
+              "id": "photocraft:poster",
+              "title": "Фестиваль цвета",
+              "page": "poster.html",
+              "skill": "Текст и шрифт"
+            },
+            {
+              "id": "photocraft:shapes",
+              "title": "Значок фотокамеры",
+              "page": "shapes.html",
+              "skill": "Фигуры и их свойства"
+            }
+          ]
+        },
+        {
+          "id": "effects",
+          "title": "Стили слоя, фильтры и проект",
+          "reward": {
+            "id": "photocraft:section:effects",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "photocraft:styles",
+              "title": "Объёмная кнопка «Бонус»",
+              "page": "styles.html",
+              "skill": "Стили слоя · fx"
+            },
+            {
+              "id": "photocraft:mosaic",
+              "title": "Угадай картинку",
+              "page": "mosaic.html",
+              "skill": "Фильтр «Мозаика»"
+            },
+            {
+              "id": "photocraft:blur",
+              "title": "Хвост кометы",
+              "page": "blur.html",
+              "skill": "Размытие в движении"
+            },
+            {
+              "id": "photocraft:project",
+              "title": "Обложка сказки",
+              "page": "project.html",
+              "skill": "Своя композиция"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

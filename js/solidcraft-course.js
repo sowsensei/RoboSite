@@ -9,7 +9,8 @@ function node(tag, text) {
 }
 
 // The route is built after the API response, too late for native scroll restoration.
-const routeKey = "solidcraft:route-scroll";
+const courseId = nav.dataset.course || "solidcraft";
+const routeKey = courseId + ":route-scroll";
 
 function restoreRoute() {
   const active = nav.querySelector('[aria-current="page"]');
@@ -108,7 +109,7 @@ function render(course) {
 }
 
 try {
-  const response = await fetch("/api/courses/solidcraft", { cache: "no-store" });
+  const response = await fetch("/api/courses/" + courseId, { cache: "no-store" });
   if (!response.ok) throw new Error("Курс недоступен");
   render(await response.json());
 } catch (error) {

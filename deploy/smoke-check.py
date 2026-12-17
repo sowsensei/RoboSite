@@ -16,7 +16,8 @@ with client.open(request, timeout=15) as response:
     if response.status != 200: raise SystemExit('admin login failed')
 with client.open(base + '/api/session', timeout=15) as response:
     if json.load(response).get('role') != 'admin': raise SystemExit('wrong session role')
-for path in ('/api/admin/users', '/lessons/solidcraft/box.html', '/lessons/solidcraft/assets/box.sc'):
+for path in ('/api/admin/users', '/lessons/solidcraft/box.html', '/lessons/solidcraft/assets/box.sc',
+             '/api/courses/photocraft', '/lessons/photocraft/', '/lessons/photocraft/assets/robby.pcraft'):
     with client.open(base + path, timeout=15) as response:
         if response.status != 200: raise SystemExit(f'{path}: {response.status}')
         print(f'{path}: OK')

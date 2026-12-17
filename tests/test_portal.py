@@ -322,6 +322,38 @@ class PortalTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'scratch:slides', 'checked':True}, admin['csrf'])
         with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'missing', 'checked':True}, admin['csrf'])
 
+    def test_photocraft_course(self):
+        subprocess.run([sys.executable, 'scripts/build_photocraft.py', '--check'], cwd=ROOT, check=True)
+        path = '/api/courses/photocraft'
+        for url, status in [(path, 401), ('/lessons/photocraft/assets/robby.pcraft', 403)]:
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                self.get(url)
+            self.assertEqual(error.exception.code, status)
+        admin = self.login(self.admin_code, True)
+        student = self.post('/api/admin/create', {
+            'first':'Тест', 'last':'Фотограф', 'birth':'2016-01-01'
+        }, admin['csrf'])
+        course = self.get(path)
+        self.assertEqual([len(g['items']) for g in course['groups']], [4, 5, 6, 3, 4])
+        for index, group in enumerate(course['groups']):
+            for item in group['items']:
+                with self.client.open(self.base + course['path'] + item['page']) as response:
+                    html = response.read().decode()
+                self.assertIn(item['title'], html)
+                self.assertIn('data-course="photocraft"', html)
+                self.assertGreaterEqual(html.count('class="model-card step"'), 5)
+                result = self.post('/api/admin/progress-mark', {
+                    'id':student['id'], 'item':item['id'], 'checked':True
+                }, admin['csrf'])
+                self.assertEqual(result['earned'], index + (item == group['items'][-1]))
+        self.post('/api/logout', {}, admin['csrf'])
+        session = self.login(student['code'])
+        self.post('/api/activity', {'kind':'lesson', 'course':'photocraft', 'detail':'Робби'}, session['csrf'])
+        self.assertTrue(all(g['reward']['credited'] for g in self.get(path)['groups']))
+        self.assertEqual(self.get('/api/my-results')['tokens']['earned'], 5)
+        with self.client.open(self.base + course['path'] + 'assets/robby.pcraft') as response:
+            self.assertEqual(response.read(), (ROOT/'lessons/photocraft/assets/robby.pcraft').read_bytes())
+
     def test_solidcraft_rewards_and_visibility(self):
         path = '/api/courses/solidcraft'
         with self.assertRaises(urllib.error.HTTPError) as error:

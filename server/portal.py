@@ -40,6 +40,7 @@ PROTECTED = (
     "/lessons/python/",
     "/lessons/lego/",
     "/lessons/solidcraft/",
+    "/lessons/photocraft/",
     "/lessons/print3d/",
     "/lessons/printing/",
     "/content/",
@@ -370,7 +371,7 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError("Неизвестный тип события.")
                     detail = str(data.get("detail", ""))[:200]
                     course = data.get("course") if kind == "lesson" else "typing"
-                    if course not in (None, "start", "scratch", "python", "lego", "solidcraft", "printing", "typing"):
+                    if course not in (None, "start", "scratch", "python", "lego", "solidcraft", "photocraft", "printing", "typing"):
                         raise ValueError("Неизвестный раздел.")
                     db.execute(
                         "INSERT INTO activity(user_id,kind,detail,created,course) VALUES(?,?,?,?,?)",

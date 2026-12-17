@@ -990,11 +990,12 @@ body.landing-body .landing-screen {
 }
 
 /* ─── Subject cards (lessons.html) ──────────────────────── */
+.section.subject-catalog { padding: 18px 0 32px; }
 .subject-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
-  max-width: 860px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 .subject-card {
@@ -1024,6 +1025,7 @@ body.landing-body .landing-screen {
 .subject-card--scratch  { border-top-color: #ff8c00; }
 .subject-card--lego     { border-top-color: #e63946; }
 .subject-card--3dprint  { border-top-color: var(--cyan-500); }
+.subject-card--photo    { border-top-color: #7954c5; }
 .subject-card--python   { border-top-color: #3b82f6; }
 
 .subject-card-stage {
@@ -1040,23 +1042,30 @@ body.landing-body .landing-screen {
 .subject-card-img {
   width: 100%;
   background: #fff;
-  padding: 2rem 2rem 1.5rem;
+  padding: 12px 8px 4px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .subject-card-img img {
-  width: 120px;
-  height: 120px;
+  width: 92px;
+  height: 92px;
   object-fit: contain;
 }
 .subject-card-body {
-  padding: 1rem 1.5rem 1.6rem;
+  padding: 8px 10px 14px;
   width: 100%;
 }
-.subject-card-title { font-size: 1.3rem; font-weight: 800; color: var(--text-heading); margin-bottom: 0.3rem; }
-.subject-card-sub   { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+.subject-card-title { font-size: 1.15rem; font-weight: 800; color: var(--text-heading); margin-bottom: 0.2rem; }
+.subject-card-sub   { font-size: 0.91rem; color: var(--text-muted); margin-bottom: 0.2rem; }
 .subject-card-meta  { font-size: 0.82rem; color: var(--text-muted); }
+@media (max-width: 991px) {
+  .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .subject-card-img img { width: 68px; height: 68px; }
+  .subject-card-body { padding: 6px 6px 10px; }
+  .subject-card-title { font-size: 1rem; overflow-wrap: anywhere; }
+  .subject-card-sub { font-size: .84rem; }
+}
 
 /* ─── Lessons list (lessons.html + scratch.html) ────────── */
 .lessons-list {
