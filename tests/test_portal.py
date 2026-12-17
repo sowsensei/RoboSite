@@ -46,6 +46,26 @@ class PortalTest(unittest.TestCase):
         self.post('/api/login', {'code':code, 'admin':admin})
         return self.get('/api/session')
 
+    def test_last_learning_activity(self):
+        admin = self.login(self.admin_code, True)
+        user = self.post('/api/admin/create', {'first':'Тест', 'last':'Первый', 'birth':'2016-01-01'}, admin['csrf'])
+        def latest():
+            return self.get('/api/admin/users')['users'][0]['last_activity']
+        self.assertIsNone(latest())
+        self.post('/api/logout', {}, admin['csrf'])
+        student = self.login(user['code'])
+        self.post('/api/activity', {'kind':'lesson', 'course':'solidcraft', 'detail':'Открыт раздел: Ось'}, student['csrf'])
+        self.post('/api/logout', {}, student['csrf'])
+        student = self.login(user['code'])
+        self.post('/api/logout', {}, student['csrf'])
+        admin = self.login(self.admin_code, True)
+        self.post('/api/admin/tokens', {'id':user['id'], 'amount':1, 'reason':'Scratch'}, admin['csrf'])
+        self.assertEqual(latest()['course'], 'solidcraft')
+        self.assertEqual(latest()['kind'], 'lesson')
+        self.post('/api/admin/progress-mark', {'id':user['id'], 'item':'stage:data', 'checked':True}, admin['csrf'])
+        self.assertEqual(latest()['course'], 'python')
+        self.assertEqual(latest()['kind'], 'teacher')
+
     def test_isolation_expiry_and_access(self):
         with self.client.open(self.base + '/lessons/python/') as response: self.assertTrue(response.url.endswith('/login.html'))
         for path in ['/content/scratch/theory/scratch-art.pdf', '/js/python/basics-data.js']:

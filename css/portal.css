@@ -1,13 +1,13 @@
-.portal-wrap{max-width:1050px;margin:32px auto;padding:0 16px}.portal-card{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:var(--pop-sm);padding:24px;margin-bottom:20px}.portal-narrow{max-width:620px;margin:auto}.portal-card h1{font-size:1.7rem}.portal-card h2{font-size:1.2rem;margin-top:24px}.portal-card form{display:grid;gap:12px}.portal-card label{display:grid;gap:5px;font-weight:700}.portal-card input,.portal-card textarea{width:100%;padding:10px;border:1px solid var(--sand-400);border-radius:8px;font:inherit}.portal-card button{border:2px solid var(--ink);border-radius:9px;padding:8px 14px;background:var(--ginger-500);font-weight:800;cursor:pointer;width:max-content}.portal-card button:focus-visible,.portal-card input:focus-visible{outline:3px solid var(--cyan-700);outline-offset:2px}.portal-card .portal-secondary{background:var(--cream-100)}.portal-form{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.portal-form div,.portal-form .portal-status{grid-column:1/-1}.portal-status{color:#a03928;font-weight:700;min-height:1em}.portal-notice{margin:18px 0;padding:16px;background:#dff3ea;border-radius:10px}.portal-heading{display:flex;justify-content:space-between;align-items:start;gap:12px}.portal-student{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--cream-200);padding:14px 0}.portal-student-actions{display:flex;gap:8px;flex-wrap:wrap}.portal-student-actions button{font-size:.85rem}.portal-avatars{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.portal-avatars label{display:block}.portal-avatars input{width:auto}.portal-avatars span{font-size:1.7rem}.portal-card fieldset{border:0;padding:0}.portal-card legend{font-weight:800}.portal-card form+form{margin-top:24px}.portal-badge{border-radius:99px;background:#e4f3f1;padding:2px 8px;font-size:.8rem}.portal-card[hidden],#admin-area[hidden],#activity-card[hidden],[hidden]{display:none!important}
+.portal-wrap{max-width:1050px;margin:32px auto;padding:0 16px}.portal-card{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:var(--pop-sm);padding:24px;margin-bottom:20px}.portal-narrow{max-width:620px;margin:auto}.portal-card h1{font-size:1.7rem}.portal-card h2{font-size:1.2rem;margin-top:24px}.portal-card form{display:grid;gap:12px}.portal-card label{display:grid;gap:5px;font-weight:700}.portal-card input,.portal-card textarea{width:100%;padding:10px;border:1px solid var(--sand-400);border-radius:8px;font:inherit}.portal-card button{border:2px solid var(--ink);border-radius:9px;padding:8px 14px;background:var(--ginger-500);font-weight:800;cursor:pointer;width:max-content}.portal-card button:focus-visible,.portal-card input:focus-visible{outline:3px solid var(--cyan-700);outline-offset:2px}.portal-card .portal-secondary{background:var(--cream-100)}.portal-form{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.portal-form div,.portal-form .portal-status{grid-column:1/-1}.portal-status{color:#a03928;font-weight:700;min-height:1em}.portal-notice{margin:18px 0;padding:16px;background:#dff3ea;border-radius:10px}.portal-heading{display:flex;justify-content:space-between;align-items:start;gap:12px}.portal-student-actions{display:flex;gap:8px;flex-wrap:wrap}.portal-student-actions button{font-size:.85rem}.portal-avatars{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.portal-avatars label{display:block}.portal-avatars input{width:auto}.portal-avatars span{font-size:1.7rem}.portal-card fieldset{border:0;padding:0}.portal-card legend{font-weight:800}.portal-card form+form{margin-top:24px}.portal-badge{border-radius:99px;background:#e4f3f1;padding:2px 8px;font-size:.8rem}.portal-card[hidden],#admin-area[hidden],#activity-card[hidden],[hidden]{display:none!important}
 .portal-dialog{width:min(650px,calc(100% - 24px));max-height:90vh;margin:auto;padding:22px;border:2px solid var(--ink);border-radius:16px;background:#fff;box-shadow:var(--pop-lg);color:var(--text-main);overflow:auto}.portal-dialog::backdrop{background:rgba(46,26,14,.68)}.portal-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.portal-dialog h2{font-size:1.25rem;margin:0}.portal-dialog form{display:grid;gap:12px}.portal-dialog label{display:grid;gap:5px;font-weight:700}.portal-dialog input{width:100%;padding:10px;border:1px solid var(--sand-400);border-radius:8px;font:inherit}.portal-dialog button{border:2px solid var(--ink);border-radius:9px;padding:8px 14px;background:var(--ginger-500);font-weight:800;cursor:pointer;width:max-content}.portal-dialog button:focus-visible,.portal-dialog input:focus-visible{outline:3px solid var(--cyan-700);outline-offset:2px}.portal-dialog .portal-secondary,.portal-dialog .portal-dialog-close{background:var(--cream-100)}.portal-dialog .portal-dialog-close{width:42px;height:42px;padding:0}.portal-code{grid-column:1/-1;background:var(--cream-100);padding:14px;border-radius:10px}.portal-code-line{display:flex;gap:8px;margin:6px 0}.portal-code-line input{max-width:220px;font-family:monospace;font-size:1.2rem;letter-spacing:.08em}.portal-code p{font-size:.85rem;margin:8px 0;color:var(--brown-700)}
 .portal-dialog select{width:100%;padding:10px;border:1px solid var(--sand-400);border-radius:8px;background:#fff;font:inherit}.portal-dialog h3{font-size:1rem;margin-top:22px}
 .portal-progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--cream-200);font-size:.9rem}.portal-progress-row button{font-size:.8rem;flex-shrink:0}
 .portal-progress-group{border:1px solid var(--sand-300);border-radius:9px;margin:8px 0;padding:10px 12px}.portal-progress-group summary{cursor:pointer;font-weight:800}.portal-progress-group .teacher-check{display:flex;align-items:center;gap:9px;padding:8px 0;font-weight:600}.teacher-check input{width:20px;height:20px;flex-shrink:0;accent-color:#006b89}
 .portal-achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}.portal-progress-group .teacher-check,.portal-achievement{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:110px;padding:12px;border:1.5px solid var(--sand-400);border-radius:10px;background:var(--cream-50);font-size:.9rem;font-weight:700;cursor:pointer}.portal-achievement.is-done{background:#e2f4eb;border-color:#339b6b}.portal-achievement input,.stage-confirm input{width:20px;height:20px;accent-color:#006b89}.portal-stage-card .stage-confirm{height:100%;margin:0}.portal-stage-card{min-width:0}
 .achievement-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}.portal-dialog .achievement-heading{margin:18px 0 4px}.achievement-heading.is-complete{background:#dff3e7;color:#176345}.achievement-token{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:.82rem;color:#806200}.achievement-token img{width:20px;height:20px;object-fit:contain}.achievement-label-row{display:flex;align-items:flex-start;gap:8px;width:100%}.achievement-label-row input{width:19px;height:19px;margin:1px 0 0;flex:0 0 19px}.achievement-label-row span{min-width:0}.portal-progress-group{padding:0;border:0;margin:0}.portal-progress-group .teacher-check,.portal-achievement{justify-content:space-between;min-height:96px;padding:12px}.portal-progress-group .teacher-check{align-items:flex-start}
-.profile-wrap{max-width:1050px;margin:32px auto;padding:0 16px}.profile-hero{display:flex;align-items:center;gap:22px}.portal-card .profile-avatar-button{padding:0;border:0;background:transparent;position:relative;flex:0 0 112px;width:112px}.profile-avatar{display:block;width:112px;height:112px;border-radius:20px;overflow:hidden;border:2px solid var(--ink)}.profile-avatar img,.profile-avatar .avatar-sprite{width:100%;height:100%;object-fit:cover}.avatar-edit{display:block;position:absolute;bottom:5px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:8px;background:#fff;font-size:.7rem;box-shadow:0 1px 5px #0003}.profile-identity{flex:1;min-width:0}.profile-kicker{font-size:.72rem;letter-spacing:.1em;color:#a26135;font-weight:800}.profile-identity h1{margin:4px 0;font-size:1.55rem}.profile-identity p{margin:4px 0}.profile-total{font-weight:800;color:#176345}.profile-wrap .portal-card h2{margin:4px 0 12px}.profile-progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.profile-track{background:#f8f6f0;border:1px solid #e8dfd1;border-radius:12px;padding:14px}.profile-track h3{font-size:1rem;margin:0 0 8px}.profile-progress-item{font-size:.88rem;line-height:1.45;padding:3px 0}.profile-extra p{margin:0 0 12px;color:#645a50}.profile-extra-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #eee4d9}.profile-about form{gap:8px}.profile-about .portal-status{margin:0}.avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.portal-dialog .avatar-choice{width:100%;padding:5px;background:#fff;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem}.avatar-choice .avatar-sprite{width:100%;border-radius:10px}.portal-dialog .avatar-choice[aria-pressed=true]{border-color:#168862;background:#e8f7ef}.portal-dialog .avatar-choice:hover{border-color:#c2824c}.portal-dialog .avatar-choice:focus-visible{outline:3px solid #006b89}
-@media(max-width:600px){.profile-wrap{margin:18px auto}.profile-hero{gap:12px;flex-wrap:wrap}.portal-card .profile-avatar-button,.profile-avatar{width:80px;height:80px;flex-basis:80px}.profile-identity h1{font-size:1.2rem}.profile-hero>.portal-secondary{margin-left:auto}.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-progress-grid{grid-template-columns:1fr 1fr}.profile-track{padding:10px}}
-.student-summary{font-weight:700;color:#176345;margin-top:3px}.student-last-activity{font-size:.86rem;color:#6b625a;max-width:530px}.profile-muted{color:#71675c;font-size:.86rem}.profile-progress-item summary{cursor:pointer;list-style-position:outside;margin-left:1em}.profile-lesson{margin:4px 0 4px 18px;font-size:.82rem;color:#645a50}.profile-track a{font-size:.86rem;font-weight:700}.profile-track p{margin:5px 0}.profile-progress-item{border-top:1px solid #e8dfd1}
+.profile-wrap{max-width:1050px;margin:32px auto;padding:0 16px}.profile-hero{display:flex;align-items:center;gap:22px}.portal-card .profile-avatar-button{padding:0;border:0;background:transparent;position:relative;flex:0 0 112px;width:112px}.profile-avatar{display:block;width:112px;height:112px;border-radius:20px;overflow:hidden;border:2px solid var(--ink)}.profile-avatar img,.profile-avatar .avatar-sprite{width:100%;height:100%;object-fit:cover}.avatar-edit{display:block;position:absolute;bottom:5px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:8px;background:#fff;font-size:.7rem;box-shadow:0 1px 5px #0003}.profile-identity{flex:1;min-width:0}.profile-kicker{font-size:.72rem;letter-spacing:.1em;color:#a26135;font-weight:800}.profile-identity h1{margin:4px 0;font-size:1.55rem}.profile-identity p{margin:4px 0}.profile-total{font-weight:800;color:#176345}.profile-wrap .portal-card h2{margin:4px 0 12px}.profile-progress-item{font-size:.88rem;line-height:1.45;padding:3px 0}.profile-extra p{margin:0 0 12px;color:#645a50}.profile-extra-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #eee4d9}.profile-about form{gap:8px}.profile-about .portal-status{margin:0}.avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.portal-dialog .avatar-choice{width:100%;padding:5px;background:#fff;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem}.avatar-choice .avatar-sprite{width:100%;border-radius:10px}.portal-dialog .avatar-choice[aria-pressed=true]{border-color:#168862;background:#e8f7ef}.portal-dialog .avatar-choice:hover{border-color:#c2824c}.portal-dialog .avatar-choice:focus-visible{outline:3px solid #006b89}
+@media(max-width:600px){.profile-wrap{margin:18px auto}.profile-hero{gap:12px;flex-wrap:wrap}.portal-card .profile-avatar-button,.profile-avatar{width:80px;height:80px;flex-basis:80px}.profile-identity h1{font-size:1.2rem}.profile-hero>.portal-secondary{margin-left:auto}.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.student-summary{font-weight:700;color:#176345;margin-top:3px}.profile-muted{color:#71675c;font-size:.86rem}.profile-progress-item summary{cursor:pointer;list-style-position:outside;margin-left:1em}.profile-lesson{margin:4px 0 4px 18px;font-size:.82rem;color:#645a50}.profile-progress-item{border-top:1px solid #e8dfd1}
 
 .portal-achievement-grid.lesson-grid { grid-template-columns: minmax(0, 1fr); }
 .portal-stage-card .lesson-breakdown { margin: 4px 0 10px; padding: 8px; }
@@ -38,40 +38,92 @@
 .group-award .achievement-label-row { flex-wrap: wrap; }
 .group-award .teacher-check .achievement-label-row { flex-wrap: nowrap; }
 
-/* Teacher progress: tabs count confirmations, headings count tokens. */
+/* Teacher progress */
 .progress-balance { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .progress-balance p { margin: 0; font-weight: 700; }
 .progress-balance button { font-size: .88rem; }
-.progress-tabs {
-  position: sticky; top: -1px; z-index: 1;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
-  gap: 8px; padding: 14px 0 10px; background: white; border-bottom: 1px solid var(--sand-400);
-}
-.progress-tabs .progress-tab {
-  display: grid; gap: 3px; align-content: center; width: 100%; padding: 8px 4px;
-  color: #584432; background: #fffaf1; border: 2px solid #e6d8c3;
-  font-size: .9rem; line-height: 1.25; text-align: center;
-}
-.progress-tabs .tab-count { font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.progress-tabs .progress-tab:hover { border-color: #976731; }
-.progress-tabs .progress-tab[aria-selected="true"] { background: #ffe3b5; border-color: #754416; color: #4a2d0c; }
-.progress-tabs .progress-tab.is-complete { background: #def4e7; color: #165737; border-color: #7bc79c; }
-.progress-tabs .progress-tab.is-complete[aria-selected="true"] { background: #176345; border-color: #104933; color: white; }
-.progress-tabs .progress-tab[aria-selected="true"] { box-shadow: 0 3px 0 var(--ink); }
-#activity-dialog .achievement-heading { margin-top: 8px; }
-#activity-dialog [role="tabpanel"] :is(input,summary) { scroll-margin-top: 155px; }
-@media (max-width: 580px) {
-  .progress-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .progress-tabs .progress-tab { padding: 6px 4px; display: flex; align-items: center; justify-content: space-evenly; flex-wrap: wrap; min-height: 44px; }
-}
-@media (max-height: 460px) { .progress-tabs { position: static; } }
-
-/* Keep the tab bar in place when switching between short and long courses. */
 #activity-dialog { margin-block: 5vh auto; }
 #activity-dialog .lesson-grid { margin: 6px 0; }
 #activity-dialog .portal-stage-card .lesson-breakdown { margin: 0; padding: 4px 8px; }
-@media (min-width: 600px) {
-  #activity-dialog .portal-stage-card { display: grid; grid-template-columns: 3fr 2fr; align-items: start; gap: 8px; }
-  #activity-dialog .lesson-breakdown[open] { grid-column: 1 / -1; }
-  #activity-dialog .portal-stage-card:has(details[open]) .teacher-check { grid-column: 1 / -1; }
+
+.profile-section-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.keyboard-icon { display:grid; place-items:center; font-size:1.55rem; color:#146851; }
+.profile-progress-grid { display:grid; gap:7px; grid-template-columns:minmax(0,1fr); }
+#activity-dialog { width:min(820px,calc(100% - 24px)); }
+#activity-list .course-track { margin-top:8px; }
+.course-track { border:1px solid #eadfce; border-radius:11px; }
+.course-icon { width:38px; height:38px; object-fit:contain; flex:none; }
+.track-summary, .group-summary {
+  display:flex; align-items:center; gap:12px; cursor:pointer; list-style:none;
+  font-size:.9rem; line-height:1.35;
+}
+.track-summary { padding:8px 14px; background:#fbf8f2; border-radius:10px; color:#706254; }
+.track-summary b { margin-right:auto; font-size:1rem; color:var(--ink); }
+.track-summary:hover, .student-columns.portal-student:hover { background:#fff6e8; }
+.course-track[open] > .track-summary { background:#ffebcb; }
+.track-summary::-webkit-details-marker, .group-summary::-webkit-details-marker, .student-menu summary::-webkit-details-marker { display:none; }
+.track-summary::after, .group-summary::after {
+  content:""; width:8px; height:8px; flex:none; border:solid #82512a; margin:0 4px 3px;
+  border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+details[open] > :is(.track-summary,.group-summary)::after { transform:rotate(225deg); margin-top:6px; }
+.track-score { display:flex; width:50%; gap:14px; align-items:center; }
+.track-score strong, .group-summary strong { color:#146851; white-space:nowrap; text-align:right; }
+.track-score strong { min-width:128px; }
+.lesson-meter { display:block; min-width:0; margin:0; background:#e6ded1; border:none; border-radius:8px; overflow:hidden; }
+.lesson-meter::-webkit-progress-bar { background:#e6ded1; }
+.lesson-meter::-webkit-progress-value { background:#12816b; border-radius:8px; }
+.course-track .track-content { padding:6px 16px 10px; font-size:.92rem; }
+.track-content p { margin:5px 0; }
+.track-content .achievement-heading { margin:0; padding:4px 0; font-size:.85rem; }
+.track-content .profile-progress-item:not(details) { display:flex; align-items:center; gap:6px; padding:6px 0; }
+.track-content .group-award { padding:9px 0; margin:0; border:0; border-top:1px solid #eadfce; border-radius:0; }
+.group-summary > span:first-child { flex:1; }
+.group-summary .lesson-meter { width:25%; }
+.group-summary .achievement-token { margin:0; }
+.track-content .portal-stage-card { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start; }
+.track-content .lesson-breakdown { margin:0; padding:6px 0; }
+.track-content .lesson-breakdown summary { display:flex; align-items:center; gap:10px; margin:0; white-space:nowrap; }
+.lesson-breakdown summary::before { content:"▸"; }
+.lesson-breakdown[open] summary::before { content:"▾"; }
+.track-content .portal-achievement-grid { grid-template-columns:1fr; gap:4px; }
+.track-content .teacher-check.portal-achievement { flex-direction:row; min-height:0; align-items:center; padding:8px; }
+.track-content .teacher-check small, .track-content .profile-progress-item small { flex:none; }
+
+.student-tools { display:flex; gap:8px; margin:10px 0 16px; }
+.student-tools select { background:white; padding:8px; border:1px solid var(--sand-400); border-radius:8px; }
+.student-tools input { min-width:0; }
+.student-columns { display:grid; grid-template-columns:1.15fr 92px 1.65fr 76px 40px; align-items:center; gap:16px; padding:8px 4px; border-top:1px solid #efe2ce; font-size:.9rem; }
+.student-head { background:#fbf8f2; }
+.student-head, .student-columns time, .student-recent small { color:#706254; font-size:.82rem; }
+.portal-card .student-name { border:none; background:none; padding:4px; text-align:left; }
+.student-name:hover { text-decoration:underline; }
+.student-summary .lesson-meter { margin:4px 0; }
+.student-recent { display:flex; align-items:center; gap:10px; font-weight:700; }
+.student-recent small { display:block; font-weight:400; }
+.student-menu { position:relative; }
+.student-menu summary { list-style:none; padding:8px 0; text-align:center; cursor:pointer; border-radius:8px; }
+.student-menu summary:hover, .student-menu[open] summary { background:#ffebcb; }
+.student-menu div { position:absolute; right:0; top:100%; z-index:2; padding:5px; background:white; border:1px solid #e6d8c3; border-radius:10px; width:185px; box-shadow:0 6px 18px #41240c22; }
+.student-menu button.portal-secondary { display:block; border:none; width:100%; background:white; text-align:left; }
+.student-menu button:hover { background:#fff3dd; }
+@media(max-width:760px) {
+  #admin-area .portal-heading, .student-tools { flex-wrap:wrap; }
+  .student-tools select { width:100%; }
+  .student-columns { grid-template-columns:1fr 68px 38px; gap:5px; }
+  .student-head { display:none; }
+  .student-recent { grid-row:2; grid-column:1/3; }
+  .student-columns time { grid-row:2; grid-column:3; text-align:right; }
+}
+@media(max-width:620px) {
+  .track-summary, .group-summary { gap:8px; padding:8px; flex-wrap:wrap; }
+  .course-icon { width:30px; height:30px; }
+  .track-summary b { font-size:.9rem; flex:1; }
+  .track-note { max-width:35%; text-align:right; font-size:.8rem; }
+  .track-score, .group-summary .lesson-meter { order:1; width:100%; }
+  .track-score strong { min-width:auto; }
+  .course-track .track-content { padding:6px 8px; }
+  .track-content .portal-stage-card { grid-template-columns:minmax(0,1fr); gap:0; }
+  .track-content .lesson-breakdown { border:0; }
+  .track-content .teacher-check small, .track-content .profile-progress-item small { flex:0 1 auto; }
 }

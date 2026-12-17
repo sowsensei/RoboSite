@@ -38,6 +38,26 @@ def public_user(row):
     return user
 
 
+def activity_course(row):
+    if row["course"]:
+        return row["course"]
+    if row["kind"] in ("typing", "python"):
+        return row["kind"]
+    # Older events only contain the page title or the teacher's description.
+    detail = row["detail"].casefold()
+    for name in ("scratch", "python", "lego", "solidcraft"):
+        if name in detail:
+            return name
+    if detail.startswith("открыт раздел: старт ·"):
+        return "start"
+    if "3d-печать" in detail:
+        return "printing"
+    if row["kind"] == "lesson" and detail.startswith("открыт раздел: ") and detail.endswith(" — кружок робототехники"):
+        # Older SolidCraft pages omitted the course name from their titles.
+        return "solidcraft"
+    return None
+
+
 def list_students(db):
     counts = {}
     for uid, item in db.execute("SELECT user_id,item FROM teacher_progress WHERE checked=1"):
@@ -45,9 +65,13 @@ def list_students(db):
             counts[uid] = counts.get(uid, 0) + 1
     rows = db.execute("""
         SELECT u.id,u.first,u.last,u.middle,u.birth,u.avatar,u.about,u.active,u.created,
-               a.detail AS detail,a.created AS recent
+               a.course,a.kind,a.detail AS detail,a.created AS recent
         FROM users u LEFT JOIN activity a ON a.id=(
-            SELECT id FROM activity WHERE user_id=u.id ORDER BY created DESC,id DESC LIMIT 1
+            SELECT id FROM activity WHERE user_id=u.id AND (
+                kind IN ('lesson','python','typing') OR
+                (kind='teacher' AND (course IS NOT NULL OR detail LIKE 'Преподаватель подтвердил:%'
+                                     OR detail LIKE 'Преподаватель отменил:%'))
+            ) ORDER BY created DESC,id DESC LIMIT 1
         ) ORDER BY u.last,u.first
     """)
     return [
@@ -57,7 +81,10 @@ def list_students(db):
             "created": row["created"],
             "completed_count": counts.get(row["id"], 0),
             "total_count": len(MARKS),
-            "last_activity": {"detail": row["detail"], "created": row["recent"]}
+            "last_activity": {
+                "detail": row["detail"], "created": row["recent"],
+                "kind": row["kind"], "course": activity_course(row),
+            }
             if row["recent"] is not None
             else None,
         }

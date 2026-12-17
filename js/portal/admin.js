@@ -1,5 +1,5 @@
 import { portal, $, status, request, tokenBadge, button } from "./ui.js";
-import { renderProgress } from "./progress.js";
+import { renderProgress, courses, courseIcon, meter, track } from "./progress.js?v=6";
 var tokenUser = null;
 async function showActivity(user) {
   var data = await request("/api/admin/activity/" + encodeURIComponent(user.id));
@@ -32,7 +32,14 @@ async function showActivity(user) {
     } finally {
       inputs.forEach(input => input.disabled = false);
     }
-  });
+  }, user.last_activity?.course);
+  const course = user.last_activity?.course;
+  if (course && !data.teacher_progress.sections.some(section => section.id === course)) {
+    const card = track(list, course, "Последнее занятие", true);
+    card.textContent = user.last_activity.detail;
+    list.insertBefore(card.parentNode, balance.nextSibling);
+  }
+  $("activity-dialog").scrollTop = 0;
 }
 async function showEvents(user) {
   var data = await request("/api/admin/activity/" + encodeURIComponent(user.id));
@@ -137,59 +144,78 @@ function openStudent(user) {
   $("student-dialog").showModal();
   $("first").focus();
 }
-async function loadUsers() {
-  var data = await request("/api/admin/users");
-  const users = data.users;
-  var list = $("students");
-  list.replaceChildren();
-  if (!users.length) {
-    list.textContent = "Пока нет учеников.";
-    return;
+function activityText(event) {
+  return event.detail
+    .replace(/^Открыт раздел: /, "Открыто · ")
+    .replace(/ [—·] (Кружок робототехники|Scratch|LEGO( EV3)?)$/i, "")
+    .replace(/^Преподаватель подтвердил: .* · /, "Зачтено · ")
+    .replace(/^Преподаватель отменил: .* · /, "Зачёт отменён · ")
+    .replace(/^Python: выполнено заданий — (\d+), урок /, "Выполнено заданий · $1 · ");
+}
+
+function filterStudents() {
+  const words = $("student-search").value.toLowerCase().trim().split(/\s+/);
+  const course = $("student-course").value;
+  let visible = 0;
+  for (const row of $("students").querySelectorAll(".portal-student")) {
+    row.hidden = (course && row.dataset.course !== course) || !words.every(w => row.dataset.name.includes(w));
+    if (!row.hidden) visible++;
   }
-  users.forEach(function (user) {
-    var row = document.createElement("div");
-    row.className = "portal-student";
-    var info = document.createElement("div");
-    var name = document.createElement("strong");
-    name.textContent = [user.last, user.first, user.middle].filter(Boolean).join(" ");
-    var details = document.createElement("div");
-    details.textContent =
-      "Дата рождения: " + user.birth + " · Возраст: " + user.age + (user.active ? "" : " · доступ отключён");
-    var summary = document.createElement("div");
-    summary.className = "student-summary";
-    summary.textContent = "Подтверждено заданий: " + user.completed_count + " из " + user.total_count;
-    var recent = document.createElement("div");
-    recent.className = "student-last-activity";
-    recent.textContent = user.last_activity
-      ? "Последнее: " +
-        new Date(user.last_activity.created * 1000).toLocaleString("ru-RU") +
-        " — " +
-        user.last_activity.detail
-      : "Действий пока нет";
-    info.append(name, details, summary, recent);
-    var actions = document.createElement("div");
-    actions.className = "portal-student-actions";
+  $("students-empty").hidden = visible > 0;
+}
+
+async function loadUsers() {
+  const { users } = await request("/api/admin/users");
+  const list = $("students");
+  list.innerHTML = '<div class="student-columns student-head"><span>Ученик</span><span>Зачтено</span><span>Последнее занятие</span><span>Когда</span></div><p id="students-empty"></p>';
+  $("students-empty").textContent = users.length ? "Ученики не найдены." : "Пока нет учеников.";
+  for (const user of users) {
+    const row = document.createElement("div");
+    row.className = "student-columns portal-student";
+    const fullName = [user.last, user.first, user.middle].filter(Boolean).join(" ");
+    const event = user.last_activity;
+    row.dataset.name = fullName.toLowerCase();
+    row.dataset.course = event?.course || "";
+    const name = button(fullName, () => showActivity(user).catch(e => alert(e.message)));
+    name.className = "student-name";
+    name.title = "Открыть прогресс · " + user.birth + " · Возраст " + user.age;
+    if (!user.active) name.append(" · доступ отключён");
+
+    const score = document.createElement("strong");
+    score.className = "student-summary";
+    score.append(user.completed_count + " / " + user.total_count,
+      meter("Зачтено преподавателем", user.completed_count, user.total_count));
+    const recent = document.createElement("div");
+    recent.className = "student-recent";
+    const time = document.createElement("time");
+    time.textContent = "—";
+    if (event) {
+      const date = new Date(event.created * 1000);
+      const today = new Date();
+      time.dateTime = date.toISOString();
+      time.title = date.toLocaleString("ru-RU");
+      time.textContent = date.toDateString() === today.toDateString()
+        ? date.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
+        : date.toLocaleDateString("ru-RU", { day: "numeric", month: "short",
+            year: date.getFullYear() === today.getFullYear() ? undefined : "2-digit" });
+      if (event.course) recent.append(courseIcon(event.course));
+      const info = document.createElement("div");
+      const detail = document.createElement("small");
+      detail.textContent = activityText(event);
+      info.append(courses[event.course] || "Занятие", detail);
+      recent.append(info);
+    } else recent.textContent = "Пока нет занятий";
+
+    const menu = document.createElement("details");
+    menu.className = "student-menu";
+    const trigger = document.createElement("summary");
+    trigger.textContent = "•••";
+    trigger.setAttribute("aria-label", "Действия · " + fullName);
+    const actions = document.createElement("div");
     actions.append(
-      button("Изменить", function () {
-        openStudent(user);
-      }),
-    );
-    actions.append(
-      button("Прогресс", function () {
-        showActivity(user).catch(function (e) {
-          alert(e.message);
-        });
-      }),
-    );
-    actions.append(
-      button("Действия", function () {
-        showEvents(user).catch(function (e) {
-          alert(e.message);
-        });
-      }),
-    );
-    actions.append(
-      button(user.active ? "Отключить" : "Включить", async function () {
+      button("Изменить", () => openStudent(user)),
+      button("Журнал действий", () => showEvents(user).catch(e => alert(e.message))),
+      button(user.active ? "Отключить" : "Включить", async () => {
         try {
           await portal.post("/api/admin/status", { id: user.id, active: !user.active });
           await loadUsers();
@@ -198,13 +224,34 @@ async function loadUsers() {
         }
       }),
     );
-    row.append(info, actions);
+    actions.onclick = () => { menu.open = false; };
+    menu.append(trigger, actions);
+    row.append(name, score, recent, time, menu);
     list.append(row);
-  });
+  }
+  filterStudents();
 }
+
 export function initAdmin() {
   $("admin-login").hidden = true;
   $("admin-area").hidden = false;
+  for (const [id, title] of Object.entries(courses)) {
+    $("student-course").add(new Option(title, id));
+  }
+  $("student-search").oninput = filterStudents;
+  $("student-course").onchange = filterStudents;
+  document.addEventListener("click", event => {
+    for (const menu of document.querySelectorAll(".student-menu[open]")) {
+      if (!menu.contains(event.target)) menu.open = false;
+    }
+  });
+  document.addEventListener("keydown", event => {
+    const menu = document.querySelector(".student-menu[open]");
+    if (event.key === "Escape" && menu) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
   loadUsers().catch((e) => alert(e.message));
   $("add-student").addEventListener("click", function () {
     openStudent(null);

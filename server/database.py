@@ -63,6 +63,8 @@ def initialise():
         columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
         if "code_cipher" not in columns:
             db.execute("ALTER TABLE users ADD COLUMN code_cipher TEXT")
+        if "course" not in {row["name"] for row in db.execute("PRAGMA table_info(activity)")}:
+            db.execute("ALTER TABLE activity ADD COLUMN course TEXT")
         result_columns = {row["name"] for row in db.execute("PRAGMA table_info(typing_results)")}
         if "visible" not in result_columns:
             db.execute("ALTER TABLE typing_results ADD COLUMN visible INTEGER NOT NULL DEFAULT 1")

@@ -44,8 +44,8 @@ def mark_progress(db, uid, data):
             + item["title"]
         )
         db.execute(
-            "INSERT INTO activity(user_id,kind,detail,created) VALUES(?,?,?,?)",
-            (uid, "teacher", detail, int(time.time())),
+            "INSERT INTO activity(user_id,kind,detail,created,course) VALUES(?,?,?,?,?)",
+            (uid, "teacher", detail, int(time.time()), section["id"]),
         )
     reward = group.get("reward") or (
         {"id": item["id"], "tokens": item["tokens"]} if item.get("tokens") else None

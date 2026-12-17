@@ -1,6 +1,6 @@
 import { portal, $, status } from "./portal/ui.js";
-import { initAdmin } from "./portal/admin.js";
-import { initProfile } from "./portal/profile.js";
+import { initAdmin } from "./portal/admin.js?v=6";
+import { initProfile } from "./portal/profile.js?v=6";
 function login(form, admin) {
   form.addEventListener("submit", async function (event) {
     event.preventDefault();

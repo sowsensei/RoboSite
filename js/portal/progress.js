@@ -12,11 +12,7 @@ function lessonsPanel(group) {
   const done = group.lessons.reduce((sum, l) => sum + l.done, 0);
   const total = group.lessons.reduce((sum, l) => sum + l.total, 0);
   const summary = element("summary", "", "Задания · " + done + " / " + total);
-  const bar = element("progress", "lesson-meter");
-  bar.max = total;
-  bar.value = done;
-  bar.setAttribute("aria-label", group.title);
-  summary.append(bar);
+  summary.append(meter(group.title, done, total));
   panel.append(summary);
   for (const lesson of group.lessons) {
     const row = element("div", "profile-lesson");
@@ -29,74 +25,52 @@ function lessonsPanel(group) {
   return panel;
 }
 
-function createTabs(target, sections) {
-  const bar = element("div", "progress-tabs");
-  bar.setAttribute("role", "tablist");
-  bar.setAttribute("aria-label", "Направления обучения");
-  target.append(bar);
-  const tabs = [];
-  const dialog = target.closest("dialog");
+export const courses = {
+  start: "Старт", scratch: "Scratch", python: "Python", lego: "LEGO EV3",
+  solidcraft: "SolidCraft", printing: "3D-печать", typing: "Зачёт по печати",
+};
 
-  function select(index, focus) {
-    tabs.forEach(({ button, panel }, i) => {
-      button.setAttribute("aria-selected", String(index === i));
-      button.tabIndex = index === i ? 0 : -1;
-      panel.hidden = index !== i;
-    });
-    if (dialog) dialog.scrollTop = 0;
-    if (focus) tabs[index].button.focus({ preventScroll: true });
+export function courseIcon(id) {
+  if (id === "typing") {
+    const keyboard = element("span", "course-icon keyboard-icon", "⌨");
+    keyboard.setAttribute("aria-hidden", "true");
+    return keyboard;
   }
-
-  return sections.map((section, index) => {
-    const button = element("button", "progress-tab");
-    button.type = "button";
-    button.id = "progress-tab-" + section.id;
-    button.setAttribute("role", "tab");
-    const count = element("span", "tab-count");
-    button.append(element("span", "", section.tab_title || section.title), count);
-    bar.append(button);
-    const panel = element("section", "portal-progress-group");
-    panel.id = "progress-panel-" + section.id;
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", button.id);
-    button.setAttribute("aria-controls", panel.id);
-    target.append(panel);
-    tabs.push({ button, panel });
-    button.onclick = () => select(index, true);
-    button.onkeydown = (event) => {
-      const next = {
-        ArrowLeft: (index + tabs.length - 1) % tabs.length,
-        ArrowRight: (index + 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1,
-      }[event.key];
-      if (typeof next !== "number") return;
-      event.preventDefault();
-      select(next, true);
-    };
-    if (index === sections.length - 1) select(0, false);
-    return {
-      panel,
-      update(done, total) {
-        const complete = total > 0 && done === total;
-        button.classList.toggle("is-complete", complete);
-        count.textContent = (complete ? "✓ " : "") + done + " / " + total;
-        return complete;
-      },
-    };
-  });
+  const icon = element("img", "course-icon");
+  const file = { solidcraft: "model", printing: "print" }[id] || id;
+  icon.src = "/assets/img/course-icon-" + file + ".png";
+  icon.alt = "";
+  return icon;
 }
 
-export function renderProgress(target, sections, mark) {
-  const tabs = mark ? createTabs(target, sections) : [];
-  for (const [index, section] of sections.entries()) {
-    const tab = tabs[index];
-    const card = tab?.panel ?? element("article", "profile-track");
-    const heading = element("h3", "achievement-heading");
-    const title = element("span", "", section.title);
-    heading.append(title);
+export function meter(title, done, total) {
+  const bar = element("progress", "lesson-meter");
+  bar.max = total;
+  bar.value = done;
+  bar.setAttribute("aria-label", title);
+  return bar;
+}
+
+export function track(target, id, note, open = false) {
+  const panel = element("details", "course-track");
+  panel.open = open;
+  const summary = element("summary", "track-summary");
+  summary.append(courseIcon(id), element("b", "", courses[id]), typeof note === "string" ? element("span", "track-note", note) : note);
+  const card = element("div", "track-content");
+  panel.append(summary, card);
+  target.append(panel);
+  return card;
+}
+
+export function renderProgress(target, sections, mark, current) {
+  for (const section of sections) {
+    const score = element("span", "track-score");
+    const card = track(target, section.id, score, section.id === current);
+    if (mark) card.classList.add("portal-progress-group");
+    const lessons = section.groups.flatMap(group => group.lessons || []);
+    const heading = element("div", "achievement-heading");
+    const title = element("span", "");
     card.append(heading);
-    if (!tab) target.append(card);
     if (section.path && !mark) {
       const open = element("a", "course-open", "Открыть курс →");
       open.href = section.path;
@@ -107,9 +81,14 @@ export function renderProgress(target, sections, mark) {
     function updateHeading() {
       const possible = entries.reduce((sum, x) => sum + x.tokens, 0);
       const earned = entries.reduce((sum, x) => sum + (x.checked ? x.tokens : 0), 0);
-      const complete = tab.update(marks.filter((item) => item.checked).length, marks.length);
+      const checked = marks.filter(item => item.checked).length;
+      const complete = checked === marks.length;
+      const done = lessons.length ? lessons.reduce((sum, l) => sum + l.done, 0) : checked;
+      const total = lessons.length ? lessons.reduce((sum, l) => sum + l.total, 0) : marks.length;
+      const unit = lessons.length ? "Задания" : "Работы";
+      score.replaceChildren(meter(section.title, done, total), element("strong", "", unit + " " + done + " / " + total));
       heading.classList.toggle("is-complete", complete);
-      title.textContent = section.title + (complete ? " · выполнено" : "");
+      title.textContent = "Зачтено преподавателем · " + checked + " / " + marks.length;
       heading.replaceChildren(title, tokenBadge(earned + " / " + possible));
     }
     for (const group of section.groups) {
@@ -124,7 +103,9 @@ export function renderProgress(target, sections, mark) {
       function updateGroup() {
         const done = itemsState.filter((entry) => entry.checked).length;
         summary.replaceChildren(
-          element("span", "", group.title + " · " + done + " / " + itemsState.length),
+          element("span", "", group.title),
+          meter(group.title, done, itemsState.length),
+          element("strong", "", done + " / " + itemsState.length),
           tokenBadge(award.checked ? "✓ " + award.tokens : "+" + award.tokens),
         );
         summary.classList.toggle("is-credited", award.checked);
@@ -202,6 +183,6 @@ export function renderProgress(target, sections, mark) {
       }
       if (grouped) updateGroup();
     }
-    if (mark) updateHeading();
+    updateHeading();
   }
 }

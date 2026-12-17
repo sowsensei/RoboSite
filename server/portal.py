@@ -335,9 +335,12 @@ class Handler(BaseHTTPRequestHandler):
                     if kind not in ("lesson", "typing", "python"):
                         raise ValueError("Неизвестный тип события.")
                     detail = str(data.get("detail", ""))[:200]
+                    course = data.get("course") if kind == "lesson" else kind
+                    if course not in (None, "start", "scratch", "python", "lego", "solidcraft", "printing", "typing"):
+                        raise ValueError("Неизвестный раздел.")
                     db.execute(
-                        "INSERT INTO activity(user_id,kind,detail,created) VALUES(?,?,?,?)",
-                        (session["user_id"], kind, detail, int(time.time())),
+                        "INSERT INTO activity(user_id,kind,detail,created,course) VALUES(?,?,?,?,?)",
+                        (session["user_id"], kind, detail, int(time.time()), course),
                     )
                     return self.reply(200, {"ok": True})
                 return self.reply(404, {"error": "Не найдено."})

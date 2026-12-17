@@ -1,5 +1,5 @@
 import { portal, $, status, request, tokenBadge } from "./ui.js";
-import { renderProgress } from "./progress.js";
+import { renderProgress, track } from "./progress.js?v=6";
 export function initProfile(session) {
   if (session.role !== "student") {
     location.href = "/login.html";
@@ -80,25 +80,19 @@ export function initProfile(session) {
       $("my-tokens").textContent = "Заработано: " + data.tokens.earned + " токенов";
       var target = $("my-progress");
       target.replaceChildren();
-      var intro = document.createElement("article");
-      intro.className = "profile-track";
-      intro.innerHTML =
-        '<h3>Старт</h3><p>Клавиатура, координаты и логика</p><p class="profile-muted">Можно проходить в любом порядке. Прогресс пока не сохраняется.</p><a href="/lessons/start/">Открыть задания →</a>';
-      target.append(intro);
-      renderProgress(target, data.teacher_progress.sections);
+      const intro = track(target, "start", "Без оценки");
+      intro.innerHTML = '<p>Клавиатура, координаты и логика</p><p class="profile-muted">Можно проходить в любом порядке. Прогресс пока не сохраняется.</p><a href="/lessons/start/">Открыть задания →</a>';
+
+      const sections = data.teacher_progress.sections;
+      const marks = sections.flatMap(section => section.groups.flatMap(group => group.items || [group]));
+      $("my-confirmed").textContent = "Зачтено преподавателем · " +
+        marks.filter(item => item.checked).length + " из " + marks.length;
+      renderProgress(target, sections);
       if (!data.typing_results.length) {
-        var typing = document.createElement("article");
-        typing.className = "profile-track";
-        typing.innerHTML =
-          '<h3>Зачёт по печати</h3><p class="profile-muted">Пока нет результатов. Пройди зачёт, чтобы попасть в рейтинг.</p><a href="/index.html">Открыть тренажёр →</a>';
-        target.append(typing);
-      }
-      if (data.typing_results.length) {
-        var card = document.createElement("article");
-        card.className = "profile-track";
-        var h = document.createElement("h3");
-        h.textContent = "Зачёт по печати";
-        card.append(h);
+        const typing = track(target, "typing", "Нет результатов");
+        typing.innerHTML = '<p class="profile-muted">Пока нет результатов. Пройди зачёт, чтобы попасть в рейтинг.</p><a href="/index.html">Открыть тренажёр →</a>';
+      } else {
+        const card = track(target, "typing", data.typing_results[0].cpm + " зн/мин");
         data.typing_results.slice(0, 3).forEach(function (item) {
           var row = document.createElement("div");
           row.className = "profile-progress-item";
@@ -111,7 +105,6 @@ export function initProfile(session) {
             (item.visible ? "" : " · снят с рейтинга");
           card.append(row);
         });
-        target.append(card);
       }
       var extra = $("my-extra");
       extra.replaceChildren();
