@@ -132,6 +132,54 @@ class PortalTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as error: self.login(student['code'])
         self.assertEqual(error.exception.code, 429)
 
+    def test_teacher_typing_best_is_public_and_separate_from_students(self):
+        board_path = '/api/leaderboard?language=ru&difficulty=1'
+        self.assertIsNone(self.get(board_path)['teacher_cpm'])
+        admin = self.login(self.admin_code, True)
+        student = self.post('/api/admin/create', {
+            'first': 'Тест', 'last': 'Лидер', 'birth': '2016-05-01',
+        }, admin['csrf'])
+
+        def start(session, language='ru', difficulty=1):
+            return self.post('/api/typing/start', {
+                'language': language, 'difficulty': difficulty,
+            }, session['csrf'])
+
+        def finish(session, challenge, elapsed):
+            db = sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')
+            with db:
+                db.execute('UPDATE typing_challenges SET started=? WHERE id=?',
+                           (time.time() - elapsed, challenge['id']))
+            db.close()
+            return self.post('/api/typing/finish', challenge, session['csrf'])['cpm']
+
+        first_attempt = start(admin)
+        first = finish(admin, first_attempt, 60)
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.post('/api/typing/finish', first_attempt, admin['csrf'])
+        self.assertEqual(error.exception.code, 409)
+        slower = finish(admin, start(admin), 120)
+        self.assertLess(slower, first)
+        self.assertEqual(self.get(board_path)['teacher_cpm'], first)
+        best = finish(admin, start(admin), 30)
+        self.assertGreater(best, first)
+        english = finish(admin, start(admin, 'en', 3), 60)
+        self.assertEqual(self.get('/api/leaderboard?language=en&difficulty=3')['teacher_cpm'], english)
+        self.assertIsNone(self.get('/api/leaderboard?language=ru&difficulty=3')['teacher_cpm'])
+        unfinished = start(admin)
+
+        self.post('/api/logout', {}, admin['csrf'])
+        session = self.login(student['code'])
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.post('/api/typing/finish', unfinished, session['csrf'])
+        self.assertEqual(error.exception.code, 409)
+        student_cpm = finish(session, start(session), 60)
+
+        self.post('/api/logout', {}, session['csrf'])
+        board = self.get(board_path)
+        self.assertEqual(board['teacher_cpm'], best)
+        self.assertEqual([row['cpm'] for row in board['typing']], [student_cpm])
+
     def test_tokens_challenge_and_leaderboards(self):
         with self.assertRaises(urllib.error.HTTPError) as error: self.post('/api/typing/start', {'language':'ru', 'difficulty':1})
         self.assertEqual(error.exception.code, 401)

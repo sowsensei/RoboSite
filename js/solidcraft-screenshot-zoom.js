@@ -1,6 +1,6 @@
 (() => {
   const screenshots = document.querySelectorAll(
-    '.model-card:not(.real-example) figure img:is([src$=".png"], [src$=".jpg"])'
+    '.model-card:not(.real-example) figure img:is([data-full-src], [src$=".png"], [src$=".jpg"])'
   );
   if (!screenshots.length) return;
 
@@ -61,7 +61,7 @@
     hint.textContent = '🔍 Нажми на снимок, чтобы увеличить';
     button.after(hint);
     button.addEventListener('click', () => {
-      image.src = screenshot.currentSrc || screenshot.src;
+      image.src = screenshot.dataset.fullSrc || screenshot.currentSrc || screenshot.src;
       image.alt = screenshot.alt;
       scale = 1;
       render();

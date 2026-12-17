@@ -3,7 +3,9 @@
   var difficulty = document.getElementById('leaders-difficulty');
   var tokens = document.getElementById('leaders-tokens');
   var typing = document.getElementById('leaders-typing');
-  if (!language || !difficulty || !tokens || !typing) return;
+  var teacher = document.getElementById('leaders-teacher');
+  var teacherScore = document.getElementById('leaders-teacher-score');
+  if (!language || !difficulty || !tokens || !typing || !teacher || !teacherScore) return;
   var sequence = 0;
   function render(target, items, key, suffix) {
     target.replaceChildren();
@@ -18,11 +20,16 @@
   }
   async function load() {
     var request = ++sequence;
+    teacher.hidden = true;
     try {
       var response = await fetch('/api/leaderboard?language=' + encodeURIComponent(language.value) + '&difficulty=' + encodeURIComponent(difficulty.value), {cache:'no-store'});
       if (!response.ok) throw new Error('недоступно');
       var data = await response.json(); if (request !== sequence) return;
       render(tokens, data.tokens, 'earned', ' 🪙'); render(typing, data.typing, 'cpm', ' зн/мин');
+      if (Number.isInteger(data.teacher_cpm)) {
+        teacherScore.textContent = data.teacher_cpm + ' зн/мин';
+        teacher.hidden = false;
+      }
     } catch (_) { if (request === sequence) { tokens.textContent = 'Результаты временно недоступны.'; typing.textContent = 'Результаты временно недоступны.'; } }
   }
   language.addEventListener('change', load); difficulty.addEventListener('change', load);
