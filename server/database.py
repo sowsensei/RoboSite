@@ -49,6 +49,7 @@ def initialise():
           PRIMARY KEY(user_id,step));
         CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL, kind TEXT NOT NULL,
           detail TEXT NOT NULL, created INTEGER NOT NULL, FOREIGN KEY(user_id) REFERENCES users(id));
+        CREATE INDEX IF NOT EXISTS activity_by_date ON activity(created);
         CREATE INDEX IF NOT EXISTS latest_activity ON activity(user_id,created DESC,id DESC);
         CREATE TABLE IF NOT EXISTS progress (user_id TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL,
           updated INTEGER NOT NULL, PRIMARY KEY(user_id, kind), FOREIGN KEY(user_id) REFERENCES users(id));

@@ -20,7 +20,7 @@ from database import DATA, ROOT, connect, initialise
 from leaderboard import leaderboard
 from progress import manual_course, save_progress, teacher_items
 from rewards import totals_for
-from students import AVATARS, admin, list_students, public_user, update_profile
+from students import AVATARS, admin, calendar_month, list_students, public_user, update_profile
 from typing_challenge import handle_typing
 
 mimetypes.add_type("image/webp", ".webp")
@@ -138,6 +138,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, course)
             if path == "/api/leaderboard":
                 return leaderboard(self, db)
+            if path.startswith("/api/admin/calendar/"):
+                if not session or session["role"] != "admin":
+                    return self.reply(403, {"error": "Требуется вход администратора."})
+                try:
+                    data = calendar_month(db, path.removeprefix("/api/admin/calendar/"))
+                except ValueError:
+                    return self.reply(400, {"error": "Укажите месяц в формате ГГГГ-ММ."})
+                return self.reply(200, data)
             if path == "/api/admin/users":
                 if not session or session["role"] != "admin":
                     return self.reply(403, {"error": "Требуется вход администратора."})
@@ -358,10 +366,10 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(200, save_progress(db, session["user_id"], data))
                 if path == "/api/activity":
                     kind = data.get("kind")
-                    if kind not in ("lesson", "typing", "python"):
+                    if kind not in ("lesson", "typing"):
                         raise ValueError("Неизвестный тип события.")
                     detail = str(data.get("detail", ""))[:200]
-                    course = data.get("course") if kind == "lesson" else kind
+                    course = data.get("course") if kind == "lesson" else "typing"
                     if course not in (None, "start", "scratch", "python", "lego", "solidcraft", "printing", "typing"):
                         raise ValueError("Неизвестный раздел.")
                     db.execute(

@@ -1,3 +1,4 @@
+import { initCalendar } from "./calendar.js";
 import { portal, $, status, request, tokenBadge, button } from "./ui.js";
 import { renderProgress, courses, courseIcon, meter, track } from "./progress.js?v=6";
 var tokenUser = null;
@@ -235,6 +236,7 @@ async function loadUsers() {
 export function initAdmin() {
   $("admin-login").hidden = true;
   $("admin-area").hidden = false;
+  initCalendar();
   for (const [id, title] of Object.entries(courses)) {
     $("student-course").add(new Option(title, id));
   }

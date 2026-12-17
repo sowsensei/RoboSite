@@ -58,6 +58,37 @@ def activity_course(row):
     return None
 
 
+SCHOOL_TIME = dt.timezone(dt.timedelta(hours=5))
+
+
+def calendar_month(db, month):
+    today = dt.datetime.now(SCHOOL_TIME).date()
+    if month == "current":
+        month = today.strftime("%Y-%m")
+    first = dt.datetime.strptime(month, "%Y-%m").replace(tzinfo=SCHOOL_TIME)
+    if first.strftime("%Y-%m") != month or not 1970 <= first.year <= 9998:
+        raise ValueError("Некорректный месяц.")
+    end = (first + dt.timedelta(days=31)).replace(day=1)
+    students = [dict(row) for row in db.execute(
+        "SELECT id,first,last,middle,active FROM users WHERE created < ? ORDER BY last,first",
+        (int(end.timestamp()),),
+    )]
+    events = []
+    for row in db.execute("""
+        SELECT user_id,kind,course,detail,created FROM activity
+        WHERE created >= ? AND created < ? AND (
+            kind IN ('lesson','python','typing') OR
+            (kind='teacher' AND detail LIKE 'Преподаватель подтвердил:%')
+        ) ORDER BY created,id
+    """, (int(first.timestamp()), int(end.timestamp()))):
+        local = dt.datetime.fromtimestamp(row["created"], SCHOOL_TIME)
+        events.append({
+            "user": row["user_id"], "day": local.day, "time": local.strftime("%H:%M"),
+            "kind": row["kind"], "course": activity_course(row), "detail": row["detail"],
+        })
+    return {"month": month, "today": today.isoformat(), "students": students, "events": events}
+
+
 def list_students(db):
     counts = {}
     for uid, item in db.execute("SELECT user_id,item FROM teacher_progress WHERE checked=1"):

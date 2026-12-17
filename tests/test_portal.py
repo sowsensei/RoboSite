@@ -74,6 +74,52 @@ class PortalTest(unittest.TestCase):
         self.post('/api/guide/seen', {'step':steps[-1]}, first['csrf'])
         self.assertEqual(self.get('/api/my-results')['python_guide'], {'seen':len(steps), 'total':len(steps)})
 
+    def test_calendar_access_and_local_month(self):
+        path = '/api/admin/calendar/2026-01'
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.get(path)
+        self.assertEqual(error.exception.code, 403)
+        admin = self.login(self.admin_code, True)
+        user = self.post('/api/admin/create', {'first':'Тест', 'last':'Первый', 'birth':'2016-01-01'}, admin['csrf'])
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.get('/api/admin/calendar/2026-13')
+        self.assertEqual(error.exception.code, 400)
+        # 2025-12-31 19:00 UTC is midnight in Yekaterinburg.
+        start = 1767207600
+        end = start + 31 * 86400
+        db = sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')
+        with db:
+            db.execute('UPDATE users SET created=? WHERE id=?', (start-1, user['id']))
+            db.executemany('INSERT INTO activity(user_id,kind,detail,created) VALUES(?,?,?,?)', [
+                (user['id'], 'lesson', 'Вчера', start-1),
+                (user['id'], 'lesson', 'Открыт раздел: LEGO EV3', start),
+                (user['id'], 'login', 'Вход в профиль', start+1),
+                (user['id'], 'teacher', 'Дополнительные токены: +1', start+2),
+                (user['id'], 'teacher', 'Преподаватель отменил: Scratch · Игра', start+3),
+                (user['id'], 'teacher', 'Преподаватель подтвердил: Scratch · Игра', start+4),
+                (user['id'], 'python', 'Задание', end-1),
+                (user['id'], 'typing', 'Февраль', end),
+            ])
+        db.close()
+        result = self.get(path)
+        self.assertEqual([u['id'] for u in result['students']], [user['id']])
+        self.assertEqual([(e['day'], e['time'], e['kind'], e['course']) for e in result['events']], [
+            (1, '00:00', 'lesson', 'lego'), (1, '00:00', 'teacher', 'scratch'), (31, '23:59', 'python', 'python')])
+        self.assertEqual(self.get('/api/admin/calendar/2026-02')['events'][0]['kind'], 'typing')
+        self.post('/api/logout', {}, admin['csrf'])
+        student = self.login(user['code'])
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.get(path)
+        self.assertEqual(error.exception.code, 403)
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.post('/api/activity', {'kind':'python', 'detail':'fake'}, student['csrf'])
+        self.assertEqual(error.exception.code, 400)
+        self.post('/api/activity', {'kind':'typing', 'detail':'Тренажёр: 52 знаков/мин'}, student['csrf'])
+        self.post('/api/logout', {}, student['csrf'])
+        self.login(self.admin_code, True)
+        current = self.get('/api/admin/calendar/current')
+        self.assertTrue(any(e['course'] == 'typing' and e['detail'].startswith('Тренажёр') for e in current['events']))
+
     def test_last_learning_activity(self):
         admin = self.login(self.admin_code, True)
         user = self.post('/api/admin/create', {'first':'Тест', 'last':'Первый', 'birth':'2016-01-01'}, admin['csrf'])

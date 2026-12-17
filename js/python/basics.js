@@ -494,6 +494,13 @@ function selectExercise(exercise, initial = false) {
       showStatus("Вставь пример между командами и измени число повторений.");
     } else if (exercise.manual) showStatus("Дополни свой код вручную. Посмотри, как работает len() в примере.");
   }
+  if (!initial && portalSession.role === "student") {
+    const title = exercise.title ?? (exercise.independent ? "Самостоятельная работа" : "");
+    window.RoboPortal.post("/api/activity", {
+      kind: "lesson", course: "python",
+      detail: "Открыт раздел: " + [activeLesson.title, title].filter(Boolean).join(" · "),
+    }).catch(() => {});
+  }
   if (!initial && !sandbox) requestAnimationFrame(() => startGuide?.());
 }
 
