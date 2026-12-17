@@ -88,6 +88,18 @@ export function initProfile(session) {
       $("my-confirmed").textContent = "Зачтено преподавателем · " +
         marks.filter(item => item.checked).length + " из " + marks.length;
       renderProgress(target, sections);
+      const guide = data.python_guide;
+      if (guide) {
+        const panel = document.getElementById("python-guide-link");
+        const done = guide.seen === guide.total;
+        panel.textContent = done ? "✓ Знакомство с Python пройдено" :
+          "Знакомство с Python · " + guide.seen + " из " + guide.total;
+        const link = document.createElement("a");
+        link.href = "/lessons/python/?guide=" + (done ? "repeat" : "resume") + "#strings";
+        link.textContent = done ? "Повторить" : guide.seen ? "Продолжить" : "Начать";
+        panel.append(" · ", link);
+        panel.hidden = false;
+      }
       if (!data.typing_results.length) {
         const typing = track(target, "typing", "Нет результатов");
         typing.innerHTML = '<p class="profile-muted">Пока нет результатов. Пройди зачёт, чтобы попасть в рейтинг.</p><a href="/index.html">Открыть тренажёр →</a>';

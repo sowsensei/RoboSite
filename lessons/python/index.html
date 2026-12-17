@@ -8,15 +8,18 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/style.css?v=20">
-  <link rel="stylesheet" href="/css/python-basics.css?v=18">
+  <link rel="stylesheet" href="/css/python-basics.css?v=19">
 </head>
 <body>
 <div id="site-header"></div>
 <main class="python-basics">
   <nav class="crumbs" aria-label="Хлебные крошки">
     <a href="/lessons/index.html">Все уроки</a>
+    <button id="basics-guide-open" type="button" hidden>Как здесь работать?</button>
   </nav>
 
+  <details class="course-menu" id="basics-menu">
+    <summary>Курс Python · Этапы и прогресс</summary>
   <header class="basics-header">
     <div>
       <h1>Курс Python</h1>
@@ -35,6 +38,7 @@
     </div>
   </nav>
 
+  </details>
   <p id="basics-lock-status" class="basics-lock-status" role="status" hidden></p>
   <noscript><p>Включи JavaScript, чтобы открыть уроки и запустить код.</p></noscript>
   <div id="basics-course" class="basics-layout" hidden>
@@ -44,6 +48,7 @@
       <ol id="basics-lessons"></ol>
     </nav>
     <article id="lesson" class="basics-lesson" aria-labelledby="basics-title">
+      <div class="lesson-heading"><strong id="basics-task-name"></strong><span id="basics-task-number"></span></div>
       <section class="basics-theory" aria-labelledby="basics-title">
         <figure id="basics-figure">
           <div class="basics-values" id="basics-values"></div>
@@ -61,11 +66,11 @@
           <h2 id="basics-title" tabindex="-1"></h2>
           <div id="basics-description"></div>
           <div class="basics-example" id="basics-example-card">
-            <div class="basics-example-header">
-              <h3>Пример</h3>
-              <button type="button" class="basics-button" id="basics-insert-example" title="Вставит пример вместо текущего кода. Ctrl+Z вернёт черновик.">Вставить пример</button>
+            <div><div class="basics-example-header">
+              <h3>Пример кода</h3>
             </div>
-            <pre><code id="basics-example"></code></pre>
+            <pre><code id="basics-example"></code></pre></div>
+            <div id="basics-sample-result" hidden><h3>Результат примера</h3><pre id="basics-sample-output"></pre></div>
           </div>
         </div>
       </section>
@@ -97,20 +102,14 @@
         </div>
         <div class="basics-workspace" id="basics-workspace">
           <section class="basics-goal" id="basics-goal" aria-labelledby="basics-goal-heading">
-            <h4 id="basics-goal-heading">Ожидаемый результат</h4>
+            <h4 id="basics-goal-heading">Что должно получиться</h4>
             <p id="basics-expected-message" hidden></p>
             <pre id="basics-expected"></pre>
           </section>
           <section class="basics-editor" aria-labelledby="basics-editor-heading">
             <div class="basics-editor-header">
-              <h4 id="basics-editor-heading">Python</h4>
-              <div class="basics-editor-actions">
-                <button type="button" class="basics-button basics-run-button" id="basics-run" aria-label="Запустить">
-                  <span class="basics-run-start" aria-hidden="true"><span class="basics-play-icon"></span>Запустить</span>
-                  <span class="basics-run-stop" aria-hidden="true"><span class="basics-stop-icon"></span>Остановить</span>
-                </button>
-                <button type="button" class="basics-button basics-button-primary" id="basics-check"><span class="basics-flag-icon" aria-hidden="true"></span>Проверить задание</button>
-              </div>
+              <h4 id="basics-editor-heading">Твой код</h4>
+              <button type="button" class="basics-button" id="basics-insert-example" title="Вставит пример вместо текущего кода. Ctrl+Z вернёт черновик.">Вставить пример</button>
             </div>
             <div class="basics-symbols" role="group" aria-label="Вставка символов">
               <button type="button" data-insert="()" aria-label="Вставить круглые скобки">()</button>
@@ -120,23 +119,27 @@
               <button type="button" data-insert="{}" aria-label="Вставить фигурные скобки">{}</button>
             </div>
             <div id="basics-editor"></div>
-            <section class="basics-output" aria-labelledby="basics-output-heading">
-              <h5 id="basics-output-heading">Вывод программы</h5>
-              <pre id="basics-output" hidden></pre>
-              <p id="basics-empty">Здесь появится текст из <code>print()</code>.</p>
-              <p id="basics-status" class="basics-status" role="status"></p>
-              <div class="basics-original" id="basics-original" hidden>
-                <p>Сообщение Python</p>
-                <pre id="basics-error"></pre>
-              </div>
-            </section>
           </section>
+          <section class="basics-output" aria-labelledby="basics-output-heading">
+            <h5 id="basics-output-heading">Твой результат</h5>
+            <pre id="basics-output" hidden></pre>
+            <p id="basics-empty">Здесь появится текст из <code>print()</code>.</p>
+            <div class="basics-original" id="basics-original" hidden>
+              <p>Сообщение Python</p>
+              <pre id="basics-error"></pre>
+            </div>
+          </section>
+          <div class="basics-editor-actions">
+            <button type="button" class="basics-button basics-run-button" id="basics-run" aria-label="Запустить">
+              <span class="basics-run-start" aria-hidden="true"><span class="basics-play-icon"></span>Запустить</span>
+              <span class="basics-run-stop" aria-hidden="true"><span class="basics-stop-icon"></span>Остановить</span>
+            </button>
+            <button type="button" class="basics-button basics-button-primary" id="basics-check"><span class="basics-flag-icon" aria-hidden="true"></span>Проверить задание</button>
+            <button type="button" class="basics-button basics-next" id="basics-next-exercise" hidden>Следующее задание →</button>
+            <a class="basics-button basics-next" id="basics-next" hidden>Следующий урок →</a>
+          </div>
         </div>
-
-        <div class="basics-actions">
-          <button type="button" class="basics-button basics-next" id="basics-next-exercise" hidden>Следующее задание →</button>
-          <a class="basics-button basics-next" id="basics-next" hidden>Следующий урок →</a>
-        </div>
+        <p id="basics-status" class="basics-status" role="status"></p>
         <details class="basics-hint" id="basics-hint">
           <summary>Нужна подсказка?</summary>
           <p></p>
@@ -145,10 +148,21 @@
       </section>
     </article>
   </div>
+  <dialog id="basics-guide" aria-labelledby="guide-title" aria-describedby="guide-body">
+    <div class="guide-spot"></div>
+    <section class="guide-card">
+      <small id="guide-count"></small>
+      <h2 id="guide-title"></h2>
+      <p id="guide-body"></p>
+      <p id="guide-error" role="alert"></p>
+      <div><button type="button" class="basics-button" id="guide-later">Позже</button>
+      <button type="button" class="basics-button basics-button-primary" id="guide-ok">ОК →</button></div>
+    </section>
+  </dialog>
 </main>
 <div id="site-footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/main.js"></script>
-<script type="module" src="/js/python/basics.js?v=19"></script>
+<script type="module" src="/js/python/basics.js?v=20"></script>
 </body>
 </html>

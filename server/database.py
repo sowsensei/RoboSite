@@ -44,6 +44,9 @@ def initialise():
           created INTEGER NOT NULL, expires INTEGER NOT NULL, csrf TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS attempts (address TEXT NOT NULL, created INTEGER NOT NULL);
         CREATE INDEX IF NOT EXISTS attempts_time ON attempts(created);
+        CREATE TABLE IF NOT EXISTS guide_seen (
+          user_id TEXT NOT NULL REFERENCES users(id), step TEXT NOT NULL, created INTEGER NOT NULL,
+          PRIMARY KEY(user_id,step));
         CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL, kind TEXT NOT NULL,
           detail TEXT NOT NULL, created INTEGER NOT NULL, FOREIGN KEY(user_id) REFERENCES users(id));
         CREATE INDEX IF NOT EXISTS latest_activity ON activity(user_id,created DESC,id DESC);

@@ -1,5 +1,6 @@
+import { createGuide } from "./guide.js";
 import { createProgressSaver, MAX_SOURCE_LENGTH } from "./progress.js";
-import { stages, sandboxLesson } from "./stages.js";
+import { stages, sandboxLesson } from "./stages.js?v=11";
 import { pythonBrackets } from "./brackets.js";
 import { createEditor } from "./editor.js?v=4";
 import { explainPythonError, runPython } from "./runtime.js?v=7";
@@ -16,12 +17,15 @@ const keys = pages.flatMap(({ id, exercises }) => exercises.map((task) => `${id}
 
 let portalSession;
 let savedServerState;
+let startGuide;
 try {
   portalSession = await window.RoboPortal.session();
   if (portalSession.role === 'student') {
     const response = await fetch('/api/progress', { cache: 'no-store' });
     if (!response.ok) throw new Error('Не удалось загрузить прогресс.');
-    savedServerState = (await response.json()).progress.python;
+    const data = await response.json();
+    savedServerState = data.progress.python;
+    if (data.python_guide) startGuide = createGuide(data.python_guide);
   }
 } catch (error) {
   document.querySelector('#basics-save').textContent = 'Не удалось загрузить профиль. Обновите страницу.';
@@ -171,6 +175,8 @@ function renderStages(stage, passed, frontier) {
 function renderLessonList(stage, passed) {
   if (stage !== visibleStage) {
     const lessons = stage?.lessons ?? [];
+    // The exercise list belongs to the active lesson and moves between stage menus.
+    $("roadmap").append($("exercises"));
     $("lessons").replaceChildren(...lessons.map((lesson) => lessonLinks.get(lesson).parentElement));
     $("nav-heading").textContent = stage?.title ?? "";
     $("roadmap").scrollTop = 0;
@@ -237,9 +243,10 @@ function renderProgress() {
     : nextStage ? `К этапу «${nextStage.title}» →` : "Открыть песочницу →";
   const nextTask = nextExercise(activeLesson);
   $("next-exercise").hidden = !nextTask || !completed(activeLesson, activeExercise);
-  $("next-exercise").textContent = nextTask?.continues === activeExercise.id
-    ? "Продолжить с этим кодом →"
-    : "Следующее задание →";
+  $("check").hidden = Boolean(activeLesson.sandbox) || completed(activeLesson, activeExercise);
+  $("task-name").textContent = activeExercise.title ?? (activeExercise.independent ? "Самостоятельная работа" : activeLesson.title);
+  $("task-number").textContent = activeLesson.exercises.length > 1
+    ? "Задание " + (activeLesson.exercises.indexOf(activeExercise) + 1) + " из " + activeLesson.exercises.length : "";
 }
 
 function valueLabel(text) {
@@ -413,10 +420,12 @@ function stopRun() {
 }
 
 function clearResult() {
+  $("check").classList.remove("ready");
+  $("output").closest("section").classList.remove("matched");
   $("output").textContent = "";
   $("output").hidden = true;
   $("empty").hidden = false;
-  $("empty").innerHTML = 'Здесь появится текст из <code>print()</code>.';
+  $("empty").innerHTML = 'Нажми «Запустить», чтобы увидеть результат.';
   $("original").hidden = true;
   $("error").textContent = "";
   showStatus("");
@@ -426,7 +435,7 @@ function clearResult() {
   renderTrack();
 }
 
-function selectExercise(exercise) {
+function selectExercise(exercise, initial = false) {
   if (exerciseLocked(activeLesson, exercise)) return;
   stopRun();
   activeExercise = exercise;
@@ -441,16 +450,25 @@ function selectExercise(exercise) {
   const example = exercise.example ?? activeLesson.example ?? "";
   const sandbox = Boolean(activeLesson.sandbox);
   $("practice-heading").textContent = sandbox ? "Рабочая область" : exercise.independent ? "Самостоятельная работа" : "Теперь твоя очередь";
-  $("check").hidden = sandbox;
+  $("description").firstElementChild.innerHTML = exercise.theory ?? activeLesson.description;
+  $("title").textContent = exercise.question ?? activeLesson.title;
+  $("figure").hidden = Boolean(exercise.theory) || (!activeLesson.values && !activeLesson.exercises.some(item => item.watch));
+  $("sample-result").hidden = !exercise.sampleOutput;
+  $("sample-output").textContent = exercise.sampleOutput?.join("\n") ?? "";
+  $("course").classList.toggle("intro-lesson", Boolean(exercise.theory));
   $("goal").hidden = sandbox;
   $("workspace").classList.toggle("basics-workspace-free", sandbox);
   $("file-actions").hidden = !sandbox && activeLesson.group !== "control";
   $("import").hidden = !sandbox;
   $("example-card").hidden = !example;
-  $("insert-example").hidden = exercise.independent || !example;
+  $("insert-example").hidden = exercise.independent || exercise.manual || !example;
+  $("insert-example").textContent = exercise.prefill ? "↺ Вернуть пример" : "↓ Вставить пример";
+  $("insert-example").title = exercise.insertLine
+    ? "Вставить строку между командами. Ctrl+Z отменит вставку."
+    : "Заменить текущий код примером. Ctrl+Z вернёт черновик.";
   renderExample(example);
   $("task").innerHTML = exercise.task;
-  $("tools-block").hidden = !exercise.tools?.length;
+  $("tools-block").hidden = !exercise.tools?.length || Boolean(exercise.sampleOutput && !exercise.toolsNote);
   $("tools").replaceChildren(...(exercise.tools ?? []).map((tool) => {
     const item = document.createElement("li");
     const notation = document.createElement("code");
@@ -465,9 +483,18 @@ function selectExercise(exercise) {
   $("hint").open = false;
   $("scene").replaceChildren(...(exercise.scenarios ?? []).map(({ label }, index) => new Option(label, index)));
   $("scene-label").hidden = !exercise.scenarios || exercise.scenarios.length < 2;
-  editor.replace(state.drafts[key] ?? exercise.starter ?? "");
+  editor.replace(state.drafts[key] ?? exercise.starter ?? (exercise.prefill ? example : ""));
   clearResult();
   renderProgress();
+  if (!completed(activeLesson, exercise)) {
+    if (exercise.prefill) {
+      showStatus(editor.code === example ? "Пример уже в редакторе. Начни со слова «Гараж»."
+        : "Открыт твой черновик. Продолжи его или нажми «Вернуть пример», чтобы начать заново.");
+    } else if (exercise.insertLine && editor.code.split("\n").filter(line => line.trim()).length === 2) {
+      showStatus("Вставь пример между командами и измени число повторений.");
+    } else if (exercise.manual) showStatus("Дополни свой код вручную. Посмотри, как работает len() в примере.");
+  }
+  if (!initial && !sandbox) requestAnimationFrame(() => startGuide?.());
 }
 
 function renderExample(source) {
@@ -498,10 +525,7 @@ function selectLesson(lesson, focus = false) {
   state.lesson = lesson.id;
   $("roadmap").hidden = Boolean(lesson.sandbox);
   $("course").classList.toggle("basics-layout-sandbox", Boolean(lesson.sandbox));
-  $("title").textContent = lesson.title;
-  $("figure").hidden = !lesson.values && !lesson.exercises.some((exercise) => exercise.watch);
   const description = document.createElement("p");
-  description.innerHTML = lesson.description;
   $("description").replaceChildren(description);
   $("indent-guide").hidden = !lesson.indentGuide;
   $("indent-note").innerHTML = lesson.indentGuide ?? "";
@@ -509,10 +533,15 @@ function selectLesson(lesson, focus = false) {
   $("exercises").replaceChildren(...lesson.exercises.map((exercise) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.addEventListener("click", () => selectExercise(exercise));
+    button.addEventListener("click", () => {
+      selectExercise(exercise);
+      document.getElementById("lesson").scrollIntoView({ block: "start" });
+    });
     return button;
   }));
-  selectExercise(savedTask ?? nextExercise(lesson) ?? lesson.exercises[0]);
+  const initial = $("course").hidden;
+  const exercise = initial && guideMode ? lesson.exercises[0] : savedTask ?? nextExercise(lesson) ?? lesson.exercises[0];
+  selectExercise(exercise, initial);
   if (focus) $("title").focus({ preventScroll: true });
 }
 
@@ -564,9 +593,18 @@ async function executeCode(check) {
 
   if (error) {
     const line = error.line ? `Строка ${error.line}. ` : "";
-    showStatus(line + explainPythonError(error), "error");
+    const missingQuotes = activeExercise.prefill && error.type === "NameError" && /[а-яё]/i.test(error.message);
+    showStatus(line + (missingQuotes ? 'Заключи текст в кавычки, например print("Гараж").' : explainPythonError(error)), "error");
     if (error.line) editor.mark([error.line], undefined, undefined, error.line);
     showErrorDetails(error.original);
+    return;
+  }
+  if (activeExercise.insertLine && /^=+$/.test(outputLines[1]) && outputLines[1].length !== 12) {
+    showStatus("Получилось знаков «=» — " + outputLines[1].length + ". Нужно 12. Измени число после *.", "error");
+    return;
+  }
+  if (activeExercise.prefill && outputLines[1] === "Команда:Искра") {
+    showStatus("После двоеточия нужен пробел. Поставь его перед закрывающей кавычкой в первой части строки.", "error");
     return;
   }
   if (feedback) {
@@ -574,7 +612,10 @@ async function executeCode(check) {
     return;
   }
   if (!check) {
-    showStatus("Код выполнен.");
+    if (!$("check").hidden) {
+      $("check").classList.add("ready");
+      showStatus("Сравни результат с целью. Если всё верно, нажми «Проверить задание».");
+    } else showStatus("Код выполнен.");
     return;
   }
 
@@ -587,11 +628,20 @@ async function executeCode(check) {
       ? `Этап пройден! Открылся этап «${stages[previousFrontier].title}».`
       : "Все этапы курса пройдены!"
     : lessonCompleted(activeLesson) ? "Урок пройден!" : "Задание выполнено!";
-  showStatus(status, "success");
+  $("output").closest("section").classList.add("matched");
+  showStatus(status + (nextExercise(activeLesson)?.continues === activeExercise.id ? " Твой код перейдёт в следующее задание." : ""), "success");
+  const next = $("next-exercise").hidden ? $("next") : $("next-exercise");
+  next.focus({ preventScroll: true });
+  next.scrollIntoView({ block: "nearest" });
 }
 
 const editor = createEditor($("editor"), "", (code) => {
   state.drafts[taskKey(activeLesson, activeExercise)] = code;
+  if (!activeLesson.sandbox) {
+    $("check").hidden = false;
+    $("next-exercise").hidden = true;
+    $("next").hidden = true;
+  }
   saveState();
   stopRun();
   clearResult();
@@ -616,9 +666,16 @@ function openLesson(requested, focus = false) {
   if (!focus || lesson !== activeLesson) selectLesson(lesson, focus);
 }
 
+const url = new URL(location.href);
+const guideMode = url.searchParams.get("guide");
+if (guideMode) {
+  url.searchParams.delete("guide");
+  history.replaceState(null, "", url);
+}
 openLesson(lessonFromHash() ?? pages.find(({ id }) => id === state.lesson) ?? basicLessons[0]);
 $("course").hidden = false;
 $("levels").hidden = false;
+if (!activeLesson.sandbox) requestAnimationFrame(() => startGuide?.(guideMode === "repeat"));
 
 window.addEventListener("hashchange", () => {
   const lesson = lessonFromHash();
@@ -631,14 +688,15 @@ function navigateLesson(event) {
   const lesson = link && pages.find(({ id }) => link.hash === `#${id}`);
   if (!lesson) return;
   event.preventDefault();
-  const showLesson = event.currentTarget === $("next")
+  const showLesson = event.currentTarget === $("next") || event.currentTarget === $("levels")
     || (event.currentTarget === $("roadmap") && window.matchMedia("(max-width: 820px)").matches);
   if (lesson === activeLesson && !showLesson && $("lock-status").hidden) return;
   if (location.hash !== link.hash) history.pushState(null, "", link.hash);
   openLesson(lesson, showLesson);
   if (showLesson) {
+    $("menu").open = false;
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-    $("title").scrollIntoView({ block: "start", behavior });
+    document.getElementById("lesson").scrollIntoView({ block: "start", behavior });
   }
 }
 
@@ -658,7 +716,17 @@ $("check").addEventListener("click", () => {
 });
 $("insert-example").addEventListener("click", () => {
   if (activeExercise.independent) return;
-  editor.insert($("example").textContent, { from: 0, to: editor.code.length });
+  const sample = $("example").textContent;
+  if (activeExercise.insertLine) {
+    const lines = editor.code.split("\n");
+    const index = Math.min(activeExercise.insertLine - 1, lines.length);
+    if (lines[index]?.trim() === sample) {
+      showStatus("Пример уже вставлен. Измени число повторений.");
+      return;
+    }
+    lines.splice(index, lines[index]?.trim() === "" ? 1 : 0, sample);
+    editor.insert(lines.join("\n"), { from: 0, to: editor.code.length });
+  } else editor.insert(sample, { from: 0, to: editor.code.length });
   $("workspace").scrollIntoView({ block: "nearest" });
 });
 $("scene").addEventListener("change", () => {
@@ -701,7 +769,8 @@ $("next-exercise").addEventListener("click", () => {
   const next = nextExercise(activeLesson);
   if (next) {
     selectExercise(next);
-    $("exercises").querySelector('[aria-pressed="true"]').focus();
+    $("title").focus({ preventScroll: true });
+    document.getElementById("lesson").scrollIntoView({ block: "start" });
   }
 });
 for (const button of $("course").querySelectorAll("[data-insert]")) {

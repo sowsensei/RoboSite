@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 from auth import admin_hash, digest, login
+from catalog import load
 from database import DATA, ROOT, connect, initialise
 from leaderboard import leaderboard
 from progress import manual_course, save_progress, teacher_items
@@ -23,6 +24,16 @@ from students import AVATARS, admin, list_students, public_user, update_profile
 from typing_challenge import handle_typing
 
 mimetypes.add_type("image/webp", ".webp")
+
+# Keep published step IDs stable. Add a new ID only for new or changed guidance.
+PYTHON_GUIDE = load("python-guide.json")
+GUIDE_IDS = {step["id"] for step in PYTHON_GUIDE}
+
+
+def seen_steps(db, uid):
+    rows = db.execute("SELECT step FROM guide_seen WHERE user_id=?", (uid,))
+    return [row["step"] for row in rows if row["step"] in GUIDE_IDS]
+
 
 PROTECTED = (
     "/lessons/scratch/",
@@ -177,7 +188,10 @@ class Handler(BaseHTTPRequestHandler):
                 rows = db.execute(
                     "SELECT kind,payload FROM progress WHERE user_id=?", (session["user_id"],)
                 ).fetchall()
-                return self.reply(200, {"progress": {r["kind"]: json.loads(r["payload"]) for r in rows}})
+                return self.reply(200, {
+                    "progress": {r["kind"]: json.loads(r["payload"]) for r in rows},
+                    "python_guide": {"steps": PYTHON_GUIDE, "seen": seen_steps(db, session["user_id"])},
+                })
             if path == "/api/my-results":
                 if not session or session["role"] != "student":
                     return self.reply(401, {"error": "Войдите в профиль."})
@@ -198,6 +212,7 @@ class Handler(BaseHTTPRequestHandler):
                         "tokens": dict(totals),
                         "extra_tokens": [dict(row) for row in extra],
                         "teacher_progress": teacher_items(db, uid),
+                        "python_guide": {"seen": len(seen_steps(db, uid)), "total": len(GUIDE_IDS)},
                     },
                 )
             if path.startswith("/api/avatar/"):
@@ -327,6 +342,15 @@ class Handler(BaseHTTPRequestHandler):
                     return handle_typing(self, db, path, data, session)
                 if session["role"] != "student":
                     return self.reply(403, {"error": "Требуется профиль ученика."})
+                if path == "/api/guide/seen":
+                    step = data.get("step")
+                    if not isinstance(step, str) or step not in GUIDE_IDS:
+                        raise ValueError("Неизвестная подсказка.")
+                    db.execute(
+                        "INSERT OR IGNORE INTO guide_seen VALUES(?,?,?)",
+                        (session["user_id"], step, int(time.time())),
+                    )
+                    return self.reply(200, {"ok": True})
                 if path == "/api/profile":
                     update_profile(db, session["user_id"], data)
                     return self.reply(200, {"ok": True})

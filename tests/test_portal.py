@@ -46,6 +46,34 @@ class PortalTest(unittest.TestCase):
         self.post('/api/login', {'code':code, 'admin':admin})
         return self.get('/api/session')
 
+    def test_python_guide_is_per_student_and_independent_of_grades(self):
+        admin = self.login(self.admin_code, True)
+        users = [self.post('/api/admin/create', {
+            'first':name, 'last':'Тест', 'birth':'2016-01-01'
+        }, admin['csrf']) for name in ('Иван', 'Анна')]
+        with self.assertRaises(urllib.error.HTTPError):
+            self.post('/api/guide/seen', {'step':'run-v1'}, admin['csrf'])
+        self.post('/api/logout', {}, admin['csrf'])
+        first = self.login(users[0]['code'])
+        guide = self.get('/api/progress')['python_guide']
+        self.assertEqual(guide['seen'], [])
+        steps = [step['id'] for step in guide['steps']]
+        self.assertEqual(len(set(steps)), len(steps))
+        with self.assertRaises(urllib.error.HTTPError):
+            self.post('/api/guide/seen', {'step':'unknown'}, first['csrf'])
+        for step in [steps[0], *steps[:-1]]:
+            self.post('/api/guide/seen', {'step':step}, first['csrf'])
+        self.post('/api/logout', {}, first['csrf'])
+        other = self.login(users[1]['code'])
+        self.assertEqual(self.get('/api/progress')['python_guide']['seen'], [])
+        self.post('/api/logout', {}, other['csrf'])
+        first = self.login(users[0]['code'])
+        saved = self.get('/api/progress')
+        self.assertEqual(set(steps) - set(saved['python_guide']['seen']), {steps[-1]})
+        self.assertEqual(saved['progress'], {})
+        self.post('/api/guide/seen', {'step':steps[-1]}, first['csrf'])
+        self.assertEqual(self.get('/api/my-results')['python_guide'], {'seen':len(steps), 'total':len(steps)})
+
     def test_last_learning_activity(self):
         admin = self.login(self.admin_code, True)
         user = self.post('/api/admin/create', {'first':'Тест', 'last':'Первый', 'birth':'2016-01-01'}, admin['csrf'])
