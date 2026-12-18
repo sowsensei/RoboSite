@@ -34,6 +34,46 @@ toolMap.addEventListener("click", event => {
       event.clientY < rect.top || event.clientY > rect.bottom)) toolMap.close();
 });
 
+const player = document.querySelector(".lesson-video video");
+if (player) {
+  const instructions = player.textTracks[0];
+  if (instructions) {
+    const text = document.querySelector(".video-instruction");
+    const showInstruction = () => {
+      // On a paused seek Chrome can keep the previous active cue at a chapter boundary.
+      if (!instructions.cues || !player.readyState) return;
+      const time = player.currentTime;
+      const cue = Array.from(instructions.cues).find(c => c.startTime <= time && time < c.endTime);
+      if (cue && text.textContent !== cue.text) text.textContent = cue.text;
+    };
+    instructions.mode = "hidden";
+    instructions.addEventListener("cuechange", showInstruction);
+    player.addEventListener("loadedmetadata", showInstruction);
+    player.addEventListener("seeked", showInstruction);
+    player.addEventListener("timeupdate", showInstruction);
+  }
+  const chapters = document.querySelector(".video-chapters");
+  const buttons = [...chapters.querySelectorAll("button[data-time]")];
+  let current;
+  const highlightChapter = () => {
+    const active = buttons.filter(button => Number(button.dataset.time) <= player.currentTime).pop();
+    if (active === current) return;
+    current?.removeAttribute("aria-current");
+    active?.setAttribute("aria-current", "true");
+    current = active;
+  };
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      player.currentTime = Number(button.dataset.time);
+      player.play().catch(() => player.focus());
+    });
+  }
+  player.addEventListener("timeupdate", highlightChapter);
+  player.addEventListener("seeked", highlightChapter);
+  highlightChapter();
+  chapters.hidden = false;
+}
+
 const lab = document.querySelector(".gradient-lab");
 if (lab) {
   const stage = lab.querySelector(".gradient-stage");

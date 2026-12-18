@@ -325,7 +325,10 @@ class PortalTest(unittest.TestCase):
     def test_photocraft_course(self):
         subprocess.run([sys.executable, 'scripts/build_photocraft.py', '--check'], cwd=ROOT, check=True)
         path = '/api/courses/photocraft'
-        for url, status in [(path, 401), ('/lessons/photocraft/assets/robby.pcraft', 403)]:
+        video = '/lessons/photocraft/assets/robby-lesson.mp4'
+        intro_video = '/lessons/photocraft/assets/interface-lesson.mp4'
+        for url, status in [(path, 401), ('/lessons/photocraft/assets/robby.pcraft', 403),
+                            (video, 403), (intro_video, 403)]:
             with self.assertRaises(urllib.error.HTTPError) as error:
                 self.get(url)
             self.assertEqual(error.exception.code, status)
@@ -335,6 +338,13 @@ class PortalTest(unittest.TestCase):
         }, admin['csrf'])
         course = self.get(path)
         self.assertEqual([len(g['items']) for g in course['groups']], [4, 5, 6, 3, 4])
+        intro = course['groups'][0]['orientation']
+        self.assertEqual(intro['page'], 'interface.html')
+        with self.client.open(self.base + course['path'] + intro['page']) as response:
+            html = response.read().decode()
+            self.assertIn(intro['title'], html)
+            self.assertIn('src="assets/interface-lesson.mp4"', html)
+            self.assertEqual(html.count('data-time="'), 5)
         for index, group in enumerate(course['groups']):
             for item in group['items']:
                 with self.client.open(self.base + course['path'] + item['page']) as response:
@@ -342,6 +352,11 @@ class PortalTest(unittest.TestCase):
                 self.assertIn(item['title'], html)
                 self.assertIn('data-course="photocraft"', html)
                 self.assertGreaterEqual(html.count('class="model-card step"'), 5)
+                if item['page'] == 'index.html':
+                    self.assertIn('src="assets/robby-lesson.mp4"', html)
+                    self.assertEqual(html.count('data-time="'), 7)
+                else:
+                    self.assertNotIn('<video ', html)
                 result = self.post('/api/admin/progress-mark', {
                     'id':student['id'], 'item':item['id'], 'checked':True
                 }, admin['csrf'])
@@ -353,6 +368,14 @@ class PortalTest(unittest.TestCase):
         self.assertEqual(self.get('/api/my-results')['tokens']['earned'], 5)
         with self.client.open(self.base + course['path'] + 'assets/robby.pcraft') as response:
             self.assertEqual(response.read(), (ROOT/'lessons/photocraft/assets/robby.pcraft').read_bytes())
+        clip = ROOT / video.lstrip('/')
+        request = urllib.request.Request(self.base + video, headers={'Range': 'bytes=128-255'})
+        with self.client.open(request) as response, clip.open('rb') as source:
+            self.assertEqual(response.status, 206)
+            self.assertEqual(response.headers.get_content_type(), 'video/mp4')
+            self.assertEqual(response.headers['Content-Range'], f'bytes 128-255/{clip.stat().st_size}')
+            source.seek(128)
+            self.assertEqual(response.read(), source.read(128))
 
     def test_solidcraft_rewards_and_visibility(self):
         path = '/api/courses/solidcraft'

@@ -79,7 +79,8 @@ function render(course) {
       if (item.page === current) {
         link.href = "#lesson";
         link.setAttribute("aria-current", "page");
-        document.querySelector(".lesson-label").textContent = group.page ? "Итоговая мастерская" : "Урок " + number(order) + " · " + group.title;
+        const label = orientation && item.label ? item.label : group.title;
+        document.querySelector(".lesson-label").textContent = group.page ? "Итоговая мастерская" : "Урок " + number(order) + " · " + label;
       }
       const text = node("span", item.title);
       text.append(node("small", (item.checked ? "✓ Зачтено · " : "") + (item.page ? item.skill : "Скоро")));

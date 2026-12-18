@@ -15,7 +15,7 @@
 <main class="model-course photo-course">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href="/lessons/index.html">Все уроки</a></nav>
   <header class="model-header">
-    <div><span class="eyebrow">PhotoCraft · Всего занятий — 22</span><h1>2D-графика и дизайн</h1>
+    <div><span class="eyebrow">PhotoCraft · Вводное занятие и 22 урока</span><h1>2D-графика и дизайн</h1>
     <p>Исследуй панели редактора. Рисуй, меняй цвета и собирай свою коллекцию иллюстраций.</p></div>
     <img src="/assets/img/course-icon-photocraft.webp" width="116" height="116" alt="">
   </header>
@@ -29,7 +29,7 @@
       <div class="lesson-intro"><span class="lesson-label">Урок 01 · PhotoCraft</span>
       <h2>Разбуди Робби</h2><p>Разбуди робота, дай ему имя и измени цвет карточки. На одном рисунке увидишь, как работают семь слоёв.</p>
       <div class="chips"><span>Слои, порядок и видимость</span><span>45 минут</span><span>Шагов · 7</span></div></div>
-      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a><a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
+      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a><a href="#video">Видеоурок</a><a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
       <section id="result" class="model-card photo-result">
         <div class="comparison">
           <div class="versions" role="group" aria-label="Этапы работы"><button type="button" aria-pressed="false" data-src="assets/robby.png">Исходник</button><button type="button" aria-pressed="false" data-src="assets/sleep.png">Без глаз</button><button type="button" aria-pressed="false" data-src="assets/pink.png">Цвет 100%</button><button type="button" aria-pressed="true" data-src="assets/layers.png">Результат</button></div>
@@ -51,14 +51,26 @@
         </div>
       </section>
 
+      <section id="video" class="model-card lesson-video" aria-labelledby="video-title">
+        <h3 id="video-title">Видеоурок · 5:00 · без звука</h3>
+        <video controls playsinline preload="none" poster="assets/layers.png" src="assets/robby-lesson.mp4" aria-label="Разбуди Робби">
+          <track kind="metadata" srclang="ru" label="Подсказки" src="assets/robby-lesson.vtt">
+        </video>
+        <details class="video-help">
+          <summary>Прочитать подсказку к текущему действию</summary>
+          <p class="video-instruction">Выбери шаг или запусти видео. Подсказки появятся рядом с указателем.</p>
+        </details>
+        <div class="video-chapters" role="group" aria-label="Перейти к шагу в видео" hidden><button type="button" data-time="0"><span>0:00</span> Файлы и слои</button><button type="button" data-time="47"><span>0:47</span> Рабочая копия</button><button type="button" data-time="78"><span>1:18</span> Видимость</button><button type="button" data-time="119"><span>1:59</span> Порядок слоёв</button><button type="button" data-time="154"><span>2:34</span> Имя робота</button><button type="button" data-time="196"><span>3:16</span> Цвет и непрозрачность</button><button type="button" data-time="243"><span>4:03</span> Сохранение и PNG</button></div>
+        <a href="assets/robby-lesson.mp4" download>Скачать видео в MP4</a>
+      </section>
       <div class="photo-guide"><strong>По шагам</strong> Нажми на значок, чтобы увидеть кнопку в PhotoCraft, или на подпись, чтобы перейти к шагу. <a href="tools.html?from=layers">Все инструменты ↗</a></div>
       <nav class="tool-route" aria-label="Перейти к шагу"><span><button type="button" class="locate" data-point="57,16,41" data-tool="open" data-label="Открыть" data-location="Файл → Открыть…" aria-label="Где найти инструмент «Открыть»" aria-haspopup="dialog"><img src="assets/tools/open.svg" width="36" height="36" alt=""> </button><a href="#step-1">1. Открыть</a></span><span><button type="button" class="locate" data-point="57,16,41" data-tool="save" data-label="Сохранить как" data-location="Файл → Сохранить как…" aria-label="Где найти инструмент «Сохранить как»" aria-haspopup="dialog"><img src="assets/tools/save.svg" width="36" height="36" alt=""> </button><a href="#step-2">2. Сохранить как</a></span><span><button type="button" class="locate" data-point="2292,678,27" data-tool="eye" data-label="Видимость" data-location="Слева от миниатюры слоя" aria-label="Где найти инструмент «Видимость»" aria-haspopup="dialog"><img src="assets/tools/eye.svg" width="36" height="36" alt=""> </button><a href="#step-3">3. Видимость</a></span><span><button type="button" class="locate" data-point="2298,540,49" data-tool="layers" data-label="Слои" data-location="Окно → Слои" aria-label="Где найти инструмент «Слои»" aria-haspopup="dialog"><img src="assets/tools/layers.svg" width="36" height="36" alt=""> </button><a href="#step-4">4. Слои</a></span><span><button type="button" class="locate" data-point="20,635,30" data-tool="text" data-label="Текст" data-location="Буква T на панели слева" aria-label="Где найти инструмент «Текст»" aria-haspopup="dialog"><img src="assets/tools/text.svg" width="36" height="36" alt=""> </button><a href="#step-5">5. Текст</a></span><span><button type="button" class="locate" data-point="2516,599,68" data-tool="opacity" data-label="Непрозрачность" data-location="В верхней части панели слоёв" aria-label="Где найти инструмент «Непрозрачность»" aria-haspopup="dialog"><img src="assets/tools/opacity.svg" width="36" height="36" alt=""> </button><a href="#step-6">6. Непрозрачность</a></span><span><button type="button" class="locate" data-point="57,16,41" data-tool="export" data-label="Экспорт" data-location="Файл → Экспорт" aria-label="Где найти инструмент «Экспорт»" aria-haspopup="dialog"><img src="assets/tools/export.svg" width="36" height="36" alt=""> </button><a href="#step-7">7. Экспорт</a></span></nav>
       
     <section class="model-card step" id="step-1">
       <span class="step-number">01</span><div>
-      <h3>Найди холст и инструменты</h3>
+      <h3>Сравни проект и картинку</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="57,16,41" data-tool="open" data-label="Открыть" data-location="Файл → Открыть…" aria-label="Где найти инструмент «Открыть»" aria-haspopup="dialog"><img src="assets/tools/open.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Открыть</strong><small>Файл → Открыть…</small></span></summary><p>Открывает документ в своей вкладке. Для следующего слоя в том же документе используй «Поместить».</p></details></div>
-      <ol><li>Скачай оба файла. Запусти PhotoCraft и нажми «Открыть…» слева. В папке загрузок выбери robby.pcraft. Повтори для robby.png.</li><li>В середине окна находится холст. Слева выбери инструмент T и посмотри, как изменились настройки сверху. Пока ничего не печатай. Справа найди «Слои».</li><li>Если правая панель закрыта, в меню «Окно» выбери «Слои». Переключай вкладки над холстом. У PNG одна строка, у проекта семь. Вернись к robby.pcraft.</li></ol>
+      <ol><li>Скачай оба файла. Если robby.pcraft остался открыт с вводного занятия, перейди на его вкладку. Иначе открой его через «Файл» → «Открыть…».</li><li>Справа на панели «Слои» найди семь строк. Через «Файл» → «Открыть…» открой robby.png. Картинка выглядит так же, но теперь в списке только одна строка.</li><li>Вернись на вкладку robby.pcraft. Снова видишь семь строк? Теперь можно менять детали по отдельности.</li></ol>
 
       <a class="step-next" href="#step-2">Дальше ↓</a>
       </div>

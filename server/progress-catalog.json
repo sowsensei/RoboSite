@@ -228,6 +228,12 @@
         {
           "id": "basics",
           "title": "Справа · слои и цвет",
+          "orientation": {
+            "page": "interface.html",
+            "title": "Знакомство с интерфейсом",
+            "label": "PhotoCraft",
+            "skill": "Видео · 2 мин 52 с · без зачёта"
+          },
           "reward": {
             "id": "photocraft:section:basics",
             "tokens": 1

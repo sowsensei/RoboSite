@@ -58,6 +58,40 @@
 .photo-result details { font-size: .91rem; }
 .photo-result details + details { margin-top: .75rem; }
 .photo-result summary { cursor: pointer; }
+.photo-course .model-lesson section[id] { scroll-margin-top: 85px; }
+.lesson-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #10182c;
+  border-radius: 12px;
+}
+.video-help { margin-top: 12px; }
+.video-help summary { cursor: pointer; }
+.lesson-video .video-instruction {
+  background: #f5f1ff;
+  border-left: 4px solid var(--purple);
+  padding: 10px 14px;
+  margin: 12px 0;
+  line-height: 1.5;
+  color: #302448;
+}
+.video-chapters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.video-chapters button {
+  background: var(--pale);
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+  color: #422985;
+  cursor: pointer;
+}
+.video-chapters span { margin-right: 4px; font-variant-numeric: tabular-nums; }
+.video-chapters button:hover { background: #ded2fc; }
+.video-chapters button[aria-current] { background: var(--purple); color: white; }
+.lesson-video > a { display: inline-block; margin-top: 6px; color: var(--purple); font-weight: 700; }
 .photo-result details p, .tool-entry p { margin: .65rem 0; }
 .photo-guide { margin: 24px 0 12px; font-size: .94rem; }
 .photo-guide strong { font-size: 1.2rem; margin-right: 10px; }

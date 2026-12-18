@@ -16,6 +16,7 @@ def read(path):
 TOOLS = read(SOURCE / "tools.json")
 CATALOG = read(SOURCE.parent / "progress-catalog.json")
 COURSE = next(c for c in CATALOG["sections"] if c["id"] == "photocraft")
+INTRO = COURSE["groups"][0]["orientation"]
 ITEMS = [item for group in COURSE["groups"] for item in group["items"]]
 
 
@@ -128,6 +129,69 @@ def step(n, data, count, demo=False):
     </section>"""
 
 
+def lesson_video(video, poster, title):
+    def timestamp(seconds):
+        return f"{seconds // 60}:{seconds % 60:02}"
+
+    src = asset(video["file"])
+    duration = video["duration"]
+    starts = [time for time, _ in video["chapters"]]
+    if not starts or starts[0] != 0 or starts != sorted(set(starts)) or starts[-1] >= duration:
+        raise ValueError(f"Invalid chapters for {src}")
+    chapters = "".join(
+        f'<button type="button" data-time="{time}"><span>{timestamp(time)}</span> {escape(label)}</button>'
+        for time, label in video["chapters"]
+    )
+    return f"""
+      <section id="video" class="model-card lesson-video" aria-labelledby="video-title">
+        <h3 id="video-title">Видеоурок · {timestamp(duration)} · без звука</h3>
+        <video controls playsinline preload="none" poster="{asset(poster)}" src="{src}" aria-label="{title}">
+          <track kind="metadata" srclang="ru" label="Подсказки" src="{asset(video['instructions'])}">
+        </video>
+        <details class="video-help">
+          <summary>Прочитать подсказку к текущему действию</summary>
+          <p class="video-instruction">Выбери шаг или запусти видео. Подсказки появятся рядом с указателем.</p>
+        </details>
+        <div class="video-chapters" role="group" aria-label="Перейти к шагу в видео" hidden>{chapters}</div>
+        <a href="{src}" download>Скачать видео в MP4</a>
+      </section>"""
+
+
+def orientation():
+    data = read(SOURCE / "interface.json")
+    title = escape(INTRO["title"])
+    guide = "".join(
+        f'<dt>{escape(label)}</dt><dd>{escape(description)}</dd>'
+        for label, description in data["guide"]
+    )
+    return f"""
+  <div class="model-layout">
+    <nav class="model-nav" data-course="photocraft" aria-label="Программа курса">
+      <h2>Маршрут курса</h2><p>Загружаем уроки…</p>
+      <a class="resources-link" href="tools.html?from=interface">Справочник инструментов ↗</a>
+    </nav>
+    <article class="model-lesson" id="lesson" data-task="interface">
+      <div class="lesson-intro">
+        <span class="lesson-label">Урок 00 · PhotoCraft</span>
+        <h2>{title}</h2><p>{escape(data["goal"])}</p>
+        <p>Открой PhotoCraft и повторяй действия из видео. Сохранять работу и получать зачёт пока не нужно.</p>
+        <nav class="workshop-jumps" aria-label="В этом уроке">
+          <a href="{asset('robby.pcraft')}" download>Скачать robby.pcraft ↓</a>
+          <a href="#video">Видеоурок</a><a href="#guide">Памятка</a>
+        </nav>
+      </div>
+      {lesson_video(data["video"], "interface-cover.jpg", title)}
+      <section id="guide" class="model-card">
+        <h3>Где что находится</h3><dl>{guide}</dl>
+        <details><summary>Проверь себя. Как вернуть панель «Слои»?</summary>
+          <p>Открой «Окно». Если возле пункта «Слои» нет галочки, нажми на него. Если галочка есть, закрой меню клавишей Esc и найди вкладку «Слои» справа.</p>
+        </details>
+      </section>
+      <nav class="lesson-pager" aria-label="Переход между уроками"></nav>
+    </article>
+  </div>"""
+
+
 def lesson(item, number):
     key = item["id"].split(":")[1]
     data = read(SOURCE / (key + ".json"))
@@ -157,6 +221,8 @@ def lesson(item, number):
         for a in answers
     )
     title = escape(item["title"])
+    video = lesson_video(data["video"], final, title) if data.get("video") else ""
+    video_link = '<a href="#video">Видеоурок</a>' if video else ""
     text, hint = map(escape, data["practice"])
     first = escape(next(iter(data["files"])))
     start = f"Сначала скачай и открой в PhotoCraft <strong>{first}</strong>."
@@ -170,7 +236,7 @@ def lesson(item, number):
       <div class="lesson-intro"><span class="lesson-label">Урок {number:02} · PhotoCraft</span>
       <h2>{title}</h2><p>{escape(data['goal'])}</p>
       <div class="chips"><span>{escape(item['skill'])}</span><span>45 минут</span><span>Шагов · {count}</span></div></div>
-      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a><a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
+      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a>{video_link}<a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
       <section id="result" class="model-card photo-result">
         <div class="comparison">
           <div class="versions" role="group" aria-label="Этапы работы">{versions}</div>
@@ -191,7 +257,7 @@ def lesson(item, number):
           <a href="{asset(key+'.pcraft')}" download>↓ {key}.pcraft</a></details>
         </div>
       </section>
-{gradient_demo(key)}
+{video}{gradient_demo(key)}
       <div class="photo-guide"><strong>По шагам</strong> Нажми на значок, чтобы увидеть кнопку в PhotoCraft, или на подпись, чтобы перейти к шагу. <a href="tools.html?from={key}">Все инструменты ↗</a></div>
       <nav class="tool-route" aria-label="Перейти к шагу">{route}</nav>
       {steps}
@@ -230,7 +296,7 @@ def layout(title, body, glossary=False):
 <main class="model-course photo-course">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href="/lessons/index.html">Все уроки</a></nav>
   <header class="model-header">
-    <div><span class="eyebrow">PhotoCraft · Всего занятий — {len(ITEMS)}</span><h1>2D-графика и дизайн</h1>
+    <div><span class="eyebrow">PhotoCraft · Вводное занятие и {len(ITEMS)} урока</span><h1>2D-графика и дизайн</h1>
     <p>Исследуй панели редактора. Рисуй, меняй цвета и собирай свою коллекцию иллюстраций.</p></div>
     <img src="/assets/img/course-icon-photocraft.webp" width="116" height="116" alt="">
   </header>
@@ -268,9 +334,11 @@ def build(check):
   <path d="{data['path']}" transform="translate(2 2) scale(.833)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 """)
+    write(INTRO["page"], layout(INTRO["title"], orientation()))
     for number, item in enumerate(ITEMS, 1):
         write(item["page"], layout(item["title"], lesson(item, number)))
-    links = "".join(f'<a data-key="{i["id"].split(":")[1]}" href="{i["page"]}#lesson">{escape(i["title"])}</a>' for i in ITEMS)
+    links = f'<a data-key="interface" href="{INTRO["page"]}#lesson">{escape(INTRO["title"])}</a>'
+    links += "".join(f'<a data-key="{i["id"].split(":")[1]}" href="{i["page"]}#lesson">{escape(i["title"])}</a>' for i in ITEMS)
     reference = "".join(tool(key, True) for key in TOOLS)
     body = f"""<nav class="workshop-jumps" id="back">{links}</nav>
     <h2>Инструменты курса</h2>
