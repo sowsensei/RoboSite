@@ -328,7 +328,8 @@ class PortalTest(unittest.TestCase):
         video = '/lessons/photocraft/assets/robby-lesson.mp4'
         intro_video = '/lessons/photocraft/assets/interface-lesson.mp4'
         for url, status in [(path, 401), ('/lessons/photocraft/assets/robby.pcraft', 403),
-                            (video, 403), (intro_video, 403)]:
+                            (video, 403), (intro_video, 403),
+                            ('/lessons/photocraft/assets/palette-lesson.mp4', 403)]:
             with self.assertRaises(urllib.error.HTTPError) as error:
                 self.get(url)
             self.assertEqual(error.exception.code, status)
@@ -355,6 +356,10 @@ class PortalTest(unittest.TestCase):
                 if item['page'] == 'index.html':
                     self.assertIn('src="assets/robby-lesson.mp4"', html)
                     self.assertEqual(html.count('data-time="'), 7)
+                elif item['page'] == 'palette.html':
+                    self.assertIn('src="assets/palette-lesson.mp4"', html)
+                    self.assertIn('src="assets/palette-lesson.vtt"', html)
+                    self.assertEqual(html.count('data-time="'), 5)
                 else:
                     self.assertNotIn('<video ', html)
                 result = self.post('/api/admin/progress-mark', {
