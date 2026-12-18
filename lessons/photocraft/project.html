@@ -35,8 +35,17 @@
           <div class="versions" role="group" aria-label="Этапы работы"><button type="button" aria-pressed="false" data-src="assets/moon.png">Фон и луна</button><button type="button" aria-pressed="false" data-src="assets/rest.png">Героиня</button><button type="button" aria-pressed="true" data-src="assets/project.png">Результат</button></div>
           <figure><img src="assets/project.png" alt="Обложка сказки · Результат"></figure>
         </div>
-        <div id="files"><h3>С чего начать</h3><p>Скачай исходники и открой в PhotoCraft первый файл.</p>
+        <div id="files"><h3>С чего начать</h3><p>Сначала скачай и открой в PhotoCraft <strong>navy.png</strong>.</p>
           <div class="file-list"><a download href="assets/navy.png">Тёмный холст<small>↓ navy.png</small></a><a download href="assets/wand.png">Лиса без фона<small>↓ wand.png</small></a><a download href="assets/fox.png">Лиса на бирюзовом фоне<small>↓ fox.png</small></a></div>
+          <details><summary>Как сохранить работу и PNG?</summary>
+            <p>Перед первой правкой выбери «Файл» → «Сохранить как…». Дай копии своё имя, например «Урок-22.pcraft», и выбери формат PhotoCraft. Дальше нажимай Ctrl+S после каждого шага.</p>
+            <p>Для показа выбери «Файл» → «Экспорт» → «Быстрый экспорт в PNG». В PNG останется одна картинка. Чтобы продолжить работу со слоями, открой .pcraft.</p>
+          </details>
+          <details><summary>Не получается? Что проверить</summary>
+            <p><strong>Нет нужной кнопки.</strong> Нажми «Где найти» в шаге. Значок слева может меняться. Щёлкни по нему правой кнопкой, чтобы увидеть всю группу.</p>
+            <p><strong>Кисть не рисует.</strong> Открой «Окно» → «Слои». Проверь глазок, выбранную строку и непрозрачность кисти. Для рисунка нажми миниатюру изображения, для маски — миниатюру маски.</p>
+            <p><strong>Меняется только часть холста.</strong> Если пунктир больше не нужен, сними выделение (Ctrl+D). Последнее действие можно отменить (Ctrl+Z).</p>
+          </details>
           <details><summary>Посмотреть готовый проект</summary><p>Открой образец отдельно и сравни порядок слоёв со своим.</p>
           <a href="assets/project.pcraft" download>↓ project.pcraft</a></details>
         </div>
@@ -49,7 +58,7 @@
       <span class="step-number">01</span><div>
       <h3>Задай настроение</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="20,483,30" data-tool="gradient" data-label="Градиент" data-location="Слева, под ластиком. Общая кнопка с заливкой" aria-label="Где найти инструмент «Градиент»" aria-haspopup="dialog"><img src="assets/tools/gradient.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Градиент</strong><small>Слева, под ластиком. Общая кнопка с заливкой</small></span></summary><p>Выбери два цвета, тип перехода и протяни линию. Её направление меняет порядок цветов, а длина — ширину перехода.</p></details></div>
-      <ol><li>Открой navy.png, сохрани свою копию. На новом слое протяни линейный градиент сверху вниз. В образце цвета #30176C и #EB6385.</li><li>Для своей истории выбери другую пару цветов. Реши, с какой стороны будет герой и где останется место для букв.</li></ol>
+      <ol><li>Открой navy.png и сохрани копию как «Обложка.pcraft». Создай слой «Небо». Задай передний цвет #30176C и задний #EB6385. Выбери линейный градиент в классическом режиме от основного цвета к фоновому и протяни сверху вниз.</li><li>Для своей истории выбери другую пару цветов. Реши, с какой стороны будет герой и где останется место для букв.</li></ol>
 
       <a class="step-next" href="#step-2">Дальше ↓</a>
       </div>
@@ -58,7 +67,7 @@
       <span class="step-number">02</span><div>
       <h3>Подготовь место для героя</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="20,695,30" data-tool="ellipse" data-label="Эллипс" data-location="Правая кнопка по прямоугольнику под стрелкой контуров" aria-label="Где найти инструмент «Эллипс»" aria-haspopup="dialog"><img src="assets/tools/ellipse.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Эллипс</strong><small>Правая кнопка по прямоугольнику под стрелкой контуров</small></span></summary><p>В режиме «Фигура» создаёт редактируемый овал. Цвет выбирают в поле заливки над холстом.</p></details></div>
-      <ol><li>Нарисуй жёлтый круг #FFD47C диаметром около 320 пикселей в правой половине. Включи режим фигуры.</li><li>Оставь поля по краям. Попробуй сдвинуть луну и объясни свой выбор.</li></ol><figure><img loading="lazy" src="assets/moon.png" alt="Левая половина пока свободна."><figcaption>Левая половина пока свободна.</figcaption></figure>
+      <ol><li>Выбери «Эллипс», режим фигуры, заливку #FFD47C и отключи обводку. Нарисуй круг диаметром около 320 пикселей в правой половине. Назови слой «Луна».</li><li>Оставь поля по краям. Попробуй сдвинуть луну и объясни свой выбор.</li></ol><figure><img loading="lazy" src="assets/moon.png" alt="Левая половина пока свободна."><figcaption>Левая половина пока свободна.</figcaption></figure>
 
       <a class="step-next" href="#step-3">Дальше ↓</a>
       </div>
@@ -67,7 +76,7 @@
       <span class="step-number">03</span><div>
       <h3>Помести наклейку</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="57,16,41" data-tool="place" data-label="Поместить" data-location="Файл → команда помещения встроенного изображения" aria-label="Где найти инструмент «Поместить»" aria-haspopup="dialog"><img src="assets/tools/place.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Поместить</strong><small>Файл → команда помещения встроенного изображения</small></span></summary><p>Вставляет файл поверх фона в той же вкладке. Подтверди рамку, чтобы закончить вставку.</p></details></div>
-      <ol><li>В меню «Файл» выбери помещение встроенного изображения и укажи wand.png. Можно взять собственную наклейку из урока о палочке.</li><li>Для сложного варианта сначала выдели лису из fox.png и сохрани отдельный PNG с прозрачностью. Если открылся второй документ, скопируй выделенное и вставь во вкладку обложки.</li></ol>
+      <ol><li>Выбери слой «Луна». Через меню «Файл» помести встроенное изображение wand.png или свою прозрачную наклейку из урока «Лиса без фона».</li><li>Если лиса открылась в отдельной вкладке, нажми в ней Ctrl+A, затем Ctrl+C. Перейди на вкладку «Обложка.pcraft» и нажми Ctrl+V. Над луной появится слой с лисой. Для изменения размера нажми Ctrl+T.</li></ol>
 
       <a class="step-next" href="#step-4">Дальше ↓</a>
       </div>
@@ -76,7 +85,7 @@
       <span class="step-number">04</span><div>
       <h3>Настрой масштаб</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="139,16,110" data-tool="transform" data-label="Свободное трансформирование" data-location="Редактирование → Свободное трансформирование" aria-label="Где найти инструмент «Свободное трансформирование»" aria-haspopup="dialog"><img src="assets/tools/transform.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Свободное трансформирование</strong><small>Редактирование → Свободное трансформирование</small></span></summary><p>Потяни за угол, чтобы изменить размер. Сохраняй одинаковый процент ширины и высоты, затем нажми Enter.</p></details></div>
-      <ol><li>Сохрани пропорции лисы. Для готовой наклейки задай примерно 46% по обеим сторонам, помести внутрь луны и подтверди Enter.</li><li>Если виден бирюзовый квадрат, замени исходник на прозрачную наклейку.</li></ol><figure><img loading="lazy" src="assets/rest.png" alt="Проверь промежутки между ушами и краем круга."><figcaption>Проверь промежутки между ушами и краем круга.</figcaption></figure>
+      <ol><li>Включи связь ширины и высоты. Для наклейки 600 × 600 начни с 46% от исходного размера. Передвинь лису за середину рамки на луну. Если уши или хвост выходят за край, уменьши ещё немного. Нажми Enter.</li><li>Если виден бирюзовый квадрат, замени исходник на прозрачную наклейку.</li></ol><figure><img loading="lazy" src="assets/rest.png" alt="Проверь промежутки между ушами и краем круга."><figcaption>Проверь промежутки между ушами и краем круга.</figcaption></figure>
 
       <a class="step-next" href="#step-5">Дальше ↓</a>
       </div>
@@ -85,7 +94,7 @@
       <span class="step-number">05</span><div>
       <h3>Придумай название</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="20,635,30" data-tool="text" data-label="Текст" data-location="Буква T на панели слева" aria-label="Где найти инструмент «Текст»" aria-haspopup="dialog"><img src="assets/tools/text.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Текст</strong><small>Буква T на панели слева</small></span></summary><p>Щёлкни для короткой строки, протяни для блока. Шрифт, размер и цвет выбирай сверху. Подтверди галочкой.</p></details></div>
-      <ol><li>Слева набери два коротких слова на разных строках. В образце использован Inter размером 96 пт. Подбери свой размер под длину слов.</li><li>Добавь несколько звёзд через группу фигур или поставь светлые точки жёсткой кистью. Оставь воздух вокруг букв.</li></ol>
+      <ol><li>Слева набери два коротких слова на разных строках. В образце использован Inter размером 96 пт. Подбери свой размер под длину слов.</li><li>Подтверди текст галочкой. Создай пустой слой над текстом. Жёсткой кистью поставь несколько светлых точек или нарисуй звёзды инструментом из группы фигур. Оставь место вокруг букв.</li></ol>
 
       <a class="step-next" href="#step-6">Дальше ↓</a>
       </div>
@@ -94,7 +103,7 @@
       <span class="step-number">06</span><div>
       <h3>Устрой мини-выставку</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="57,16,41" data-tool="export" data-label="Экспорт" data-location="Файл → Экспорт" aria-label="Где найти инструмент «Экспорт»" aria-haspopup="dialog"><img src="assets/tools/export.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Экспорт</strong><small>Файл → Экспорт</small></span></summary><p>PNG подходит для прозрачности, JPEG для фото. Сначала сохрани редактируемый проект. Для копии можно выбрать формат в меню «Файл».</p></details></div>
-      <ol><li>Уменьши до 25% и попроси соседа прочитать название. Сохрани .pcraft и PNG. Проверь, что в проекте надпись можно изменить.</li><li>За минуту покажи исходники, отключи один важный слой и объясни, как ты выбирал фон и размер героя.</li></ol>
+      <ol><li>Уменьши просмотр до 25%. Прочитай название с расстояния вытянутой руки или попроси соседа прочитать его. Сохрани .pcraft и PNG. В проекте проверь, что у текста остался значок T.</li><li>За минуту покажи исходники, отключи один важный слой и объясни, как ты выбирал фон и размер героя.</li></ol>
 
       <a class="step-next" href="#practice">Дальше ↓</a>
       </div>

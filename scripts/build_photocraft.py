@@ -158,7 +158,8 @@ def lesson(item, number):
     )
     title = escape(item["title"])
     text, hint = map(escape, data["practice"])
-    start = "Скачай исходники и открой в PhotoCraft первый файл." if len(data["files"]) > 1 else "Скачай исходник и открой его в PhotoCraft."
+    first = escape(next(iter(data["files"])))
+    start = f"Сначала скачай и открой в PhotoCraft <strong>{first}</strong>."
     return f"""
   <div class="model-layout">
     <nav class="model-nav" data-course="photocraft" aria-label="Программа курса">
@@ -177,6 +178,15 @@ def lesson(item, number):
         </div>
         <div id="files"><h3>С чего начать</h3><p>{start}</p>
           <div class="file-list">{files}</div>
+          <details><summary>Как сохранить работу и PNG?</summary>
+            <p>Перед первой правкой выбери «Файл» → «Сохранить как…». Дай копии своё имя, например «Урок-{number:02}.pcraft», и выбери формат PhotoCraft. Дальше нажимай Ctrl+S после каждого шага.</p>
+            <p>Для показа выбери «Файл» → «Экспорт» → «Быстрый экспорт в PNG». В PNG останется одна картинка. Чтобы продолжить работу со слоями, открой .pcraft.</p>
+          </details>
+          <details><summary>Не получается? Что проверить</summary>
+            <p><strong>Нет нужной кнопки.</strong> Нажми «Где найти» в шаге. Значок слева может меняться. Щёлкни по нему правой кнопкой, чтобы увидеть всю группу.</p>
+            <p><strong>Кисть не рисует.</strong> Открой «Окно» → «Слои». Проверь глазок, выбранную строку и непрозрачность кисти. Для рисунка нажми миниатюру изображения, для маски — миниатюру маски.</p>
+            <p><strong>Меняется только часть холста.</strong> Если пунктир больше не нужен, сними выделение (Ctrl+D). Последнее действие можно отменить (Ctrl+Z).</p>
+          </details>
           <details><summary>Посмотреть готовый проект</summary><p>Открой образец отдельно и сравни порядок слоёв со своим.</p>
           <a href="{asset(key+'.pcraft')}" download>↓ {key}.pcraft</a></details>
         </div>
