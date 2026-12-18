@@ -29,7 +29,7 @@
       <div class="lesson-intro"><span class="lesson-label">Урок 09 · PhotoCraft</span>
       <h2>Домик у воды</h2><p>Выбери из панорамы квадрат для открытки. Сравни, что меняют лупа, рука и рамка.</p>
       <div class="chips"><span>Рамка, рука и масштаб</span><span>45 минут</span><span>Шагов · 5</span></div></div>
-      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a><a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
+      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a><a href="#video">Видеоурок</a><a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
       <section id="result" class="model-card photo-result">
         <div class="comparison">
           <div class="versions" role="group" aria-label="Этапы работы"><button type="button" aria-pressed="false" data-src="assets/island.png">Панорама</button><button type="button" aria-pressed="true" data-src="assets/crop.png">Результат</button></div>
@@ -51,6 +51,18 @@
         </div>
       </section>
 
+      <section id="video" class="model-card lesson-video" aria-labelledby="video-title">
+        <h3 id="video-title">Видеоурок · 4:46 · без звука</h3>
+        <video controls playsinline preload="none" poster="assets/crop.png" src="assets/crop-lesson.mp4" aria-label="Домик у воды">
+          <track kind="metadata" srclang="ru" label="Подсказки" src="assets/crop-lesson.vtt">
+        </video>
+        <details class="video-help">
+          <summary>Прочитать подсказку к текущему действию</summary>
+          <p class="video-instruction">Выбери шаг или запусти видео. Подсказки появятся рядом с указателем.</p>
+        </details>
+        <div class="video-chapters" role="group" aria-label="Перейти к шагу в видео" hidden><button type="button" data-time="0"><span>0:00</span> Домик у воды</button><button type="button" data-time="68"><span>1:08</span> Рука</button><button type="button" data-time="112"><span>1:52</span> Квадратная рамка</button><button type="button" data-time="165"><span>2:45</span> Положение рисунка</button><button type="button" data-time="212"><span>3:32</span> Проверка открытки</button></div>
+        <a href="assets/crop-lesson.mp4" download>Скачать видео в MP4</a>
+      </section>
       <div class="photo-guide"><strong>По шагам</strong> Нажми на значок, чтобы увидеть кнопку в PhotoCraft, или на подпись, чтобы перейти к шагу. <a href="tools.html?from=crop">Все инструменты ↗</a></div>
       <nav class="tool-route" aria-label="Перейти к шагу"><span><button type="button" class="locate" data-point="20,756,30" data-tool="zoom" data-label="Масштаб" data-location="Лупа на панели слева или меню «Просмотр»" aria-label="Где найти инструмент «Масштаб»" aria-haspopup="dialog"><img src="assets/tools/zoom.svg" width="36" height="36" alt=""> </button><a href="#step-1">1. Масштаб</a></span><span><button type="button" class="locate" data-point="20,726,30" data-tool="hand" data-label="Рука" data-location="Слева, сразу над лупой" aria-label="Где найти инструмент «Рука»" aria-haspopup="dialog"><img src="assets/tools/hand.svg" width="36" height="36" alt=""> </button><a href="#step-2">2. Рука</a></span><span><button type="button" class="locate" data-point="20,241,30" data-tool="crop" data-label="Рамка" data-location="Пересекающиеся уголки слева" aria-label="Где найти инструмент «Рамка»" aria-haspopup="dialog"><img src="assets/tools/crop.svg" width="36" height="36" alt=""> </button><a href="#step-3">3. Рамка</a></span><span><button type="button" class="locate" data-point="20,241,30" data-tool="crop" data-label="Рамка" data-location="Пересекающиеся уголки слева" aria-label="Где найти инструмент «Рамка»" aria-haspopup="dialog"><img src="assets/tools/crop.svg" width="36" height="36" alt=""> </button><a href="#step-4">4. Рамка</a></span><span><button type="button" class="locate" data-point="57,16,41" data-tool="export" data-label="Экспорт" data-location="Файл → Экспорт" aria-label="Где найти инструмент «Экспорт»" aria-haspopup="dialog"><img src="assets/tools/export.svg" width="36" height="36" alt=""> </button><a href="#step-5">5. Экспорт</a></span></nav>
       
@@ -58,7 +70,7 @@
       <span class="step-number">01</span><div>
       <h3>Рассмотри отражение</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="20,756,30" data-tool="zoom" data-label="Масштаб" data-location="Лупа на панели слева или меню «Просмотр»" aria-label="Где найти инструмент «Масштаб»" aria-haspopup="dialog"><img src="assets/tools/zoom.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Масштаб</strong><small>Лупа на панели слева или меню «Просмотр»</small></span></summary><p>Увеличивает вид на экране. Размер файла не меняется. На 100% оцени резкость и края.</p></details></div>
-      <ol><li>Открой island.png и сохрани рабочую копию. Лупой увеличь красный домик в правой части.</li><li>Найди отражение двери. Пока размер документа остаётся 768 × 512 пикселей.</li></ol>
+      <ol><li>Открой island.png. Выбери «Файл» → «Сохранить как…» и назови рабочую копию домик.pcraft. Исходная панорама пригодится для второй открытки.</li><li>Нажми латинскую Z. Выбери вверху лупу с плюсом. Щёлкни по светлой двери красного домика справа. Щёлкни ещё раз, чтобы рассмотреть отражение.</li><li>Найди перевёрнутую дверь в воде. Масштаб вырос, а в панели «Свойства» справа размер холста остался прежним — 768 × 512 пикселей.</li></ol>
 
       <a class="step-next" href="#step-2">Дальше ↓</a>
       </div>
@@ -67,7 +79,7 @@
       <span class="step-number">02</span><div>
       <h3>Сдвинь вид</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="20,726,30" data-tool="hand" data-label="Рука" data-location="Слева, сразу над лупой" aria-label="Где найти инструмент «Рука»" aria-haspopup="dialog"><img src="assets/tools/hand.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Рука</strong><small>Слева, сразу над лупой</small></span></summary><p>При большом увеличении перетаскивает видимую часть холста. Расположение объектов в документе не меняется.</p></details></div>
-      <ol><li>Возьми ладонь над лупой. Потяни холст, чтобы увидеть и дом, и два дерева.</li><li>Верни весь кадр через «Просмотр». Дом остался на старом месте относительно берега.</li></ol>
+      <ol><li>Нажми латинскую H, чтобы включить «Руку». Зажми левую кнопку мыши на берегу под домом, потяни влево и чуть вверх. Когда дом окажется ближе к центру, отпусти кнопку.</li><li>Выбери «Просмотр» → «По размеру экрана» или нажми Ctrl + 0 (ноль). Снова видна вся панорама. Дом остался на том же месте относительно берега.</li></ol>
 
       <a class="step-next" href="#step-3">Дальше ↓</a>
       </div>
@@ -76,7 +88,7 @@
       <span class="step-number">03</span><div>
       <h3>Выбери формат</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="20,241,30" data-tool="crop" data-label="Рамка" data-location="Пересекающиеся уголки слева" aria-label="Где найти инструмент «Рамка»" aria-haspopup="dialog"><img src="assets/tools/crop.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Рамка</strong><small>Пересекающиеся уголки слева</small></span></summary><p>Потяни за стороны рамки. Внутри останется кадр, снаружи уйдут края. Подтверди клавишей Enter.</p></details></div>
-      <ol><li>Включи «Рамку» и выбери пропорции 1:1. Если сверху два поля пропорций, в оба введи 1. Потяни угол рамки. Стороны квадрата должны оставаться равными.</li><li>Помести внутрь квадрата домик, берег и отражение. Солнце останется за границей.</li></ol><figure><img loading="lazy" src="assets/island.png" alt="Для образца берём правую часть рисунка."><figcaption>Для образца берём правую часть рисунка.</figcaption></figure>
+      <ol><li>На левой панели выбери «Рамку» под группой выделения. Вверху раскрой «Соотношение» и выбери «1 : 1 (Square)». Если квадрат уже выбран, проверь, что в обоих полях стоит 1.</li><li>Наведи указатель точно на левый верхний угол пунктирной рамки. Зажми левую кнопку и потяни по диагонали к центру, чтобы уменьшить квадрат. Отпусти кнопку. Пока не нажимай Enter.</li><li>Если рисунок поворачивается, ты начал снаружи рамки. Нажми «Отмена» под рисунком и попробуй снова, взявшись за сам угол.</li></ol><figure><img loading="lazy" src="assets/island.png" alt="Для образца берём правую часть рисунка."><figcaption>Для образца берём правую часть рисунка.</figcaption></figure>
 
       <a class="step-next" href="#step-4">Дальше ↓</a>
       </div>
@@ -85,7 +97,7 @@
       <span class="step-number">04</span><div>
       <h3>Проверь все края</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="20,241,30" data-tool="crop" data-label="Рамка" data-location="Пересекающиеся уголки слева" aria-label="Где найти инструмент «Рамка»" aria-haspopup="dialog"><img src="assets/tools/crop.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Рамка</strong><small>Пересекающиеся уголки слева</small></span></summary><p>Потяни за стороны рамки. Внутри останется кадр, снаружи уйдут края. Подтверди клавишей Enter.</p></details></div>
-      <ol><li>В примере квадрат 384 × 384 начинается на 384 пикселя правее и 100 пикселей ниже верхнего левого угла. Можно выставить на глаз.</li><li>Не режь крышу и отражение дома. Подтверди Enter. Если не понравилось, Ctrl+Z вернёт исходные границы.</li></ol>
+      <ol><li>Зажми левую кнопку внутри квадрата, подальше от границы. Потяни рисунок влево и немного вниз. Когда дом и его отражение окажутся внутри, отпусти кнопку.</li><li>Проверь, что над крышей и под отражением осталось место. Солнце должно оказаться в затемнённой части. В образце квадрат 384 × 384 пикселя начинается на 384 пикселя правее и 100 ниже верхнего левого угла. Можно подобрать границы на глаз.</li><li>Нажми Enter или «Готово». Только теперь границы рисунка изменятся. Чтобы вернуть панораму сразу после обрезки, нажми Ctrl + Z.</li></ol>
 
       <a class="step-next" href="#step-5">Дальше ↓</a>
       </div>
@@ -94,13 +106,13 @@
       <span class="step-number">05</span><div>
       <h3>Сравни размеры</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="57,16,41" data-tool="export" data-label="Экспорт" data-location="Файл → Экспорт" aria-label="Где найти инструмент «Экспорт»" aria-haspopup="dialog"><img src="assets/tools/export.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Экспорт</strong><small>Файл → Экспорт</small></span></summary><p>PNG подходит для прозрачности, JPEG для фото. Сначала сохрани редактируемый проект. Для копии можно выбрать формат в меню «Файл».</p></details></div>
-      <ol><li>Через «Изображение» открой размер изображения. Ширина равна высоте. Закрой окно без изменений.</li><li>Сохрани копию проекта и PNG. Теперь открытка квадратная даже при открытии вне PhotoCraft.</li></ol>
+      <ol><li>Открой «Изображение» → «Размер изображения…». У квадрата ширина и высота равны. У тебя может получиться другое число пикселей. Нажми «Отмена», чтобы закрыть окно без изменений.</li><li>Нажми Ctrl + S, чтобы сохранить домик.pcraft. Выбери «Файл» → «Экспорт» → «Быстрый экспорт в PNG». Назови открытку домик.png.</li></ol>
 
       <a class="step-next" href="#practice">Дальше ↓</a>
       </div>
     </section>
       <section class="practice-card" id="practice"><span class="eyebrow">Попробуй сам</span><h3>Найди второй сюжет в той же панораме.</h3>
-      <details><summary>Нужна подсказка?</summary><p>Начни с исходника и помести в квадрат солнце и снежный склон.</p></details></section>
+      <details><summary>Нужна подсказка?</summary><p>Снова открой island.png. Выбери рамку 1 : 1 и перетащи рисунок вправо, чтобы внутри остались солнце и снежный склон. Сохрани вторую открытку под именем солнце.png.</p></details></section>
       <section class="model-card workshop-question"><span class="eyebrow">Проверь себя</span>
       <h3>Что изменит границы файла?</h3><div class="workshop-answers"><button type="button" data-feedback="Да, после подтверждения края обрезаются." data-correct="true">Рамка</button><button type="button" data-feedback="Она меняет масштаб просмотра." data-correct="false">Лупа</button></div><p role="status" hidden></p></section>
       <section class="model-card workshop-review" id="review" data-message="Можно показывать работу преподавателю. Он отметит зачёт в профиле.">
