@@ -1,5 +1,5 @@
       <nav class="workshop-jumps" aria-label="В этом уроке">
-        <a href="#result">Модель</a><a href="#build">Построение</a><a href="#practice">Практика</a><a href="#review">Самопроверка</a>
+        <a href="#result">Модель</a>${film_link}<a href="#build">Построение</a><a href="#practice">Практика</a><a href="#review">Самопроверка</a>
       </nav>
       <section id="result" class="model-card">
         <div class="card-heading"><div><span class="eyebrow">Результат</span><h3>Что получится</h3></div>
@@ -30,7 +30,7 @@
         <div class="workshop-answers">$choices</div>
         <p role="status" hidden></p>
       </section>
-      <section id="build" class="model-card">
+      ${film}<section id="build" class="model-card">
         <div class="tool-heading"><h3>Порядок действий</h3><a href="tools/" target="_blank" rel="noopener">Справочник инструментов ↗</a></div>
         $route
       </section>

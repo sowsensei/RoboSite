@@ -139,6 +139,25 @@ def render(template, lesson):
     return render_exercise(template, lesson)
 
 
+def exercise_video(video):
+    duration = video["duration"]
+    times = [t for t, _ in video["chapters"]]
+    if not times or times[0] != 0 or times != sorted(set(times)) or times[-1] >= duration:
+        raise ValueError(f"Invalid chapters for {video['file']}")
+    buttons = "".join(
+        f'<button type="button" data-start="{t}"><b>{t//60}:{t%60:02}</b>{escape(name)}</button>'
+        for t, name in video["chapters"]
+    )
+    return f'''
+      <section id="video" class="model-card intro-film" aria-labelledby="film-title">
+        <h3 id="film-title">Видеоурок · {duration//60}:{duration%60:02} · без звука</h3>
+        <video controls playsinline preload="none" width="1920" height="1080" poster="assets/{escape(video["poster"])}" src="assets/{escape(video["file"])}" aria-labelledby="film-title">
+        </video>
+        <div class="film-chapters" role="group" aria-label="Главы видео">{buttons}</div>
+      </section>
+      <script type="module" src="/js/solidcraft/film.js?v=3"></script>'''
+
+
 def render_exercise(template, lesson):
     quiz = lesson["quiz"]
     answers = quiz["answers"]
@@ -163,6 +182,9 @@ def render_exercise(template, lesson):
     }
     for key in ("intro", "title", "observe", "note"):
         params[key] = escape(lesson[key])
+    video = lesson.get("video")
+    params["film"] = exercise_video(video) if video else ""
+    params["film_link"] = '<a href="#video">Видеоурок</a>' if video else ""
     params["route"] = solidcraft_tools.route(lesson["route"])
     params["review_message"] = escape(
         lesson.get(

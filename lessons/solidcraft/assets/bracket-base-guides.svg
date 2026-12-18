@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 338">
+<title>Полка сверху. Размеры до центра в миллиметрах</title>
+<rect width="100%" height="100%" fill="#f3f7fc"/>
+<path d="M48 87H488V287H48Z" fill="#dae6f3" stroke="#607591" stroke-width="2"/>
+<path d="M48 187H488M368 87V287" stroke="#11786a" stroke-dasharray="10 6" stroke-width="2.5" fill="none"/>
+<path d="M48 287H488" stroke-width="7" stroke="#1b61b1"/>
+<path d="M488 87V287" stroke-width="7" stroke="#cb5c13"/>
+<circle cx="368" cy="187" r="18" stroke="#172843" stroke-width="2" fill="none"/>
+<circle cx="368" cy="187" r="5" fill="#172843"/>
+<path d="M312 187V287M304 187H320M304 287H320M368 135H488M368 127V143M488 127V143" fill="none" stroke="#172843" stroke-width="2.5"/>
+<g text-anchor="middle" fill="#172843" font-family="Segoe UI, sans-serif" font-weight="600" font-size="22"><text x="406" y="60">Свободный торец</text><text x="277" y="245">12,5</text><text x="428" y="121">15</text><text x="98" y="60">К сгибу</text></g></svg>

@@ -9,6 +9,14 @@ for (const button of chapters) {
   });
 }
 
+for (const link of document.querySelectorAll("a[data-film-chapter]")) {
+  const chapter = chapters[Number(link.dataset.filmChapter) - 1];
+  if (chapter) link.addEventListener("click", event => {
+    event.preventDefault();
+    chapter.click();
+  });
+}
+
 function updateChapter() {
   const active = chapters.findLast(button => Number(button.dataset.start) <= film.currentTime);
   for (const button of chapters) {
@@ -18,4 +26,5 @@ function updateChapter() {
 }
 
 film.addEventListener("timeupdate", updateChapter);
+film.addEventListener("seeked", updateChapter);
 updateChapter();
