@@ -29,7 +29,7 @@
       <div class="lesson-intro"><span class="lesson-label">Урок 05 · PhotoCraft</span>
       <h2>Планета с кольцом</h2><p>Преврати три простые детали в эмблему планеты. Управляй положением, поворотом и размерами независимо.</p>
       <div class="chips"><span>Перемещение и поворот</span><span>45 минут</span><span>Шагов · 5</span></div></div>
-      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a><a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
+      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a><a href="#video">Видеоурок</a><a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
       <section id="result" class="model-card photo-result">
         <div class="comparison">
           <div class="versions" role="group" aria-label="Этапы работы"><button type="button" aria-pressed="false" data-src="assets/logo.png">Старт</button><button type="button" aria-pressed="false" data-src="assets/moved.png">Звезда на месте</button><button type="button" aria-pressed="true" data-src="assets/collage.png">Результат</button></div>
@@ -51,6 +51,18 @@
         </div>
       </section>
 
+      <section id="video" class="model-card lesson-video" aria-labelledby="video-title">
+        <h3 id="video-title">Видеоурок · 4:58 · без звука</h3>
+        <video controls playsinline preload="none" poster="assets/collage.png" src="assets/collage-lesson.mp4" aria-label="Планета с кольцом">
+          <track kind="metadata" srclang="ru" label="Подсказки" src="assets/collage-lesson.vtt">
+        </video>
+        <details class="video-help">
+          <summary>Прочитать подсказку к текущему действию</summary>
+          <p class="video-instruction">Выбери шаг или запусти видео. Подсказки появятся рядом с указателем.</p>
+        </details>
+        <div class="video-chapters" role="group" aria-label="Перейти к шагу в видео" hidden><button type="button" data-time="0"><span>0:00</span> Планета с кольцом</button><button type="button" data-time="62"><span>1:02</span> Звезда на орбите</button><button type="button" data-time="101"><span>1:41</span> Размер и поворот</button><button type="button" data-time="158"><span>2:38</span> Кольцо планеты</button><button type="button" data-time="228"><span>3:48</span> Проверка и сохранение</button></div>
+        <a href="assets/collage-lesson.mp4" download>Скачать видео в MP4</a>
+      </section>
       <div class="photo-guide"><strong>По шагам</strong> Нажми на значок, чтобы увидеть кнопку в PhotoCraft, или на подпись, чтобы перейти к шагу. <a href="tools.html?from=collage">Все инструменты ↗</a></div>
       <nav class="tool-route" aria-label="Перейти к шагу"><span><button type="button" class="locate" data-point="2298,540,49" data-tool="layers" data-label="Слои" data-location="Окно → Слои" aria-label="Где найти инструмент «Слои»" aria-haspopup="dialog"><img src="assets/tools/layers.svg" width="36" height="36" alt=""> </button><a href="#step-1">1. Слои</a></span><span><button type="button" class="locate" data-point="20,119,30" data-tool="move" data-label="Перемещение" data-location="Стрелки вверху панели инструментов слева" aria-label="Где найти инструмент «Перемещение»" aria-haspopup="dialog"><img src="assets/tools/move.svg" width="36" height="36" alt=""> </button><a href="#step-2">2. Перемещение</a></span><span><button type="button" class="locate" data-point="139,16,110" data-tool="transform" data-label="Свободное трансформирование" data-location="Редактирование → Свободное трансформирование" aria-label="Где найти инструмент «Свободное трансформирование»" aria-haspopup="dialog"><img src="assets/tools/transform.svg" width="36" height="36" alt=""> </button><a href="#step-3">3. Свободное трансформирование</a></span><span><button type="button" class="locate" data-point="139,16,110" data-tool="transform" data-label="Свободное трансформирование" data-location="Редактирование → Свободное трансформирование" aria-label="Где найти инструмент «Свободное трансформирование»" aria-haspopup="dialog"><img src="assets/tools/transform.svg" width="36" height="36" alt=""> </button><a href="#step-4">4. Свободное трансформирование</a></span><span><button type="button" class="locate" data-point="20,119,30" data-tool="move" data-label="Перемещение" data-location="Стрелки вверху панели инструментов слева" aria-label="Где найти инструмент «Перемещение»" aria-haspopup="dialog"><img src="assets/tools/move.svg" width="36" height="36" alt=""> </button><a href="#step-5">5. Перемещение</a></span></nav>
       
@@ -58,7 +70,7 @@
       <span class="step-number">01</span><div>
       <h3>Разбери заготовку</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="2298,540,49" data-tool="layers" data-label="Слои" data-location="Окно → Слои" aria-label="Где найти инструмент «Слои»" aria-haspopup="dialog"><img src="assets/tools/layers.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Слои</strong><small>Окно → Слои</small></span></summary><p>Щёлкни по строке, чтобы выбрать слой. Выше в списке — ближе к зрителю. Перетащи строку, чтобы изменить порядок.</p></details></div>
-      <ol><li>Открой parts.pcraft и сохрани копию. По очереди выключи и верни «Звезда», «Линия» и «Диск».</li><li>Выбери «Звезда». Пока не перемещай другие элементы.</li></ol>
+      <ol><li>Открой parts.pcraft. Выбери «Файл» → «Сохранить как…» и назови копию planet.pcraft.</li><li>В панели «Слои» выключи глазок у слоя «Звезда» и верни его. Повтори для слоёв «Линия» и «Диск». Какая деталь исчезает каждый раз?</li><li>Включи все глазки. Нажми на название слоя «Звезда», чтобы выделить его.</li></ol>
 
       <a class="step-next" href="#step-2">Дальше ↓</a>
       </div>
@@ -67,7 +79,7 @@
       <span class="step-number">02</span><div>
       <h3>Отправь звезду на орбиту</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="20,119,30" data-tool="move" data-label="Перемещение" data-location="Стрелки вверху панели инструментов слева" aria-label="Где найти инструмент «Перемещение»" aria-haspopup="dialog"><img src="assets/tools/move.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Перемещение</strong><small>Стрелки вверху панели инструментов слева</small></span></summary><p>Сначала выбери нужный слой. Перетаскивай объект по холсту, а не строку в списке.</p></details></div>
-      <ol><li>Возьми крест со стрелками вверху слева. Если включён «Автовыбор», отключи его, чтобы двигался выбранный слой.</li><li>Перетащи звезду с центра диска вверх и вправо. Оставь просвет между деталями.</li></ol>
+      <ol><li>Выбери «Перемещение» — крест со стрелками вверху слева (V). Если на верхней панели стоит галочка «Автовыбор», сними её. Теперь двигаться будет слой, выбранный в списке.</li><li>Зажми левую кнопку мыши в середине звезды и потяни вверх и вправо. Оставь небольшой просвет между звездой и диском. Если сдвинулась другая деталь, нажми Ctrl + Z и снова выбери слой «Звезда».</li></ol>
 
       <a class="step-next" href="#step-3">Дальше ↓</a>
       </div>
@@ -76,7 +88,7 @@
       <span class="step-number">03</span><div>
       <h3>Измени размер</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="139,16,110" data-tool="transform" data-label="Свободное трансформирование" data-location="Редактирование → Свободное трансформирование" aria-label="Где найти инструмент «Свободное трансформирование»" aria-haspopup="dialog"><img src="assets/tools/transform.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Свободное трансформирование</strong><small>Редактирование → Свободное трансформирование</small></span></summary><p>Потяни за угол, чтобы изменить размер. Сохраняй одинаковый процент ширины и высоты, затем нажми Enter.</p></details></div>
-      <ol><li>Выбери «Редактирование» → «Свободное трансформирование» (Ctrl+T). Включи связь ширины и высоты. Введи 70% в одно поле и проверь, что второе тоже показывает 70%. Задай угол 18° и нажми Enter.</li><li>Если звезда вытянулась, отмени и проверь оба процента.</li></ol><figure><img loading="lazy" src="assets/moved.png" alt="Звезда уже рядом с диском. Полоса пока горизонтальна."><figcaption>Звезда уже рядом с диском. Полоса пока горизонтальна.</figcaption></figure>
+      <ol><li>Выбери «Редактирование» → «Свободное трансформирование» (Ctrl + T). Убедись, что рамка появилась вокруг звезды.</li><li>Вверху между шириной (Ш) и высотой (В) найди цепочку. Если она серая, нажми на неё. При включённой связи значок подсвечен синим.</li><li>В поле Ш выдели число и введи 70 без знака процента. Оба поля должны показывать 70 %. Если звезда вытянулась, отключи связь и выставь 70 в обоих полях.</li><li>В поле с круговой стрелкой введи 18. Нажми «Готово» под рамкой. Если ты уже нажал Enter, а рамка осталась, заверши поворот кнопкой «Готово».</li><li>При повторном нажатии Ctrl + T поля снова показывают 100 % и 0°. Это отсчёт от нового размера и положения. Повторно вводить 70 и 18 не нужно.</li></ol><figure><img loading="lazy" src="assets/moved.png" alt="Звезда уже рядом с диском. Полоса пока горизонтальна."><figcaption>Звезда уже рядом с диском. Полоса пока горизонтальна.</figcaption></figure>
 
       <a class="step-next" href="#step-4">Дальше ↓</a>
       </div>
@@ -85,7 +97,7 @@
       <span class="step-number">04</span><div>
       <h3>Сделай кольцо</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="139,16,110" data-tool="transform" data-label="Свободное трансформирование" data-location="Редактирование → Свободное трансформирование" aria-label="Где найти инструмент «Свободное трансформирование»" aria-haspopup="dialog"><img src="assets/tools/transform.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Свободное трансформирование</strong><small>Редактирование → Свободное трансформирование</small></span></summary><p>Потяни за угол, чтобы изменить размер. Сохраняй одинаковый процент ширины и высоты, затем нажми Enter.</p></details></div>
-      <ol><li>Выбери «Линия». Снова открой трансформирование. Теперь отключи связь сторон и поменяй только ширину на 155%.</li><li>Введи угол −25 градусов и подтверди. Полоса должна выходить за обе стороны диска.</li></ol>
+      <ol><li>Выбери слой «Линия» и нажми Ctrl + T. Теперь рамка должна быть вокруг полосы. Если цепочка синяя, нажми на неё, чтобы разомкнуть звенья.</li><li>Введи 155 в поле Ш. Высота должна остаться 100 %. Если оба значения стали 155 %, разомкни цепочку и верни в поле В число 100.</li><li>В поле угла введи −25. Проверь знак минус — правый конец полосы должен подняться. Нажми «Готово». Кольцо проходит через центр диска и выступает с обеих сторон.</li></ol>
 
       <a class="step-next" href="#step-5">Дальше ↓</a>
       </div>
@@ -94,13 +106,13 @@
       <span class="step-number">05</span><div>
       <h3>Проверь композицию</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="20,119,30" data-tool="move" data-label="Перемещение" data-location="Стрелки вверху панели инструментов слева" aria-label="Где найти инструмент «Перемещение»" aria-haspopup="dialog"><img src="assets/tools/move.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Перемещение</strong><small>Стрелки вверху панели инструментов слева</small></span></summary><p>Сначала выбери нужный слой. Перетаскивай объект по холсту, а не строку в списке.</p></details></div>
-      <ol><li>Попробуй сдвинуть диск. Если кольцо перестало проходить через центр, отмени последнее действие.</li><li>Сохрани .pcraft и PNG. Сравни исходный и новый знаки.</li></ol>
+      <ol><li>Выбери слой «Диск» и инструмент «Перемещение». Потяни круг немного вниз. Звезда и кольцо должны остаться на месте. Нажми Ctrl + Z, чтобы вернуть диск в центр кольца.</li><li>Выбери строку Background, чтобы посмотреть на эмблему без синего контура детали. Сравни с исходником.</li><li>Нажми Ctrl + S, чтобы сохранить planet.pcraft со слоями. Выбери «Файл» → «Экспорт» → «Быстрый экспорт в PNG» и назови картинку planet.png.</li></ol>
 
       <a class="step-next" href="#practice">Дальше ↓</a>
       </div>
     </section>
       <section class="practice-card" id="practice"><span class="eyebrow">Попробуй сам</span><h3>Собери вторую эмблему из тех же частей.</h3>
-      <details><summary>Нужна подсказка?</summary><p>Поверни полосу в другую сторону и передвинь звезду.</p></details></section>
+      <details><summary>Нужна подсказка?</summary><p>Сохрани копию под новым именем. Поверни полосу в другую сторону и передвинь звезду.</p></details></section>
       <section class="model-card workshop-question"><span class="eyebrow">Проверь себя</span>
       <h3>Что двигает выбранную деталь?</h3><div class="workshop-answers"><button type="button" data-feedback="Верно. Перемещается слой." data-correct="true">Перемещение</button><button type="button" data-feedback="Рука передвигает вид холста." data-correct="false">Рука</button></div><p role="status" hidden></p></section>
       <section class="model-card workshop-review" id="review" data-message="Можно показывать работу преподавателю. Он отметит зачёт в профиле.">
