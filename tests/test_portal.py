@@ -332,7 +332,8 @@ class PortalTest(unittest.TestCase):
                             ('/lessons/photocraft/assets/palette-lesson.mp4', 403),
                             ('/lessons/photocraft/assets/light-lesson.mp4', 403),
                             ('/lessons/photocraft/assets/mask-lesson.mp4', 403),
-                            ('/lessons/photocraft/assets/collage-lesson.mp4', 403)]:
+                            ('/lessons/photocraft/assets/collage-lesson.mp4', 403),
+                            ('/lessons/photocraft/assets/selection-lesson.mp4', 403)]:
             with self.assertRaises(urllib.error.HTTPError) as error:
                 self.get(url)
             self.assertEqual(error.exception.code, status)
@@ -359,7 +360,7 @@ class PortalTest(unittest.TestCase):
                 if item['page'] == 'index.html':
                     self.assertIn('src="assets/robby-lesson.mp4"', html)
                     self.assertEqual(html.count('data-time="'), 7)
-                elif item['page'] in ('palette.html', 'light.html', 'mask.html', 'collage.html'):
+                elif item['page'] in ('palette.html', 'light.html', 'mask.html', 'collage.html', 'selection.html'):
                     name = Path(item['page']).stem
                     self.assertIn(f'src="assets/{name}-lesson.mp4"', html)
                     self.assertIn(f'src="assets/{name}-lesson.vtt"', html)
