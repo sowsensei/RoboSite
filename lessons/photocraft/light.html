@@ -29,7 +29,7 @@
       <div class="lesson-intro"><span class="lesson-label">Урок 03 · PhotoCraft</span>
       <h2>Озеро в сумерках</h2><p>Преврати дневное озеро в сумеречное. Разберись, какой ползунок меняет оттенок, какой приглушает цвет и какой делает тени заметнее.</p>
       <div class="chips"><span>Тон, яркость и контраст</span><span>45 минут</span><span>Шагов · 5</span></div></div>
-      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a><a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
+      <nav class="workshop-jumps" aria-label="В этом уроке"><a href="#result">Образец</a><a href="#files">Файлы</a><a href="#video">Видеоурок</a><a href="#step-1">Шаги</a><a href="#review">Самопроверка</a></nav>
       <section id="result" class="model-card photo-result">
         <div class="comparison">
           <div class="versions" role="group" aria-label="Этапы работы"><button type="button" aria-pressed="false" data-src="assets/island.png">День</button><button type="button" aria-pressed="false" data-src="assets/evening.png">Изменён тон</button><button type="button" aria-pressed="true" data-src="assets/light.png">Результат</button></div>
@@ -51,6 +51,18 @@
         </div>
       </section>
 
+      <section id="video" class="model-card lesson-video" aria-labelledby="video-title">
+        <h3 id="video-title">Видеоурок · 4:55 · без звука</h3>
+        <video controls playsinline preload="none" poster="assets/light.png" src="assets/light-lesson.mp4" aria-label="Озеро в сумерках">
+          <track kind="metadata" srclang="ru" label="Подсказки" src="assets/light-lesson.vtt">
+        </video>
+        <details class="video-help">
+          <summary>Прочитать подсказку к текущему действию</summary>
+          <p class="video-instruction">Выбери шаг или запусти видео. Подсказки появятся рядом с указателем.</p>
+        </details>
+        <div class="video-chapters" role="group" aria-label="Перейти к шагу в видео" hidden><button type="button" data-time="0"><span>0:00</span> Озеро в сумерках</button><button type="button" data-time="43"><span>0:43</span> Цветовой тон</button><button type="button" data-time="122"><span>2:02</span> Насыщенность и яркость</button><button type="button" data-time="161"><span>2:41</span> Яркость и контраст</button><button type="button" data-time="213"><span>3:33</span> До и после</button></div>
+        <a href="assets/light-lesson.mp4" download>Скачать видео в MP4</a>
+      </section>
       <div class="photo-guide"><strong>По шагам</strong> Нажми на значок, чтобы увидеть кнопку в PhotoCraft, или на подпись, чтобы перейти к шагу. <a href="tools.html?from=light">Все инструменты ↗</a></div>
       <nav class="tool-route" aria-label="Перейти к шагу"><span><button type="button" class="locate" data-point="57,16,41" data-tool="open" data-label="Открыть" data-location="Файл → Открыть…" aria-label="Где найти инструмент «Открыть»" aria-haspopup="dialog"><img src="assets/tools/open.svg" width="36" height="36" alt=""> </button><a href="#step-1">1. Открыть</a></span><span><button type="button" class="locate" data-point="313,16,40" data-tool="hue" data-label="Цветовой тон и насыщенность" data-location="Слой → Новый корректирующий слой" aria-label="Где найти инструмент «Цветовой тон и насыщенность»" aria-haspopup="dialog"><img src="assets/tools/hue.svg" width="36" height="36" alt=""> </button><a href="#step-2">2. Цветовой тон и насыщенность</a></span><span><button type="button" class="locate" data-point="313,16,40" data-tool="hue" data-label="Цветовой тон и насыщенность" data-location="Слой → Новый корректирующий слой" aria-label="Где найти инструмент «Цветовой тон и насыщенность»" aria-haspopup="dialog"><img src="assets/tools/hue.svg" width="36" height="36" alt=""> </button><a href="#step-3">3. Цветовой тон и насыщенность</a></span><span><button type="button" class="locate" data-point="313,16,40" data-tool="light" data-label="Яркость и контрастность" data-location="Слой → Новый корректирующий слой" aria-label="Где найти инструмент «Яркость и контрастность»" aria-haspopup="dialog"><img src="assets/tools/light.svg" width="36" height="36" alt=""> </button><a href="#step-4">4. Яркость и контрастность</a></span><span><button type="button" class="locate" data-point="2292,678,27" data-tool="eye" data-label="Видимость" data-location="Слева от миниатюры слоя" aria-label="Где найти инструмент «Видимость»" aria-haspopup="dialog"><img src="assets/tools/eye.svg" width="36" height="36" alt=""> </button><a href="#step-5">5. Видимость</a></span></nav>
       
@@ -58,7 +70,7 @@
       <span class="step-number">01</span><div>
       <h3>Выбери ориентиры</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="57,16,41" data-tool="open" data-label="Открыть" data-location="Файл → Открыть…" aria-label="Где найти инструмент «Открыть»" aria-haspopup="dialog"><img src="assets/tools/open.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Открыть</strong><small>Файл → Открыть…</small></span></summary><p>Открывает документ в своей вкладке. Для следующего слоя в том же документе используй «Поместить».</p></details></div>
-      <ol><li>Открой island.png и сохрани рабочую копию в формате PhotoCraft. Найди красный дом, снежные шапки и солнце.</li><li>Запомни их цвета. После каждой правки смотри, что случилось с этими тремя деталями.</li></ol>
+      <ol><li>Открой island.png. Выбери «Файл» → «Сохранить как…» и назови проект lake.pcraft. Найди красный дом, снежные шапки и солнце.</li><li>Запомни их цвета. После каждой правки смотри, что случилось с этими тремя деталями.</li></ol>
 
       <a class="step-next" href="#step-2">Дальше ↓</a>
       </div>
@@ -67,7 +79,7 @@
       <span class="step-number">02</span><div>
       <h3>Измени время суток</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="313,16,40" data-tool="hue" data-label="Цветовой тон и насыщенность" data-location="Слой → Новый корректирующий слой" aria-label="Где найти инструмент «Цветовой тон и насыщенность»" aria-haspopup="dialog"><img src="assets/tools/hue.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Цветовой тон и насыщенность</strong><small>Слой → Новый корректирующий слой</small></span></summary><p>Тон меняет оттенок, насыщенность — интенсивность цветов. Слой действует на видимое изображение под ним.</p></details></div>
-      <ol><li>Выбери «Слой» → «Новый корректирующий слой» → «Цветовой тон/Насыщенность». Назови слой «Сумерки». Над исходником появится вторая строка. Если её нет, отмени правку и проверь, из какого меню начал.</li><li>В свойствах сдвинь цветовой тон к −55. Подвигай в обе стороны и посмотри, как меняются небо и вода.</li></ol>
+      <ol><li>Выбери «Слой» → «Новый корректирующий слой» → «Цветовой тон/Насыщенность…». Над Background появится вторая строка. Если её нет, отмени правку и проверь, из какого меню начал.</li><li>Выдели новую строку. Выбери «Слой» → «Переименовать слой…», введи «Сумерки» и нажми Enter.</li><li>В «Свойствах» должны быть видны три ползунка. Если виден только один, потяни вниз границу над вкладкой «Слои».</li><li>Сдвинь «Цветовой тон» вправо. Как изменились небо и вода? Теперь щёлкни по числу справа, выдели его, введи −55 и нажми Enter. Небо станет розовым, а вода — зелёной.</li></ol>
 
       <a class="step-next" href="#step-3">Дальше ↓</a>
       </div>
@@ -76,7 +88,7 @@
       <span class="step-number">03</span><div>
       <h3>Убери лишнюю яркость красок</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="313,16,40" data-tool="hue" data-label="Цветовой тон и насыщенность" data-location="Слой → Новый корректирующий слой" aria-label="Где найти инструмент «Цветовой тон и насыщенность»" aria-haspopup="dialog"><img src="assets/tools/hue.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Цветовой тон и насыщенность</strong><small>Слой → Новый корректирующий слой</small></span></summary><p>Тон меняет оттенок, насыщенность — интенсивность цветов. Слой действует на видимое изображение под ним.</p></details></div>
-      <ol><li>Поставь насыщенность −100, затем верни к −16. В чёрно-белом варианте остаются только различия по светлоте.</li><li>Поставь светлоту −15. Если дом пропал на фоне леса, немного осветли кадр.</li></ol><figure><img loading="lazy" src="assets/evening.png" alt="Первый этап. Проверь оттенки неба и воды."><figcaption>Первый этап. Проверь оттенки неба и воды.</figcaption></figure>
+      <ol><li>Поставь насыщенность −100, затем верни к −16. В чёрно-белом варианте остаются только различия по светлоте.</li><li>В том же слое поставь «Яркость» −15. Это третий ползунок. Если дом пропал на фоне леса, немного увеличь значение.</li></ol><figure><img loading="lazy" src="assets/evening.png" alt="Первый этап. Проверь оттенки неба и воды."><figcaption>Первый этап. Проверь оттенки неба и воды.</figcaption></figure>
 
       <a class="step-next" href="#step-4">Дальше ↓</a>
       </div>
@@ -85,7 +97,7 @@
       <span class="step-number">04</span><div>
       <h3>Сделай горы выразительнее</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="313,16,40" data-tool="light" data-label="Яркость и контрастность" data-location="Слой → Новый корректирующий слой" aria-label="Где найти инструмент «Яркость и контрастность»" aria-haspopup="dialog"><img src="assets/tools/light.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Яркость и контрастность</strong><small>Слой → Новый корректирующий слой</small></span></summary><p>Яркость осветляет или затемняет снимок. Контраст усиливает или смягчает разницу между светом и тенью.</p></details></div>
-      <ol><li>Над «Сумерками» создай корректирующий слой яркости и контраста. Введи яркость +12 и контраст +28.</li><li>Сравни снежные шапки с тёмными склонами. Если пропала граница двух хребтов, уменьши контраст.</li></ol>
+      <ol><li>Выдели «Сумерки». Выбери «Слой» → «Новый корректирующий слой» → «Яркость/Контраст…». Проверь, что над «Сумерками» появился ещё один слой.</li><li>У нового слоя своя «Яркость». Введи 12 и нажми Enter. Затем поставь «Контраст» 28. В «Сумерках» оставь прежнее значение −15.</li><li>Сравни снежные шапки с тёмными склонами. Если пропала граница двух хребтов, уменьши контраст.</li></ol>
 
       <a class="step-next" href="#step-5">Дальше ↓</a>
       </div>
@@ -94,7 +106,7 @@
       <span class="step-number">05</span><div>
       <h3>Покажи до и после</h3>
       <div class="tool-entry"><button type="button" class="locate" data-point="2292,678,27" data-tool="eye" data-label="Видимость" data-location="Слева от миниатюры слоя" aria-label="Где найти инструмент «Видимость»" aria-haspopup="dialog"><img src="assets/tools/eye.svg" width="36" height="36" alt=""><span>Где найти</span></button><details><summary><span><strong>Видимость</strong><small>Слева от миниатюры слоя</small></span></summary><p>Глаз показывает слой. Щёлкни по нему, чтобы скрыть слой, и по пустому месту, чтобы вернуть.</p></details></div>
-      <ol><li>Выключи верхние два слоя. Верни сначала «Сумерки», затем контраст. Сам рисунок должен остаться без изменений.</li><li>Сохрани .pcraft и сделай PNG с включёнными правками.</li></ol>
+      <ol><li>Если не видно всех трёх слоёв, потяни границу над вкладкой «Слои» вверх. Выключи глазки у двух верхних слоёв. Должен вернуться дневной пейзаж.</li><li>Включи сначала «Сумерки», затем яркость и контраст. Посмотри, как изменились снег и тёмные склоны.</li><li>Оставь оба слоя включёнными. Нажми Ctrl + S, чтобы сохранить проект со слоями. Выбери «Файл» → «Экспорт» → «Быстрый экспорт в PNG» и назови картинку lake.png.</li></ol>
 
       <a class="step-next" href="#practice">Дальше ↓</a>
       </div>
