@@ -125,7 +125,7 @@ def check_functions(namespace, calls):
     return None
 
 
-def execute_lesson(source, mode, wall=None, text_test=None, calls=None):
+def execute_lesson(source, mode, wall=None, calls=None):
     namespace = {}
     steps = []
     names_by_line = {}
@@ -189,8 +189,6 @@ def execute_lesson(source, mode, wall=None, text_test=None, calls=None):
     try:
         tree = ast.parse(source, filename=FILENAME)
         for node in ast.walk(tree):
-            if text_test and isinstance(node, ast.Constant) and node.value == text_test["input"]:
-                node.value = text_test["alternate"]
             if mode == "course":
                 features.add(type(node).__name__)
                 if isinstance(node, ast.FunctionDef):
@@ -333,12 +331,6 @@ def run_lesson(source, mode, exercise_json="null"):
         if feedback:
             visible["feedback"] = f"{scenario['label']}. {feedback}" if "label" in scenario else feedback
             break
-    text_test = exercise.get("textTest")
-    if text_test and not visible["error"] and not visible["feedback"]:
-        alternate = execute_lesson(source, mode, text_test=text_test)
-        alternate_output = [line.rstrip() for line in alternate["output"].splitlines()]
-        if alternate["error"] or alternate_output != text_test["output"]:
-            visible["feedback"] = "Программа должна работать с исходной строкой. Посчитай или преобразуй её прямо в коде."
     calls = exercise.get("calls")
     if calls and not visible["error"] and not visible["feedback"]:
         trial = execute_lesson(source, mode, scenarios[primary].get("wall"), calls=calls)

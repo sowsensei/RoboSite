@@ -1,5 +1,5 @@
-import { basicLessons as foundationLessons } from "./basics-data.js?v=11";
-import { practiceLessons, functionLessons, controlLessons, sandboxLesson } from "./practice-data.js";
+import { basicLessons as foundationLessons } from "./basics-data.js?v=13";
+import { practiceLessons, functionLessons, controlLessons, sandboxLesson } from "./practice-data.js?v=2";
 export { sandboxLesson };
 export const stages = [
   {

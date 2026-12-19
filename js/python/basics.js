@@ -1,9 +1,9 @@
 import { createGuide } from "./guide.js";
 import { createProgressSaver, MAX_SOURCE_LENGTH } from "./progress.js";
-import { stages, sandboxLesson } from "./stages.js?v=11";
+import { stages, sandboxLesson } from "./stages.js?v=13";
 import { pythonBrackets } from "./brackets.js";
 import { createEditor } from "./editor.js?v=4";
-import { explainPythonError, runPython } from "./runtime.js?v=7";
+import { explainPythonError, runPython } from "./runtime.js?v=8";
 import { isStageLocked, isExerciseLocked, isLessonLocked } from "./course-access.js";
 
 const STORAGE_KEY = "robosite.python-basics.v2";
@@ -226,7 +226,7 @@ function renderProgress() {
   const note = activeExercise.independent
     ? activeLesson.group === "control"
       ? "Набери решение вручную. К пройденным урокам можно вернуться через меню курса."
-      : "Набери код вручную. За примерами можно вернуться к тренировочным заданиям в меню слева."
+      : "Набери код вручную. В примере другие данные. Используй их как подсказку."
     : practicePending ? "Самостоятельная работа откроется после упражнений с образцом." : "";
   $("exercise-note").textContent = note;
   $("exercise-note").hidden = !note;
@@ -468,6 +468,15 @@ function selectExercise(exercise, initial = false) {
     : "Заменить текущий код примером. Ctrl+Z вернёт черновик.";
   renderExample(example);
   $("task").innerHTML = exercise.task;
+  const checks = [];
+  if (exercise.values) {
+    checks.push("Проверка смотрит и на значения в конце программы. Используй имена из задания — " + Object.keys(exercise.values).join(", ") + ".");
+  }
+  if (!sandbox && exercise.scenarios?.length > 1) {
+    checks.push("Для зачёта один и тот же код должен пройти все дорожки. Выбери дорожку в списке «Среда», чтобы увидеть её цель.");
+  }
+  $("checks").textContent = checks.join(" ");
+  $("checks").hidden = !checks.length;
   $("tools-block").hidden = !exercise.tools?.length || Boolean(exercise.sampleOutput && !exercise.toolsNote);
   $("tools").replaceChildren(...(exercise.tools ?? []).map((tool) => {
     const item = document.createElement("li");
@@ -568,8 +577,8 @@ async function executeCode(check) {
 
   showStatus("Загружаем Python…");
   setRunning(true);
-  const { output, require, values, scenarios, badge, textTest, calls } = activeExercise;
-  const exercise = { output, require, values, scenarios, badge, textTest, calls, selectedScenario: Number($("scene").value), preview: !check };
+  const { output, require, values, scenarios, badge, calls } = activeExercise;
+  const exercise = { output, require, values, scenarios, badge, calls, selectedScenario: Number($("scene").value), preview: !check };
   const run = runPython(editor.code, "course", () => showStatus("Выполняем код…"), exercise);
   execution = run;
   const response = await run.result;

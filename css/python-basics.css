@@ -378,6 +378,7 @@
 .basics-task h4, .basics-goal h4 { margin: 0 0 5px; color: inherit; font: 800 .95rem 'Nunito', sans-serif; }
 .basics-task { min-width: 0; margin-bottom: 12px; }
 .basics-task p { margin: 0 0 10px; }
+.basics-task p code { white-space: pre-wrap; }
 .basics-task .basics-tools-note { margin: 6px 0 0; font-size: .89rem; }
 .basics-indent-guide {
   margin-bottom: 12px;
