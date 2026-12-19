@@ -12,7 +12,7 @@ import sys
 import time
 from http import cookies
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 
 from auth import admin_hash, digest, login
 from catalog import load
@@ -109,7 +109,8 @@ class Handler(BaseHTTPRequestHandler):
         import posixpath
         from urllib.parse import unquote
 
-        path = unquote(urlsplit(self.path).path)
+        request = urlsplit(self.path)
+        path = unquote(request.path)
         if "\\" in path or "\x00" in path:
             return self.send_error(404)
         trailing = path.endswith("/")
@@ -245,9 +246,16 @@ class Handler(BaseHTTPRequestHandler):
                 any(path == prefix.rstrip("/") or path.startswith(prefix) for prefix in PROTECTED)
                 and not session
             ):
-                if path.endswith((".html", "/")):
+                course_root = path.startswith("/lessons/") and path + "/" in PROTECTED
+                if path.endswith((".html", "/")) or course_root:
+                    login = "/login.html"
+                    if path.startswith("/lessons/"):
+                        target = quote(path) + ("/" if course_root else "")
+                        if request.query:
+                            target += "?" + request.query
+                        login += "?" + urlencode({"next": target})
                     self.send_response(303)
-                    self.send_header("Location", "/login.html")
+                    self.send_header("Location", login)
                     self.send_header("Cache-Control", "no-store")
                     self.end_headers()
                     return

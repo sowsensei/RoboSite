@@ -10,6 +10,7 @@ import tempfile
 import time
 import unittest
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -140,12 +141,24 @@ class PortalTest(unittest.TestCase):
         self.assertEqual(latest()['course'], 'python')
         self.assertEqual(latest()['kind'], 'teacher')
 
+    def assert_lesson_login(self, path, expected):
+        with self.client.open(self.base + path) as response:
+            login = urllib.parse.urlsplit(response.url)
+            self.assertEqual(login.path, '/login.html')
+            self.assertEqual(urllib.parse.parse_qs(login.query), {'next': [expected]})
+
+    def test_lesson_login_destination(self):
+        for path in ['/lessons/python/', '/lessons/scratch/lesson-1.html',
+                     '/lessons/python/index.html?mode=a%26b&tab=1']:
+            with self.subTest(path=path):
+                self.assert_lesson_login(path, path)
+        self.assert_lesson_login('/lessons/python', '/lessons/python/')
+        self.assert_lesson_login('/lessons/python/../python/index.html', '/lessons/python/index.html')
+
     def test_isolation_expiry_and_access(self):
-        with self.client.open(self.base + '/lessons/python/') as response: self.assertTrue(response.url.endswith('/login.html'))
         for path in ['/content/scratch/theory/scratch-art.pdf', '/js/python/basics-data.js']:
             with self.assertRaises(urllib.error.HTTPError) as error: self.client.open(self.base + path)
             self.assertEqual(error.exception.code, 403)
-        with self.client.open(self.base + '/lessons/python/../python/index.html') as response: self.assertTrue(response.url.endswith('/login.html'))
         admin = self.login(self.admin_code, True)
         a = self.post('/api/admin/create', {'first':'Тест', 'last':'Первый', 'birth':'2016-01-01'}, admin['csrf'])
         b = self.post('/api/admin/create', {'first':'Тест', 'last':'Второй', 'birth':'2017-01-01'}, admin['csrf'])
@@ -462,8 +475,7 @@ class PortalTest(unittest.TestCase):
 
     def test_printing_resources(self):
         pdf = '/content/3d-print/theory/fdm-printing-mastery.pdf'
-        with self.client.open(self.base + '/lessons/printing/') as response:
-            self.assertTrue(response.url.endswith('/login.html'))
+        self.assert_lesson_login('/lessons/printing/', '/lessons/printing/')
         with self.assertRaises(urllib.error.HTTPError) as error:
             self.client.open(self.base + pdf)
         self.assertEqual(error.exception.code, 403)

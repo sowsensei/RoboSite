@@ -1,6 +1,23 @@
 import { portal, $, status } from "./portal/ui.js";
 import { initAdmin } from "./portal/admin.js?v=7";
 import { initProfile } from "./portal/profile.js?v=7";
+
+function lessonDestination() {
+  const next = new URLSearchParams(location.search).get("next");
+  if (!next?.startsWith("/lessons/")) return null;
+  const url = new URL(next, location.origin);
+  if (url.origin !== location.origin || !url.pathname.startsWith("/lessons/")) return null;
+  if (!url.pathname.endsWith("/") && !url.pathname.endsWith(".html")) return null;
+  // The browser carries the original fragment through the login redirect.
+  if (location.hash) url.hash = location.hash;
+  return url.href;
+}
+
+const teacherLink = $("teacher-login");
+if (teacherLink && lessonDestination()) {
+  teacherLink.href = "/admin.html" + location.search + location.hash;
+}
+
 function login(form, admin) {
   const code = $(admin ? "admin-code" : "student-access-code");
   if (!admin) {
@@ -15,7 +32,7 @@ function login(form, admin) {
       await portal.session();
       await portal.post("/api/login", { code: code.value, admin: admin });
       if (!admin) form.reset();
-      location.href = admin ? "/admin.html" : "/profile.html";
+      location.replace(lessonDestination() ?? (admin ? "/admin.html" : "/profile.html"));
     } catch (error) {
       status(form, error.message);
     }
