@@ -11,43 +11,61 @@
   "reference": "<figure><img src=\"assets/previews/kit-stop-final.webp\" alt=\"Разрезной стопор. Проверь, что осталась одна связная деталь.\" width=\"1280\" height=\"515\" data-full-src=\"assets/kit-stop-final.jpg\"><figcaption>Разрезной стопор. Проверь, что осталась одна связная деталь.</figcaption></figure>",
   "application": "<div><h3>Почему колесо останется на оси?</h3><p>Внутри канавки диаметр 4,8 мм. Отверстие стопора чуть больше, а бортик Ø 6 мм шире отверстия. Целый бортик мешает стопору сдвинуться к торцу. Наружный край стопора перекрывает отверстие колеса Ø 6,6 мм.</p></div><figure><img src=\"assets/previews/kit-stop1.webp\" alt=\"Крупный план. Стопор сидит между колесом и концом оси.\" width=\"1280\" height=\"515\" loading=\"lazy\"><figcaption>Крупный план. Стопор сидит между колесом и концом оси.</figcaption></figure>",
   "route": {
-    "intro": "Нажми на снимок, чтобы увеличить его. Панели настроек показаны при редактировании операций.",
+    "intro": "Сделай кольцо, разметь центр входа вспомогательной линией и вырежи участок обода. Проверь размеры до печати.",
     "tools": [
       "new",
       "circle",
-      "dimension",
+      "finish",
       "extrude",
+      "construction",
+      "line",
       "rectangle",
       "cut",
       "measure",
       "save"
     ]
   },
-  "before": "<h3>Перед началом</h3><p>Возьми размеры из <a href=\"axle.html\">урока об оси</a>. Канавка шириной 2,4 мм оставит стопору толщиной 2 мм суммарный запас 0,4 мм вдоль оси.</p>",
+  "before": "<h3>Перед началом</h3><p>Создай отдельный документ в миллиметрах. Открой размеры из <a href=\"axle.html\">урока об оси</a>. Нам понадобятся диаметр канавки 4,8 мм и её ширина 2,4 мм. В эскизе включи «Привязку» и «Размеры». В полях на снимках дробная часть отделена точкой.</p>",
   "steps": [
     {
-      "title": "Нарисуй два круга",
-      "html": "<p>В новом документе «Стопор» начни [[tool:new]] на XY. Выбери [[tool:circle]]. Оба центра привяжи к началу координат. Через [[tool:dimension]] задай внешней окружности Ø 12 мм и внутренней Ø 5,2 мм.</p><figure><img src=\"assets/previews/kit-rings.webp\" alt=\"Две концентрические окружности. Внутренний круг останется пустым.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-rings.jpg\"><figcaption>Две концентрические окружности. Внутренний круг останется пустым.</figcaption></figure>"
+      "title": "Построй две окружности из одной точки",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"1\">Глава «Стопор для оси» · 0:00</a></p><p>Выбери [[tool:new]] и плоскость <b>XY</b>. Включи [[tool:circle]]. В панели справа выбери первую кнопку для построения из центра.</p><figure><img src=\"assets/retainer-step-plane.webp\" data-full-src=\"assets/retainer-step-plane.webp\" alt=\"Выбери XY в дереве слева.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Выбери XY в дереве слева.</figcaption></figure><figure><img src=\"assets/retainer-step-circle.webp\" data-full-src=\"assets/retainer-step-circle.webp\" alt=\"Первый режим окружности задаёт центр и диаметр.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Первый режим окружности задаёт центр и диаметр.</figcaption></figure><p>Щёлкни в начале координат O, введи <b>12</b> и нажми Enter. Приблизь окружность колёсиком. Инструмент остаётся активным.</p><figure><img src=\"assets/retainer-step-twelve.webp\" data-full-src=\"assets/retainer-step-twelve.webp\" alt=\"Задай внешний диаметр 12 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Задай внешний диаметр 12 мм.</figcaption></figure><p>Снова щёлкни точно в O. Введи <b>5.2</b>, нажми Enter и Esc. Обе окружности должны иметь один центр. Нажми [[tool:finish]].</p><figure><img src=\"assets/retainer-step-hole.webp\" data-full-src=\"assets/retainer-step-hole.webp\" alt=\"Зелёный контур показывает будущее отверстие.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Зелёный контур показывает будущее отверстие.</figcaption></figure><figure><img src=\"assets/retainer-step-both.webp\" data-full-src=\"assets/retainer-step-both.webp\" alt=\"Обе размерные линии начинаются в одной точке.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Обе размерные линии начинаются в одной точке.</figcaption></figure>"
     },
     {
-      "title": "Сделай шайбу",
-      "html": "<p>Нажми [[tool:finish]]. Щёлкни между окружностями. В [[tool:extrude]] укажи 2 мм вверх по Z и «Новое тело». Подтверди.</p><figure><img src=\"assets/previews/kit-ring-up.webp\" alt=\"Жёлтым показан только материал кольца.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-ring-up.jpg\"><figcaption>Жёлтым показан только материал кольца.</figcaption></figure><figure><img src=\"assets/previews/kit-washer.webp\" alt=\"Толщина кольца меньше ширины канавки.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-washer.jpg\"><figcaption>Толщина кольца меньше ширины канавки.</figcaption></figure>"
+      "title": "Выдави кольцо толщиной 2 мм",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"2\">Глава «Кольцо толщиной 2 мм» · 1:05</a></p><p>Щёлкни между окружностями. Внутренний круг должен остаться пустым. Нажми [[tool:extrude]].</p><figure><img src=\"assets/retainer-step-band.webp\" data-full-src=\"assets/retainer-step-band.webp\" alt=\"Синим выделен только обод.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Синим выделен только обод.</figcaption></figure><p>В поле «Расстояние» нажми Ctrl + A, введи <b>2</b> и нажми Tab. Оставь направление вверх и операцию «Новое тело». Нажми «Готово», затем домик над кубом вида.</p><figure><img src=\"assets/retainer-step-two.webp\" data-full-src=\"assets/retainer-step-two.webp\" alt=\"Жёлтым показан материал будущего кольца.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Жёлтым показан материал будущего кольца.</figcaption></figure><figure><img src=\"assets/retainer-step-iso.webp\" data-full-src=\"assets/retainer-step-iso.webp\" alt=\"У кольца есть сквозное отверстие. Канавка на 0,4 мм шире кольца.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>У кольца есть сквозное отверстие. Канавка на 0,4 мм шире кольца.</figcaption></figure>"
     },
     {
-      "title": "Начни разрез на верхней грани",
-      "html": "<p>Выдели верхнее кольцо и нажми [[tool:new]]. Включи вид сверху. Выбери [[tool:rectangle|Прямоугольник из центра]]. Поставь центр на горизонтальной оси в 4 мм справа от начала координат.</p><figure><img src=\"assets/previews/kit-washer-face.webp\" alt=\"Для эскиза выбрана плоская грань шайбы.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-washer-face.jpg\"><figcaption>Для эскиза выбрана плоская грань шайбы.</figcaption></figure>"
+      "title": "Найди центр будущего входа",
+      "html": "<p>Выбери плоскую верхнюю грань и нажми [[tool:new]]. Если вид не повернулся сверху, нажми Z. Отдали кольцо колёсиком до тех пор, пока весь обод не поместится в окне.</p><figure><img src=\"assets/retainer-step-face.webp\" data-full-src=\"assets/retainer-step-face.webp\" alt=\"Выдели верхнюю грань, затем начни эскиз.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Выдели верхнюю грань, затем начни эскиз.</figcaption></figure><p>Вход пройдёт от центра кольца до точки на 2 мм дальше наружного края. Общая длина прямоугольника равна 6 + 2 = <b>8 мм</b>. Его центр находится на половине этого расстояния, в 4 мм справа от O.</p><p>Включи [[tool:construction]], выбери [[tool:line]] и щёлкни в O. Набери <b>4 → Tab → 0 → Enter</b>. Угол 0° направит отрезок вправо вдоль X. Дважды нажми Esc.</p><figure><img src=\"assets/retainer-step-aux.webp\" data-full-src=\"assets/retainer-step-aux.webp\" alt=\"Вспомогательный режим включён в правой панели.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Вспомогательный режим включён в правой панели.</figcaption></figure><figure><img src=\"assets/retainer-step-length.webp\" data-full-src=\"assets/retainer-step-length.webp\" alt=\"Первое поле задаёт длину 4 мм, второе задаёт угол 0°.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Первое поле задаёт длину 4 мм, второе задаёт угол 0°.</figcaption></figure><figure><img src=\"assets/retainer-step-ref.webp\" data-full-src=\"assets/retainer-step-ref.webp\" alt=\"Правый конец пунктирной линии задаёт центр входа. Отключи вспомогательный режим.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Правый конец пунктирной линии задаёт центр входа. Отключи вспомогательный режим.</figcaption></figure>"
     },
     {
-      "title": "Задай ширину входа",
-      "html": "<p>Задай размер прямоугольника 8 мм вдоль X и 4,2 мм вдоль Y. Его левая сторона проходит через начало координат, правая выходит за обод на 2 мм. Заверши эскиз.</p><figure><img src=\"assets/previews/kit-gap.webp\" alt=\"От середины входа до каждой длинной стороны 2,1 мм.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-gap.jpg\"><figcaption>От середины входа до каждой длинной стороны 2,1 мм.</figcaption></figure>"
+      "title": "Построй прямоугольник из центра",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"3\">Глава «Вход шириной 4,2 мм» · 2:27</a></p><p>Нажми [[tool:rectangle]], затем третью кнопку в панели справа. Привяжи центр прямоугольника к <b>правому концу</b> вспомогательной линии.</p><figure><img src=\"assets/retainer-step-center.webp\" data-full-src=\"assets/retainer-step-center.webp\" alt=\"Режим «Из центра». Нужная точка лежит на материале кольца.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Режим «Из центра». Нужная точка лежит на материале кольца.</figcaption></figure><p>Введи <b>8 → Tab → 4.2 → Enter</b> и нажми Esc. Вдоль X получится 8 мм, вдоль Y по 2,1 мм вверх и вниз от линии.</p><figure><img src=\"assets/retainer-step-width.webp\" data-full-src=\"assets/retainer-step-width.webp\" alt=\"Ввод длины вдоль X.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Ввод длины вдоль X.</figcaption></figure><figure><img src=\"assets/retainer-step-height.webp\" data-full-src=\"assets/retainer-step-height.webp\" alt=\"Ширина входа 4,2 мм вводится во второе поле.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Ширина входа 4,2 мм вводится во второе поле.</figcaption></figure><p>Проверь положение сторон. Левая проходит через O, правая выступает за обод на 2 мм. Нажми [[tool:finish]].</p><figure><img src=\"assets/retainer-step-slot.webp\" data-full-src=\"assets/retainer-step-slot.webp\" alt=\"Диагонали пересекаются на конце разметки.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Диагонали пересекаются на конце разметки.</figcaption></figure>"
     },
     {
-      "title": "Открой кольцо сбоку",
-      "html": "<p>Выдели только часть прямоугольника поверх материала справа. В [[tool:extrude]] разверни стрелку внутрь, задай 2 мм и [[tool:cut|Вырезать]]. Подтверди и сохрани деталь.</p><figure><img src=\"assets/previews/kit-ring-cut.webp\" alt=\"Удаляется один участок кольца справа.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-ring-cut.jpg\"><figcaption>Удаляется один участок кольца справа.</figcaption></figure><figure><img src=\"assets/previews/kit-stop-final.webp\" alt=\"Проверь, что вход доходит до центрального отверстия.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-stop-final.jpg\"><figcaption>Проверь, что вход доходит до центрального отверстия.</figcaption></figure>"
+      "title": "Выбери участок обода",
+      "html": "<p>Внутри прямоугольника есть несколько областей. Щёлкни по материалу между внутренней и наружной дугами справа от центра.</p><figure><img src=\"assets/retainer-step-outline.webp\" data-full-src=\"assets/retainer-step-outline.webp\" alt=\"Внутри отверстия и за ободом материал отсутствует.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Внутри отверстия и за ободом материал отсутствует.</figcaption></figure><figure><img src=\"assets/retainer-step-selected.webp\" data-full-src=\"assets/retainer-step-selected.webp\" alt=\"Синим выделен один участок между дугами. Остальное кольцо серое.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Синим выделен один участок между дугами. Остальное кольцо серое.</figcaption></figure><p>Нажми [[tool:extrude]]. Убедись, что выбран один профиль. В поле «Расстояние» задай <b>2 мм</b> и нажми Tab.</p><figure><img src=\"assets/retainer-step-distance.webp\" data-full-src=\"assets/retainer-step-distance.webp\" alt=\"Расстояние равно толщине кольца.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Расстояние равно толщине кольца.</figcaption></figure>"
     },
     {
-      "title": "Испытай на одном конце оси",
-      "html": "<p>В слайсере положи стопор плашмя. Вместе с преподавателем проверь один образец на пробной оси. Совмести разрез с канавкой и попробуй надвинуть стопор сбоку. Вход уже канавки по диаметру на 0,6 мм, поэтому концы должны разойтись и вернуться. Если пластик трескается или стопор легко выпадает, измени ширину входа и повтори пробу.</p><figure><img src=\"assets/previews/kit-stop3.webp\" alt=\"Проверь, что стопор находится в канавке и не зажимает колесо.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-stop3.jpg\"><figcaption>Проверь, что стопор находится в канавке и не зажимает колесо.</figcaption></figure>"
+      "title": "Разверни выдавливание и вырежи вход",
+      "html": "<p>Нажми домик над кубом вида. Посмотри, с какой стороны грани появляется объём. Если видишь выступ сверху, включи «Обратить направление».</p><figure><img src=\"assets/retainer-step-angle.webp\" data-full-src=\"assets/retainer-step-angle.webp\" alt=\"Здесь объём направлен наружу. При подтверждении получится выступ.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Здесь объём направлен наружу. При подтверждении получится выступ.</figcaption></figure><figure><img src=\"assets/retainer-step-flip.webp\" data-full-src=\"assets/retainer-step-flip.webp\" alt=\"После смены направления стрелка смотрит вниз.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>После смены направления стрелка смотрит вниз.</figcaption></figure><p>Открой список «Операция» и выбери [[tool:cut|Вырезать]]. Красная область должна проходить от верхней грани до нижней. Только после проверки нажми «Готово».</p><figure><img src=\"assets/retainer-step-ops.webp\" data-full-src=\"assets/retainer-step-ops.webp\" alt=\"В списке замени «Объединить» на «Вырезать».\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>В списке замени «Объединить» на «Вырезать».</figcaption></figure><figure><img src=\"assets/retainer-step-cut.webp\" data-full-src=\"assets/retainer-step-cut.webp\" alt=\"Красным отмечен удаляемый участок.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Красным отмечен удаляемый участок.</figcaption></figure><figure><img src=\"assets/retainer-step-stop.webp\" data-full-src=\"assets/retainer-step-stop.webp\" alt=\"Вход соединяет отверстие с наружным краем.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Вход соединяет отверстие с наружным краем.</figcaption></figure>"
+    },
+    {
+      "title": "Измерь ширину входа",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"4\">Глава «Проверка размеров» · 4:02</a></p><p>На вкладке «Инспекция» нажми [[tool:measure]]. Переключись на вид сверху кнопкой Z. Подстрой масштаб колёсиком. Щёлкни по двум прямым кромкам входа на одной грани. Выбирай ребро чуть в стороне от его середины, чтобы не попасть в точку привязки.</p><figure><img src=\"assets/retainer-step-edge.webp\" data-full-src=\"assets/retainer-step-edge.webp\" alt=\"Сначала выбери верхнюю прямую кромку.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Сначала выбери верхнюю прямую кромку.</figcaption></figure><figure><img src=\"assets/retainer-step-gap.webp\" data-full-src=\"assets/retainer-step-gap.webp\" alt=\"После выбора второй кромки в строке «Расст.» должно быть 4,20 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>После выбора второй кромки в строке «Расст.» должно быть 4,20 мм.</figcaption></figure><p>Число 4,09 мм рядом с каждым элементом показывает длину отдельной кромки. Для посадки важно <b>расстояние между ними</b>. Оно на 4,8 − 4,2 = 0,6 мм меньше диаметра оси в канавке. При установке концы должны разойтись.</p>"
+    },
+    {
+      "title": "Проверь диаметры и толщину",
+      "html": "<p>Сбрось выбор крестиком в поле «Элементы». Щёлкни по внутренней дуге, затем снова сбрось выбор и щёлкни по внешней.</p><figure><img src=\"assets/retainer-step-arc.webp\" data-full-src=\"assets/retainer-step-arc.webp\" alt=\"Диаметр отверстия 5,2 мм. В канавке ось имеет диаметр 4,8 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Диаметр отверстия 5,2 мм. В канавке ось имеет диаметр 4,8 мм.</figcaption></figure><figure><img src=\"assets/retainer-step-outerarc.webp\" data-full-src=\"assets/retainer-step-outerarc.webp\" alt=\"Наружный диаметр 12 мм перекрывает отверстие колеса диаметром 6,6 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Наружный диаметр 12 мм перекрывает отверстие колеса диаметром 6,6 мм.</figcaption></figure><p>Очисти выбор и нажми домик. Выбери короткое вертикальное ребро у разреза между верхним углом и серединой ребра. Если панель показывает координаты точки, сбрось выбор и щёлкни чуть выше или ниже.</p><figure><img src=\"assets/retainer-step-thickness.webp\" data-full-src=\"assets/retainer-step-thickness.webp\" alt=\"Длина вертикального ребра равна толщине стопора, 2 мм. Закрой измерение.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Длина вертикального ребра равна толщине стопора, 2 мм. Закрой измерение.</figcaption></figure>"
+    },
+    {
+      "title": "Подготовь пробный стопор",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"5\">Глава «Примерка стопора» · 5:30</a></p><p>Вернись на вкладку «Модель». Нажми [[tool:save]] и сохрани отдельный файл «Стопор.sc». В сборке понадобятся четыре экземпляра. Для первой пробы экспортируй одну деталь через «Файл» → «Экспорт» → «Меш» → STL.</p><figure><img src=\"assets/retainer-step-mesh.webp\" data-full-src=\"assets/retainer-step-mesh.webp\" alt=\"Выбери формат STL.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Выбери формат STL.</figcaption></figure><figure><img src=\"assets/retainer-step-stl.webp\" data-full-src=\"assets/retainer-step-stl.webp\" alt=\"Проверь, что выбрано одно тело, и сохрани сетку.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Проверь, что выбрано одно тело, и сохрани сетку.</figcaption></figure><p>В слайсере положи стопор плашмя. После нарезки оставь видимым первый слой. Обе стороны входа должны быть разделены, а дорожки вокруг отверстия должны образовать одну С-образную деталь.</p><p><figure><img src=\"assets/retainer-layer.svg\" data-full-src=\"assets/retainer-layer.svg\" alt=\"Первый слой разрезного стопора\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Траектории первого слоя из Bambu Studio. При высоте слоя 0,2 мм получается 10 слоёв.</figcaption></figure></p>"
+    },
+    {
+      "title": "Проверь посадку на оси",
+      "html": "<p>Посмотри на примерку из следующего урока. Сначала колесо надевают на ось. Затем стопор подводят разрезом к канавке и надвигают поперёк оси.</p><figure><img src=\"assets/retainer-step-kit.webp\" data-full-src=\"assets/retainer-step-kit.webp\" alt=\"Примерка одного колеса к раме и оси.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Примерка одного колеса к раме и оси.</figcaption></figure><figure><img src=\"assets/retainer-step-fitblue.webp\" data-full-src=\"assets/retainer-step-fitblue.webp\" alt=\"Стопор выделен синим. Перед ним виден бортик оси диаметром 6 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Стопор выделен синим. Перед ним виден бортик оси диаметром 6 мм.</figcaption></figure><p>На разрезе зелёным показана ось. Если установить стопор посередине канавки, по бокам останется по (2,4 − 2) ÷ 2 = <b>0,2 мм</b>.</p><figure><img src=\"assets/retainer-step-seat.webp\" data-full-src=\"assets/retainer-step-seat.webp\" alt=\"Слева в разрезе видно, как стопор входит в канавку.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Слева в разрезе видно, как стопор входит в канавку.</figcaption></figure><figure><img src=\"assets/retainer-step-secexit.webp\" data-full-src=\"assets/retainer-step-secexit.webp\" alt=\"В этой сборке между колесом сверху и стопором посередине оставлено 0,5 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>В этой сборке между колесом сверху и стопором посередине оставлено 0,5 мм.</figcaption></figure><p>Вместе с учителем испытай один напечатанный стопор на пробной оси. Проверь, что концы вернулись на место, стопор удерживается в канавке, а колесо свободно вращается. Если пластик трескается или стопор выпадает, остановись и сравни пробные образцы до печати комплекта.</p>"
     }
   ],
   "quiz": {
@@ -74,13 +92,41 @@
       "<rect width=\"160\" height=\"108\" rx=\"8\" fill=\"#182739\"/><circle cx=\"80\" cy=\"54\" r=\"44\" fill=\"#ffe155\"/><circle cx=\"80\" cy=\"54\" r=\"20\" fill=\"#182739\"/>"
     ]
   },
-  "practice": "<p>На копии сделай вход 4,4 мм. Предскажи, как изменятся усилие установки и удержание. Обсуди с учителем, какие два образца стоит сравнить.</p>",
-  "trouble": "<p>Получился диск? В первом эскизе выбери кольцевую область. Осталась перемычка? Проверь, что прямоугольник пересекает обе окружности.</p>",
+  "practice": "<p>Сделай копию стопора. На вкладке «Модель» открой «Параметры» (fx) → «Размеры». Разверни SKETCH2. Найди длину 4,2 мм. В этом примере это d6, в твоём файле номер может отличаться.</p><figure style=\"margin:16px 0;max-width:900px\"><img style=\"display:block;width:100%;height:auto;border-radius:9px\" src=\"assets/retainer-step-practicebase.webp\" data-full-src=\"assets/retainer-step-practicebase.webp\" alt=\"Исходный вход 4,2 мм. Длина разметки 4 мм и длина прямоугольника 8 мм остаются прежними.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Исходный вход 4,2 мм. Длина разметки 4 мм и длина прямоугольника 8 мм остаются прежними.</figcaption></figure><p>В столбце «Выражение» замени 4.2 на 4.4, нажми Tab и ОК. Измерь расстояние между кромками. На сколько теперь должны разойтись концы, чтобы пройти через канавку Ø4,8 мм?</p><figure style=\"margin:16px 0;max-width:900px\"><img style=\"display:block;width:100%;height:auto;border-radius:9px\" src=\"assets/retainer-step-practicewide.webp\" data-full-src=\"assets/retainer-step-practicewide.webp\" alt=\"В копии ширина входа равна 4,4 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>В копии ширина входа равна 4,4 мм.</figcaption></figure><p>Вместе с учителем сравни усилие установки и удержание обоих образцов на одной оси.</p>",
+  "trouble": "<p>Получился диск? В первом эскизе выбери только обод. Разрез смещён? Проверь длину 4 мм, угол 0° и привязку центра прямоугольника к концу линии. Появился выступ? Проверь направление и операцию «Вырезать».</p>",
   "checks": [
-    "Я могу объяснить разницу между диаметром отверстия и шириной входа.",
-    "Я проверил толщину и показал место установки."
+    "Я нашёл центр входа по вспомогательной линии длиной 4 мм.",
+    "Я различаю ширину входа 4,2 мм и диаметр отверстия 5,2 мм.",
+    "Я измерил толщину 2 мм и показал место установки стопора."
   ],
   "resources": "",
   "review_message": "Покажи преподавателю результат и объясни одно своё решение.",
-  "note": "Упругость детали и удержание при катании в CAD не проверяются. До печати комплекта испытайте одну пару на выбранном пластике."
+  "note": "Упругость детали и удержание при катании в CAD не проверяются. До печати комплекта испытайте одну пару на выбранном пластике.",
+  "video": {
+    "file": "retainer-lesson.mp4",
+    "duration": 405,
+    "chapters": [
+      [
+        0,
+        "Стопор для оси"
+      ],
+      [
+        65,
+        "Кольцо толщиной 2 мм"
+      ],
+      [
+        147,
+        "Вход шириной 4,2 мм"
+      ],
+      [
+        242,
+        "Проверка размеров"
+      ],
+      [
+        330,
+        "Примерка стопора"
+      ]
+    ],
+    "poster": "retainer-cover.jpg"
+  }
 }
