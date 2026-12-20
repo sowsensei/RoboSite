@@ -409,7 +409,7 @@ class PortalTest(unittest.TestCase):
 
     def test_solidcraft_rewards_and_visibility(self):
         path = '/api/courses/solidcraft'
-        for model in ('plate', 'spacer', 'bracket', 'rounding', 'flange', 'vase', 'box', 'tag', 'lid'):
+        for model in ('plate', 'spacer', 'bracket', 'rounding', 'flange', 'vase', 'box', 'tag', 'lid', 'wheel'):
             with self.assertRaises(urllib.error.HTTPError) as error:
                 self.get(f'/lessons/solidcraft/assets/{model}-lesson.mp4')
             self.assertEqual(error.exception.code, 403)
@@ -512,7 +512,7 @@ class PortalTest(unittest.TestCase):
                 self.assertNotIn('download>', html)
                 continue
             self.assertIn('class="tool-route"', html)
-            if page.name in ("index.html", "spacer.html", "bracket.html", "rounding.html", "flange.html", "vase.html", "box.html", "tag.html", "lid.html"):
+            if page.name in ("index.html", "spacer.html", "bracket.html", "rounding.html", "flange.html", "vase.html", "box.html", "tag.html", "lid.html", "wheel.html"):
                 model = "plate" if page.name == "index.html" else page.stem
                 self.assertIn(f'src="assets/{model}-lesson.mp4"', html)
                 self.assertNotIn('<track ', html)
