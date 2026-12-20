@@ -11,53 +11,65 @@
   "reference": "<figure><img src=\"assets/previews/kit-axis-front.webp\" alt=\"Ось целиком. Канавки расположены симметрично.\" width=\"1280\" height=\"515\" data-full-src=\"assets/kit-axis-front.jpg\"><figcaption>Ось целиком. Канавки расположены симметрично.</figcaption></figure>",
   "application": "<div><h3>Как удержать длинную деталь на столе?</h3><p>У вертикального стержня маленькое основание. У лежащего цилиндра первый слой узкий. Срежем снизу 0,8 мм, чтобы получить ровную площадку по всей длине.</p></div><figure><img src=\"assets/kit-section-plan.svg\" loading=\"lazy\" alt=\"Торец стержня между канавками. Жёлтая линия внизу показывает стол.\"><figcaption>Торец стержня между канавками. Жёлтая линия внизу показывает стол.</figcaption></figure>",
   "route": {
-    "intro": "Нажми на снимок, чтобы увеличить его. Панели настроек показаны при редактировании операций.",
+    "intro": "Сначала разметь половину длины от нуля. Построй верхнюю половину продольного сечения, поверни её вокруг X и сделай опору для печати.",
     "tools": [
       "new",
+      "construction",
       "line",
-      "dimension",
       "finish",
       "revolve",
+      "measure",
       "rectangle",
       "cut",
       "section",
-      "measure",
       "save"
     ]
   },
-  "before": "<h3>Перед началом</h3><p>Создай документ «Ось». Выбери миллиметры. Длинная ось детали совпадёт с X. Мы нарисуем половину продольного сечения, повернём её на 360° и только потом сделаем плоскую грань.</p>",
+  "before": "<h3>Перед началом</h3><p>Создай отдельный документ в миллиметрах. В эскизе оставь «Привязку» и «Размеры» включёнными. Для каждого отрезка набирай длину, нажимай Tab, вводи угол в градусах и нажимай Enter. Если поле уже заполнено, выдели число через Ctrl + A. В примерах на экране десятичный разделитель — точка.</p>",
   "steps": [
     {
-      "title": "Отметь длину на горизонтальной оси",
-      "html": "<p>Начни [[tool:new]] на XY. Инструментом [[tool:line]] проведи обычный отрезок вдоль X от (−48, 0) до (48, 0). Через [[tool:dimension]] задай длину 96 мм и расстояние от левого конца до начала координат 48 мм. Из правого конца поднимись на 3 мм. Это радиус будущего стержня.</p><figure><img src=\"assets/previews/kit-profile.webp\" alt=\"Образец всего замкнутого контура. Нижняя длинная линия лежит на оси X.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-profile.jpg\"><figcaption>Образец всего замкнутого контура. Нижняя длинная линия лежит на оси X.</figcaption></figure>"
+      "title": "Отложи половину длины от нуля",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"1\">Глава «Ось шасси» · 0:00</a></p><p>Включи [[tool:new]] и выбери плоскость <b>XY</b>. Начало координат O должно оказаться посередине будущей оси. Поэтому отложим влево половину длины, 96 ÷ 2 = <b>48 мм</b>.</p><figure><img src=\"assets/axle-step-plane.webp\" data-full-src=\"assets/axle-step-plane.webp\" alt=\"Выбери XY в дереве слева.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Выбери XY в дереве слева.</figcaption></figure><p>Включи [[tool:construction]], выбери [[tool:line]] и щёлкни в пересечении осей. Набери <b>48 → Tab → 180 → Enter</b>. Дважды нажми Esc, чтобы прервать линию и выйти из инструмента.</p><figure><img src=\"assets/axle-step-left48.webp\" data-full-src=\"assets/axle-step-left48.webp\" alt=\"Длина 48 мм и угол 180° задают направление влево.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Длина 48 мм и угол 180° задают направление влево.</figcaption></figure><figure><img src=\"assets/axle-step-ref.webp\" data-full-src=\"assets/axle-step-ref.webp\" alt=\"Левый конец пунктирной линии задаёт начало контура. Отключи вспомогательный режим.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Левый конец пунктирной линии задаёт начало контура. Отключи вспомогательный режим.</figcaption></figure>"
     },
     {
-      "title": "Нарисуй ступеньку справа",
-      "html": "<p>Приблизь правый торец. От верхней точки иди влево 2,8 мм, вниз 0,6 мм, влево 2,4 мм и вверх 0,6 мм. Задавай размеры отрезков инструментом [[tool:dimension]]. Дно выемки теперь на высоте 2,4 мм от X.</p><figure><img src=\"assets/kit-groove.svg\" loading=\"lazy\" alt=\"Крупно показан левый конец. На правом пройди те же расстояния от торца к центру в обратном направлении.\"><figcaption>Крупно показан левый конец. На правом пройди те же расстояния от торца к центру в обратном направлении.</figcaption></figure>"
+      "title": "Задай длину и радиус",
+      "html": "<p>Снова выбери [[tool:line]]. Щёлкни точно по левому концу разметки. Введи <b>96 → Tab → 0 → Enter</b>. Обычная линия пройдёт через O вправо и перекроет разметку.</p><figure><img src=\"assets/axle-step-len.webp\" data-full-src=\"assets/axle-step-len.webp\" alt=\"От левого торца до правого 96 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>От левого торца до правого 96 мм.</figcaption></figure><p>Оставь линию активной. Набери <b>3 → Tab → 90 → Enter</b>. Подъём равен радиусу. После вращения получим диаметр 6 мм.</p><figure><img src=\"assets/axle-step-radius.webp\" data-full-src=\"assets/axle-step-radius.webp\" alt=\"Короткий отрезок идёт вверх от правого конца.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Короткий отрезок идёт вверх от правого конца.</figcaption></figure><p>До замыкания контура не нажимай Esc. Каждое нажатие Enter начинает следующий отрезок от предыдущей вершины.</p>"
     },
     {
-      "title": "Замкни профиль",
-      "html": "<p>Продолжи горизонтально влево до X = −42,8 мм. Длина средней части 85,6 мм. Спустись на 0,6 мм, пройди влево 2,4 мм, поднимись на 0,6 мм. Иди влево до X = −48 и соедини с начальной точкой. Если размер уже задан привязками, проверь его измерением. Нажми [[tool:finish]].</p><figure><img src=\"assets/previews/kit-profile.webp\" alt=\"Проверка суммы длин — 2,8 + 2,4 + 85,6 + 2,4 + 2,8 = 96 мм.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-profile.jpg\"><figcaption>Проверка суммы длин — 2,8 + 2,4 + 85,6 + 2,4 + 2,8 = 96 мм.</figcaption></figure>"
+      "title": "Построй правую канавку",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"2\">Глава «Две канавки» · 1:19</a></p><p>Наведи мышь на правый торец и приблизь его колёсиком. Отсюда пойдём влево. Сначала оставь у торца бортик, затем сделай углубление под стопор.</p><p><figure><img src=\"assets/kit-groove.svg\" alt=\"Размеры канавки от торца\"><figcaption>Размеры для обоих концов одинаковы. Для правого конца мысленно отрази схему по горизонтали.</figcaption></figure></p><p><b>Влево</b> 2,8 мм под углом 180°. <b>Вниз</b> 0,6 мм под углом −90°. В каждой паре нажимай Tab перед углом и Enter после него.</p><figure><img src=\"assets/axle-step-lipr.webp\" data-full-src=\"assets/axle-step-lipr.webp\" alt=\"Первый горизонтальный отрезок оставляет бортик шириной 2,8 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Первый горизонтальный отрезок оставляет бортик шириной 2,8 мм.</figcaption></figure><figure><img src=\"assets/axle-step-dropr.webp\" data-full-src=\"assets/axle-step-dropr.webp\" alt=\"После спуска до оси X остаётся 3 − 0,6 = 2,4 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>После спуска до оси X остаётся 3 − 0,6 = 2,4 мм.</figcaption></figure><p><b>Влево</b> 2,4 мм под углом 180°. <b>Вверх</b> 0,6 мм под углом 90°.</p><figure><img src=\"assets/axle-step-floorr.webp\" data-full-src=\"assets/axle-step-floorr.webp\" alt=\"Ширина дна 2,4 мм вдоль X.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Ширина дна 2,4 мм вдоль X.</figcaption></figure><figure><img src=\"assets/axle-step-riser.webp\" data-full-src=\"assets/axle-step-riser.webp\" alt=\"Профиль вернулся на высоту 3 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Профиль вернулся на высоту 3 мм.</figcaption></figure><p>Центр канавки лежит на половине её ширины. От торца до центра 2,8 + 2,4 ÷ 2 = <b>4 мм</b>, от O до центра 48 − 4 = <b>44 мм</b>.</p>"
     },
     {
-      "title": "Преврати ступеньки в две канавки",
-      "html": "<p>Выбери [[tool:revolve]]. Укажи замкнутую область над X, осью вращения выбери нижнюю прямую длиной 96 мм. Задай полный оборот 360° и «Новое тело». Подтверди. Командой [[tool:measure]] проверь Ø 6 на стержне и Ø 4,8 на дне канавки.</p><figure><img src=\"assets/previews/kit-spin.webp\" alt=\"В режиме редактирования видны ось вращения и предпросмотр.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-spin.jpg\"><figcaption>В режиме редактирования видны ось вращения и предпросмотр.</figcaption></figure><figure><img src=\"assets/previews/kit-shaft.webp\" alt=\"Канавка проходит вокруг стержня. У самого конца остался бортик длиной 2,8 мм.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-shaft.jpg\"><figcaption>Канавка проходит вокруг стержня. У самого конца остался бортик длиной 2,8 мм.</figcaption></figure>"
+      "title": "Дойди до левой канавки и замкни контур",
+      "html": "<p>Отдали вид. На каждом конце бортик и канавка занимают 2,8 + 2,4 = 5,2 мм. Между канавками остаётся 96 − 2 × 5,2 = <b>85,6 мм</b>. Введи 85,6 → Tab → 180 → Enter.</p><figure><img src=\"assets/axle-step-span.webp\" data-full-src=\"assets/axle-step-span.webp\" alt=\"Длинная линия заканчивается чуть правее левого торца.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Длинная линия заканчивается чуть правее левого торца.</figcaption></figure><p>Приблизь левый конец. Теперь сначала пройди канавку и только потом бортик. Вниз 0,6 мм (−90°), влево 2,4 мм (180°), вверх 0,6 мм (90°), влево 2,8 мм (180°).</p><figure><img src=\"assets/axle-step-floorl.webp\" data-full-src=\"assets/axle-step-floorl.webp\" alt=\"Дно левой канавки идёт влево.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Дно левой канавки идёт влево.</figcaption></figure><figure><img src=\"assets/axle-step-lipl.webp\" data-full-src=\"assets/axle-step-lipl.webp\" alt=\"Конец бортика находится прямо над началом контура.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Конец бортика находится прямо над началом контура.</figcaption></figure><p>Щёлкни по начальной точке внизу, нажми Esc и отдали вид. Нажми [[tool:finish]].</p><figure><img src=\"assets/axle-step-closed.webp\" data-full-src=\"assets/axle-step-closed.webp\" alt=\"Последний отрезок соединяет бортик с началом профиля.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Последний отрезок соединяет бортик с началом профиля.</figcaption></figure><figure><img src=\"assets/axle-step-profile.webp\" data-full-src=\"assets/axle-step-profile.webp\" alt=\"Один замкнутый профиль над X с двумя выемками.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Один замкнутый профиль над X с двумя выемками.</figcaption></figure>"
     },
     {
-      "title": "Спроектируй плоский низ",
-      "html": "<p>Создай [[tool:new]] на плоскости XZ. Включи вид спереди, Z направлена вверх. Нарисуй [[tool:rectangle|прямоугольник из центра]] размером 100 × 4 мм. Центр поставь на 4,2 мм ниже начала координат, точно под ним. Верхняя сторона будет на 2,2 мм ниже оси. Она захватит нижние 0,8 мм цилиндра.</p><figure><img src=\"assets/previews/kit-slice.webp\" alt=\"Прямоугольник выступает за оба торца по 2 мм и частично перекрывает цилиндр снизу.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-slice.jpg\"><figcaption>Прямоугольник выступает за оба торца по 2 мм и частично перекрывает цилиндр снизу.</figcaption></figure>"
+      "title": "Поверни профиль вокруг X",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"3\">Глава «Вращение» · 2:47</a></p><p>Выбери [[tool:revolve]]. Проверь, что в поле «Профиль» выбрана одна область. Если поле пустое, щёлкни внутри контура. Активируй поле «Ось» и выбери <b>X</b> в дереве начала координат.</p><figure><img src=\"assets/axle-step-revolve.webp\" data-full-src=\"assets/axle-step-revolve.webp\" alt=\"Синим выделен профиль. Осталось указать ось вращения.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Синим выделен профиль. Осталось указать ось вращения.</figcaption></figure><p>Задай <b>360°</b> и «Новое тело». Нажми «Готово», затем домик над кубом вида.</p><figure><img src=\"assets/axle-step-axis.webp\" data-full-src=\"assets/axle-step-axis.webp\" alt=\"На жёлтом теле видны два углубления.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>На жёлтом теле видны два углубления.</figcaption></figure><figure><img src=\"assets/axle-step-iso.webp\" data-full-src=\"assets/axle-step-iso.webp\" alt=\"До среза все поперечные сечения круглые.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>До среза все поперечные сечения круглые.</figcaption></figure>"
     },
     {
-      "title": "Срежь материал с обеих сторон плоскости",
-      "html": "<p>Заверши эскиз. Выбери прямоугольник и [[tool:extrude]]. Поставь «Симметрично», расстояние 12 мм, [[tool:cut|Вырезать]]. Красная область должна проходить поперёк всей толщины. Подтверди.</p><figure><img src=\"assets/previews/kit-trim.webp\" alt=\"Симметричный вырез захватывает обе стороны от XZ.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-trim.jpg\"><figcaption>Симметричный вырез захватывает обе стороны от XZ.</figcaption></figure><figure><img src=\"assets/previews/kit-flat.webp\" alt=\"Вид снизу. Выделена плоская грань, на которую положим ось.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-flat.jpg\"><figcaption>Вид снизу. Выделена плоская грань, на которую положим ось.</figcaption></figure>"
+      "title": "Измерь диаметры и ширину канавки",
+      "html": "<p>На вкладке «Инспекция» нажми [[tool:measure]]. Приблизь левый конец и выбери большую круглую кромку у канавки. Убедись, что диаметр равен 6 мм.</p><figure><img src=\"assets/axle-step-dia6.webp\" data-full-src=\"assets/axle-step-dia6.webp\" alt=\"Большая кромка выделена синим. Сбрось выбор крестиком в поле выбора.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Большая кромка выделена синим. Сбрось выбор крестиком в поле выбора.</figcaption></figure><p>Щёлкни по малой окружности на дне канавки. Диаметр уменьшился на двойную глубину, 6 − 2 × 0,6 = <b>4,8 мм</b>.</p><figure><img src=\"assets/axle-step-dia48.webp\" data-full-src=\"assets/axle-step-dia48.webp\" alt=\"Выбрана только малая кромка со стороны бортика.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Выбрана только малая кромка со стороны бортика.</figcaption></figure><p>Добавь большую кромку на противоположной стороне канавки. Смотри строку <b>ΔX</b>. Она показывает ширину вдоль оси. Значение «Мин.» здесь больше, потому что у окружностей разные радиусы.</p><figure><img src=\"assets/axle-step-groove.webp\" data-full-src=\"assets/axle-step-groove.webp\" alt=\"Ширина канавки по X равна 2,40 мм. Закрой измерение.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Ширина канавки по X равна 2,40 мм. Закрой измерение.</figcaption></figure>"
     },
     {
-      "title": "Проверь торец и поперечное сечение",
-      "html": "<p>Посмотри справа вдоль X. Затем включи [[tool:section]] по YZ через центр и сверь контур с рисунком. От плоскости среза до верхней точки должно быть 5,2 мм. Выключи сечение, верни вид спереди и нажми [[tool:save]].</p><figure><img src=\"assets/previews/kit-end.webp\" alt=\"У торца видна прямая нижняя кромка.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-end.jpg\"><figcaption>У торца видна прямая нижняя кромка.</figcaption></figure><figure><img src=\"assets/previews/kit-section.webp\" alt=\"Поперечное сечение через середину стержня.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-section.jpg\"><figcaption>Поперечное сечение через середину стержня.</figcaption></figure><figure><img src=\"assets/kit-section-plan.svg\" loading=\"lazy\" alt=\"В канавке радиус 2,4 мм. Плоскость на уровне 2,2 мм срезает и там небольшую полоску.\"><figcaption>В канавке радиус 2,4 мм. Плоскость на уровне 2,2 мм срезает и там небольшую полоску.</figcaption></figure>"
+      "title": "Найди центр прямоугольника для среза",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"4\">Глава «Лыска для печати» · 4:19</a></p><p>Нажми домик и вернись на вкладку «Модель». Выбери [[tool:new]] и плоскость <b>XZ</b>. Отдали вид, пока оба торца не окажутся в кадре.</p><figure><img src=\"assets/axle-step-plane2.webp\" data-full-src=\"assets/axle-step-plane2.webp\" alt=\"Плоскость XZ проходит вдоль оси.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Плоскость XZ проходит вдоль оси.</figcaption></figure><p>Снизу снимем 0,8 мм. Верх выреза должен пройти на 3 − 0,8 = <b>2,2 мм</b> ниже X. У прямоугольника высотой 4 мм центр ещё на 2 мм ниже. Итого 4,2 мм от O.</p><figure><img src=\"assets/axle-step-front.webp\" data-full-src=\"assets/axle-step-front.webp\" alt=\"Точка отсчёта находится в середине стержня.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Точка отсчёта находится в середине стержня.</figcaption></figure><p>Включи [[tool:construction]] и [[tool:line]]. Щёлкни по O и введи <b>4,2 → Tab → −90 → Enter</b>. Нажми Esc дважды и отключи вспомогательный режим.</p><figure><img src=\"assets/axle-step-offset.webp\" data-full-src=\"assets/axle-step-offset.webp\" alt=\"Вспомогательный отрезок направлен вертикально вниз.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Вспомогательный отрезок направлен вертикально вниз.</figcaption></figure><figure><img src=\"assets/axle-step-below.webp\" data-full-src=\"assets/axle-step-below.webp\" alt=\"Нижний конец отрезка задаёт центр прямоугольника.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Нижний конец отрезка задаёт центр прямоугольника.</figcaption></figure><p>Выбери [[tool:rectangle]] и третью кнопку «Из центра». Щёлкни по концу разметки. Введи <b>100 → Tab → 4 → Enter</b>. Нажми [[tool:finish]].</p><figure><img src=\"assets/axle-step-center.webp\" data-full-src=\"assets/axle-step-center.webp\" alt=\"Режим построения выбирается справа.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Режим построения выбирается справа.</figcaption></figure><figure><img src=\"assets/axle-step-input.webp\" data-full-src=\"assets/axle-step-input.webp\" alt=\"На 2 мм за каждым торцом остаётся запас.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>На 2 мм за каждым торцом остаётся запас.</figcaption></figure><figure><img src=\"assets/axle-step-bottom.webp\" data-full-src=\"assets/axle-step-bottom.webp\" alt=\"Верхняя сторона прямоугольника пересекает низ оси.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Верхняя сторона прямоугольника пересекает низ оси.</figcaption></figure>"
     },
     {
-      "title": "Проверь первый слой",
-      "html": "<p>Для пробной печати используй [[tool:export]] и открой STL в слайсере. Выбери укладку на грань и щёлкни по длинной плоскости. В просмотре слоёв проверь контакт с обеих сторон канавок. Сначала напечатай одну ось и проверь, проходит ли она через раму. Для шасси нужны две.</p><figure><img src=\"assets/previews/kit-axis-bottom.webp\" alt=\"Вид со стороны стола. Под канавками полоска контакта сужается.\" width=\"1280\" height=\"515\" loading=\"lazy\" data-full-src=\"assets/kit-axis-bottom.jpg\"><figcaption>Вид со стороны стола. Под канавками полоска контакта сужается.</figcaption></figure>"
+      "title": "Сделай симметричный вырез",
+      "html": "<p>Нажми [[tool:extrude]]. Проверь, что выбран прямоугольник. В поле направления выбери «Симметрично». Введи расстояние <b>12 мм</b>. Чтобы выполнить [[tool:cut]], в поле «Операция» выбери «Вырезать».</p><figure><img src=\"assets/axle-step-dir.webp\" data-full-src=\"assets/axle-step-dir.webp\" alt=\"Раскрой список направлений.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Раскрой список направлений.</figcaption></figure><figure><img src=\"assets/axle-step-ops.webp\" data-full-src=\"assets/axle-step-ops.webp\" alt=\"Проверь расстояние и выбери вырезание.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Проверь расстояние и выбери вырезание.</figcaption></figure><p>Нажми X на кубе вида и приблизь торец. Красная область должна перекрывать только нижний сегмент круга. Если всё верно, нажми «Готово».</p><figure><img src=\"assets/axle-step-check.webp\" data-full-src=\"assets/axle-step-check.webp\" alt=\"Красный прямоугольник выступает с обеих сторон круга.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Красный прямоугольник выступает с обеих сторон круга.</figcaption></figure><figure><img src=\"assets/axle-step-flat.webp\" data-full-src=\"assets/axle-step-flat.webp\" alt=\"После среза высота от плоской грани до верха равна 5,2 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>После среза высота от плоской грани до верха равна 5,2 мм.</figcaption></figure>"
+    },
+    {
+      "title": "Проверь сечение и опорную грань",
+      "html": "<p>Открой «Инспекция» → [[tool:section]] и выбери <b>YZ</b>. Оставь смещение 0 мм. Сними отметку «Показать плоскости».</p><figure><img src=\"assets/axle-step-secclean.webp\" data-full-src=\"assets/axle-step-secclean.webp\" alt=\"Проверь середину оси. У заштрихованного сечения снизу прямая кромка.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Проверь середину оси. У заштрихованного сечения снизу прямая кромка.</figcaption></figure><p>Закрой сечение кнопкой «Готово», нажми домик и нижний синий кружок под Z. Выбери длинную плоскую грань и приблизь канавку.</p><figure><img src=\"assets/axle-step-sole.webp\" data-full-src=\"assets/axle-step-sole.webp\" alt=\"Снизу видна одна непрерывная площадка.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Снизу видна одна непрерывная площадка.</figcaption></figure><figure><img src=\"assets/axle-step-contactl.webp\" data-full-src=\"assets/axle-step-contactl.webp\" alt=\"У канавки опора сужается. От центра до плоскости 2,2 мм, радиус канавки 2,4 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>У канавки опора сужается. От центра до плоскости 2,2 мм, радиус канавки 2,4 мм.</figcaption></figure>"
+    },
+    {
+      "title": "Подготовь ось к печати",
+      "html": "<p><a href=\"#video\" data-film-chapter=\"5\">Глава «Подготовка к печати» · 6:47</a></p><p>Сними выделение, верни объёмный вид. Нажми [[tool:save]] и запиши отдельную деталь под именем «Ось шасси.sc». В сборке используем её дважды. Для печати выбери «Файл» → «Экспорт» → «Меш» → STL.</p><figure><img src=\"assets/axle-step-mesh.webp\" data-full-src=\"assets/axle-step-mesh.webp\" alt=\"Выбери STL в подменю сетки.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Выбери STL в подменю сетки.</figcaption></figure><figure><img src=\"assets/axle-step-stl.webp\" data-full-src=\"assets/axle-step-stl.webp\" alt=\"Проверь выбранное тело и сохрани STL со стандартным качеством.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Проверь выбранное тело и сохрани STL со стандартным качеством.</figcaption></figure><p>В слайсере положи ось длинной плоской гранью на стол. Нарежь модель и оставь в просмотре только первый слой. Проверь дорожки под обеими канавками. Если видишь разрыв, проверь ориентацию, глубину среза и настройки печати.</p><p><figure><img src=\"assets/axle-layer.svg\" data-full-src=\"assets/axle-layer.svg\" alt=\"Траектории первого слоя оси\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Траектории из Bambu Studio при слое 0,2 мм. Внизу увеличен левый конец.</figcaption></figure></p>"
+    },
+    {
+      "title": "Посмотри, как оси проходят через раму",
+      "html": "<p>Посмотри на разрез рамы из урока 13. Обе оси проходят по центрам каналов. Диаметры отличаются на 6,6 − 6 = 0,6 мм. Между круглой частью оси и стенкой при таком положении остаётся по 0,3 мм.</p><figure><img src=\"assets/axle-step-assclean.webp\" data-full-src=\"assets/axle-step-assclean.webp\" alt=\"Разрез на высоте 7 мм. Зелёным показаны две копии оси.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Разрез на высоте 7 мм. Зелёным показаны две копии оси.</figcaption></figure><p>При ширине рамы 64 мм с каждой стороны выступает (96 − 64) ÷ 2 = <b>16 мм</b>. Канавки должны остаться снаружи.</p><figure><img src=\"assets/axle-step-assdone.webp\" data-full-src=\"assets/axle-step-assdone.webp\" alt=\"Примерка перед сборкой. От каждого торца до центра канавки 4 мм.\" width=\"1920\" height=\"1032\" loading=\"lazy\"><figcaption>Примерка перед сборкой. От каждого торца до центра канавки 4 мм.</figcaption></figure>"
     }
   ],
   "quiz": {
@@ -76,7 +88,7 @@
     ]
   },
   "diagnosis": {
-    "question": "Как расположить полуось на столе при пробной печати?",
+    "question": "Как расположить ось на столе при пробной печати?",
     "correct": "Б",
     "feedback": "Плоская продольная грань на столе увеличивает площадь опоры. Проверить ориентацию и поддержки поможет предварительный просмотр слоёв.",
     "drawings": [
@@ -84,7 +96,7 @@
       "<rect width=\"160\" height=\"108\" rx=\"8\" fill=\"#29303e\"/><path d=\"M12 91H148\" stroke=\"#90aabe\" stroke-width=\"3\"/><rect x=\"22\" y=\"76\" width=\"116\" height=\"14\" rx=\"6\" fill=\"#ed9e4b\"/><rect x=\"53\" y=\"70\" width=\"14\" height=\"20\" rx=\"3\" fill=\"#ed9e4b\"/>"
     ]
   },
-  "practice": "<p>Найди расстояние от середины оси до центра каждой канавки. Проверь расчёт по краям 42,8 и 45,2 мм. Это число пригодится при установке стопора.</p>",
+  "practice": "<p>Проверь расчёт другим способом. Ближний край канавки в 42,8 мм от O, дальний в 45,2 мм. Найди среднее и определи, на сколько центр канавки выступает за боковую грань рамы шириной 64 мм.</p>",
   "trouble": "<p>Не получается вращение? Проверь, что контур замкнут и целиком лежит с одной стороны X. Срез исчез? Посмотри спереди, пересекает ли верхняя линия прямоугольника стержень.</p>",
   "checks": [
     "Я могу показать два бортика и обе канавки.",
@@ -93,6 +105,33 @@
   ],
   "resources": "",
   "review_message": "Покажи преподавателю результат и объясни одно своё решение.",
-  "note": "В образце вершины профиля зафиксированы в заданных координатах. Длины для ручного построения вынесены на схему и в текст. Форма проверена в CAD, качество первого слоя требует пробы.",
-  "yaw": 0
+  "note": "В образце вершины профиля зафиксированы координатами. В уроке ту же форму строим по длинам и углам. Примерка в CAD и просмотр слоёв в слайсере выполнены. Посадку после печати проверь на пробной детали.",
+  "yaw": 0,
+  "video": {
+    "file": "axle-lesson.mp4",
+    "duration": 479,
+    "chapters": [
+      [
+        0,
+        "Ось шасси"
+      ],
+      [
+        79,
+        "Две канавки"
+      ],
+      [
+        167,
+        "Вращение"
+      ],
+      [
+        259,
+        "Лыска для печати"
+      ],
+      [
+        407,
+        "Подготовка к печати"
+      ]
+    ],
+    "poster": "axle-cover.jpg"
+  }
 }
