@@ -1,0 +1,31 @@
+.scratch-chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: 10px;
+}
+.scratch-chapters button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 2px solid var(--sand-300);
+  border-radius: 14px;
+  background: var(--cream-50);
+  color: var(--ink);
+  text-align: left;
+  font-weight: 700;
+}
+.scratch-chapters span {
+  min-width: 5ch;
+  color: var(--cyan-700);
+  font-variant-numeric: tabular-nums;
+}
+.scratch-chapters button:hover { border-color: var(--ginger-500); }
+.scratch-chapters button[aria-current] {
+  background: var(--ginger-100);
+  border-color: var(--ginger-600);
+}
+
+.lesson-part { scroll-margin-top: 85px; }
+#part-2 { margin-top: 36px; }
+.lesson-part time { font-size: 1rem; color: var(--cyan-700); white-space: nowrap; }

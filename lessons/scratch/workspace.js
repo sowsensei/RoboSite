@@ -2,6 +2,7 @@ export const lessons = {
   geometry: "Geometry Dash",
   flappy: "Flappy Bird",
   arkanoid: "Arkanoid",
+  labyrinth: "Лабиринт",
   own: "Моя игра",
 };
 export const labels = {

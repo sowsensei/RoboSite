@@ -11,7 +11,7 @@ from urllib.parse import parse_qsl
 from rewards import mark_progress
 from database import ROOT
 
-LESSONS = {"geometry": "Geometry Dash", "flappy": "Flappy Bird", "arkanoid": "Arkanoid", "own": "Моя игра"}
+LESSONS = {"geometry": "Geometry Dash", "flappy": "Flappy Bird", "arkanoid": "Arkanoid", "labyrinth": "Лабиринт", "own": "Моя игра"}
 MAX_FILE = 16 * 1024 * 1024
 MATERIALS = ROOT / "content/scratch/lessons/02-flappy-bird/Materials.zip"
 STAGES = {"Bird-lesson": "Рисунок птички", "art": "Небо и трубы", "wings": "Взмах крыла",

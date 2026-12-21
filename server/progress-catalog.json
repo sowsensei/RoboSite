@@ -25,6 +25,11 @@
               "tokens": 1
             },
             {
+              "id": "scratch:labyrinth",
+              "title": "Лабиринт",
+              "tokens": 1
+            },
+            {
               "id": "scratch:own",
               "title": "Собственная игра",
               "tokens": 1
