@@ -94,8 +94,9 @@ def scratch(handler, db, session, query=None):
     if not isinstance(preview, str) or len(preview) > 60000 or (preview and not preview.startswith("data:image/jpeg;base64,")):
         raise ValueError("Ошибка миниатюры.")
     db.execute("BEGIN" if reading else "BEGIN IMMEDIATE")
-    if not reading and action == "welcome" and not teacher:
-        db.execute("INSERT OR IGNORE INTO guide_seen VALUES(?,?,?)", (owner, "scratch-welcome-v1", now))
+    if not reading and action in ("welcome", "editor-tour") and not teacher:
+        step = "scratch-editor-v1" if action == "editor-tour" else "scratch-welcome-v1"
+        db.execute("INSERT OR IGNORE INTO guide_seen VALUES(?,?,?)", (owner, step, now))
         return reply(200, {"ok": True})
     if reading and not pid:
         rows = db.execute("""SELECT id,owner,lesson,title,state,note,archived,revision,updated
@@ -130,7 +131,10 @@ def scratch(handler, db, session, query=None):
                                ORDER BY version DESC LIMIT 1""", (pid, version, version)).fetchone()
             return reply(200, {"revision": row["revision"], "file": base64.b64encode(saved[0]).decode() if saved else ""})
         history = db.execute("SELECT version,created FROM scratch_versions WHERE project=? ORDER BY version DESC", (pid,))
-        return reply(200, {**dict(row), "history": [dict(v) for v in history]})
+        tour_seen = teacher or bool(db.execute(
+            "SELECT 1 FROM guide_seen WHERE user_id=? AND step='scratch-editor-v1'", (owner,)
+        ).fetchone())
+        return reply(200, {**dict(row), "history": [dict(v) for v in history], "tour_seen": tour_seen})
     if data.get("revision") != row["revision"]:
         return reply(409, {"error": "Проект изменён в другой вкладке. Скачайте свою копию и обновите страницу."})
     revision = row["revision"] + 1

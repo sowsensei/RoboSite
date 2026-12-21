@@ -83,6 +83,11 @@ class PortalTest(unittest.TestCase):
                 self.post(path, {'action': action, 'id':pid, 'title':'Extra','revision':0}, first['csrf'])
         self.assertEqual(self.post(path, create, first['csrf'])['id'], pid)
         get = path + '?id=' + pid
+        self.assertFalse(self.get(get)['tour_seen'])
+        for _ in range(2):
+            self.post(path, {'action':'editor-tour'}, first['csrf'])
+        self.assertTrue(self.get(get)['tour_seen'])
+        self.assertTrue(self.get(path+'?id='+self.post(path, own, first['csrf'])['id'])['tour_seen'])
         self.assertEqual(self.get(get)['owner'], first['user']['id'])
         def change(action, revision, **data):
             return self.post(path, dict(id=pid, action=action, revision=revision, **data), first['csrf'])
@@ -103,6 +108,7 @@ class PortalTest(unittest.TestCase):
         other = self.login(users[1]['code'])
         self.assertFalse(other['scratch_welcome_seen'])
         self.assertEqual(self.get(path+'?owner='+first['user']['id'])['projects'], [])
+        self.assertFalse(self.get(path+'?id='+self.post(path, own, other['csrf'])['id'])['tour_seen'])
         with self.assertRaises(urllib.error.HTTPError):
             self.get(get+'&action=file')
         with self.assertRaises(urllib.error.HTTPError):

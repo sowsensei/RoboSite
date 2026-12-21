@@ -1,4 +1,4 @@
-import { welcome } from "./welcome.js";
+import { editorTour } from "./editor-tour.js";
 import {
   api,
   teacher,
@@ -75,7 +75,7 @@ function video(lesson) {
         .catch(() => {});
     }
     box.hidden = false;
-  });
+  }).id = "video-overlay";
   $("close").onclick = () => {
     player.pause();
     box.hidden = true;
@@ -205,14 +205,16 @@ async function start() {
         e.returnValue = "";
       }
     });
-    button("Сохранить", bar, () => save(true)).className = "primary";
+    const saveButton = button("Сохранить", bar, () => save(true));
+    saveButton.id = "save-game";
+    saveButton.className = "primary";
     button("Сдать работу", bar, async () => {
       if (!confirm("Передать проект преподавателю на проверку?")) return;
       await save(true);
       if (dirty) throw new Error("Проект изменился. Повторите сдачу.");
       await mutate("submit");
       location.reload();
-    });
+    }).id = "submit-game";
   }
   if (teacher && !p.archived) {
     button("Записать правки", bar, async () => {
@@ -244,14 +246,13 @@ async function start() {
       button("Отозвать работу", bar, async () => {
         await mutate("withdraw");
         location.reload();
-      });
+      }).id = "withdraw-game";
   }
-  if (p.note) button("Комментарий", bar, () => alert(p.note));
+  if (p.note) button("Комментарий", bar, () => alert(p.note)).id = "teacher-note";
   if (p.lesson === "own") {
-    const assignment = el("a", "Задание ↗", bar, { href: "../tasks.html" });
+    const assignment = el("a", "Задание ↗", bar, { href: "../tasks.html", id: "assignment" });
     pairTabs(p.lesson, "project", assignment);
   } else if (p.lesson) video(p.lesson);
-  welcome(bar);
   if (!readonly) {
     const link = $("back");
     link.onclick = async (event) => {
@@ -281,7 +282,7 @@ async function start() {
         });
     });
     $("history").showModal();
-  });
+  }).id = "game-history";
   button("↓ .sb3", bar, async () => {
     const url = URL.createObjectURL(await vm.saveProjectSb3());
     const a = document.createElement("a");
@@ -289,12 +290,13 @@ async function start() {
     a.download = p.title + ".sb3";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-  });
+  }).id = "download-game";
   el("a", "AGPL", bar, { href: "LICENSE.txt", target: "_blank" });
   el("a", "Исходники", bar, {
     href: "https://registry.npmjs.org/@scratch/scratch-gui/-/scratch-gui-16.1.0.tgz",
     target: "_blank",
   });
+  if (!teacher) editorTour(p.tour_seen, readonly);
 }
 start().catch((e) => {
   console.error(e);
