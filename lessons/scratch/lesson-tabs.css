@@ -1,0 +1,24 @@
+.lesson-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #e6e5f2;
+}
+.lesson-tabs > * {
+  padding: 10px clamp(10px, 3vw, 24px);
+  font-weight: 700;
+  font-size: clamp(14px, 2vw, 17px);
+  border-radius: 12px 12px 0 0;
+}
+.lesson-tabs span {
+  background: #5645c3;
+  color: white;
+}
+.lesson-tabs a {
+  background: #efedff;
+  color: #4537a3;
+  text-decoration: none;
+}
+.lesson-tabs a:hover {
+  background: #e0dcff;
+}

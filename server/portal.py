@@ -22,6 +22,7 @@ from progress import manual_course, save_progress, teacher_items
 from rewards import totals_for
 from students import AVATARS, admin, calendar_month, list_students, public_user, update_profile
 from typing_challenge import handle_typing
+from scratch_projects import MATERIALS, scratch
 
 mimetypes.add_type("image/webp", ".webp")
 
@@ -115,10 +116,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(404)
         trailing = path.endswith("/")
         path = posixpath.normpath("/" + path.lstrip("/"))
+        # Standalone Scratch uses root-relative URLs for worker bundles and icons.
+        if path.startswith(("/chunks/", "/static/")) or path == "/extension-worker.js":
+            path = "/lessons/scratch/gui" + path
         if trailing and path != "/":
             path += "/"
         with connect() as db:
             session = self.session(db)
+            if path == "/api/scratch":
+                return scratch(self, db, session, request.query)
             if path == "/api/session":
                 result = (
                     {"role": session["role"], "csrf": session["csrf"], "expires": session["expires"]}
@@ -126,6 +132,10 @@ class Handler(BaseHTTPRequestHandler):
                     else {"role": "guest"}
                 )
                 if session and session["role"] == "student":
+                    result["scratch_welcome_seen"] = bool(db.execute(
+                        "SELECT 1 FROM guide_seen WHERE user_id=? AND step='scratch-welcome-v1'",
+                        (session["user_id"],),
+                    ).fetchone())
                     result["avatars"] = AVATARS
                     result["user"] = public_user(
                         db.execute("SELECT * FROM users WHERE id=?", (session["user_id"],)).fetchone()
@@ -275,6 +285,11 @@ class Handler(BaseHTTPRequestHandler):
 
         path = unquote(path)
         target = (ROOT / path.lstrip("/")).resolve()
+        if target == MATERIALS:
+            with connect() as db:
+                session = self.session(db)
+                if not session or session["role"] != "admin":
+                    return self.send_error(403)
         if not target.is_relative_to(ROOT) or any(
             part.startswith(".") for part in target.relative_to(ROOT).parts
         ):
@@ -317,7 +332,11 @@ class Handler(BaseHTTPRequestHandler):
                 return
         length = max(0, end - start + 1)
         self.send_response(status)
-        self.send_common()
+        if target.is_relative_to(ROOT / "lessons/scratch/gui"):
+            self.send_header("Cache-Control", "private, max-age=86400")
+            self.send_header("X-Content-Type-Options", "nosniff")
+        else:
+            self.send_common()
         self.send_header(
             "Content-Type", mimetypes.guess_type(str(target))[0] or "application/octet-stream"
         )
@@ -338,7 +357,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = urlsplit(self.path).path
         try:
-            data = self.body_json()
+            data = None if path == "/api/scratch" else self.body_json()
             with connect() as db:
                 self._transaction_db = db
                 session = self.session(db)
@@ -348,6 +367,8 @@ class Handler(BaseHTTPRequestHandler):
                     return login(self, db, data)
                 if not session:
                     return self.reply(401, {"error": "Сессия завершена. Войдите снова."})
+                if path == "/api/scratch":
+                    return scratch(self, db, session)
                 if path == "/api/logout":
                     db.execute("DELETE FROM sessions WHERE token_hash=?", (session["token_hash"],))
                     return self.reply(200, {"ok": True}, {"Set-Cookie": self.cookie("", 0)})

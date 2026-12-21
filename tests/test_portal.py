@@ -1,4 +1,8 @@
 import http.cookiejar
+import base64
+import io
+import zipfile
+from contextlib import closing
 import json
 import os
 import shutil
@@ -46,6 +50,73 @@ class PortalTest(unittest.TestCase):
     def login(self, code, admin=False):
         self.post('/api/login', {'code':code, 'admin':admin})
         return self.get('/api/session')
+
+    def test_scratch_private_history_and_review(self):
+        path = '/api/scratch'
+        def sb3(name):
+            stream = io.BytesIO()
+            with zipfile.ZipFile(stream, 'w') as archive:
+                archive.writestr('project.json', json.dumps({'targets':[{'isStage':True,'name':name}]}))
+            return base64.b64encode(stream.getvalue()).decode()
+
+        admin = self.login(self.admin_code, True)
+        users = [self.post('/api/admin/create', {
+            'first':name, 'last':'Тест', 'birth':'2016-01-01'
+        }, admin['csrf']) for name in ('Иван', 'Анна')]
+        self.post('/api/logout', {}, admin['csrf'])
+        first = self.login(users[0]['code'])
+        self.assertFalse(first['scratch_welcome_seen'])
+        for _ in range(2):
+            self.post(path, {'action':'welcome'}, first['csrf'])
+        self.assertTrue(self.get('/api/session')['scratch_welcome_seen'])
+        with self.assertRaises(urllib.error.HTTPError):
+            self.post(path, {'action':'create','title':'Extra'}, first['csrf'])
+        own = {'action':'create', 'lesson':'own'}
+        self.assertEqual(self.post(path, own, first['csrf']), self.post(path, own, first['csrf']))
+        with self.assertRaises(urllib.error.HTTPError) as denied:
+            self.client.open(self.base + '/content/scratch/lessons/02-flappy-bird/Materials.zip')
+        self.assertEqual(denied.exception.code, 403)
+        create = {'action':'create','lesson':'flappy','owner':users[1]['id']}
+        pid = self.post(path, create, first['csrf'])['id']
+        for action in ('archive','rename'):
+            with self.assertRaises(urllib.error.HTTPError):
+                self.post(path, {'action': action, 'id':pid, 'title':'Extra','revision':0}, first['csrf'])
+        self.assertEqual(self.post(path, create, first['csrf'])['id'], pid)
+        get = path + '?id=' + pid
+        self.assertEqual(self.get(get)['owner'], first['user']['id'])
+        def change(action, revision, **data):
+            return self.post(path, dict(id=pid, action=action, revision=revision, **data), first['csrf'])
+        with self.assertRaises(urllib.error.HTTPError):
+            change('save', 0, file='broken')
+        change('save', 0, file=sb3('one'))
+        with self.assertRaises(urllib.error.HTTPError) as err:
+            change('save', 0, file=sb3('old'))
+        self.assertEqual(err.exception.code, 409)
+        change('save', 1, file=sb3('two'))
+        change('restore', 2, version=1)
+        self.assertEqual(self.get(get+'&action=file')['file'], self.get(get+'&action=file&version=1')['file'])
+        change('submit', 3)
+        for action in ('accepted','save','template'):
+            with self.assertRaises(urllib.error.HTTPError):
+                change(action, 4, file=sb3('three'))
+        self.post('/api/logout', {}, first['csrf'])
+        other = self.login(users[1]['code'])
+        self.assertFalse(other['scratch_welcome_seen'])
+        self.assertEqual(self.get(path+'?owner='+first['user']['id'])['projects'], [])
+        with self.assertRaises(urllib.error.HTTPError):
+            self.get(get+'&action=file')
+        with self.assertRaises(urllib.error.HTTPError):
+            self.post(path, dict(id=pid,action='archive',revision=4), other['csrf'])
+        self.post('/api/logout', {}, other['csrf'])
+        admin = self.login(self.admin_code, True)
+        self.post(path, dict(id=pid,action='accepted',revision=4,note='Хорошо'), admin['csrf'])
+        self.assertEqual(self.get(get)['state'], 'accepted')
+        self.assertEqual(self.get(get)['note'], 'Хорошо')
+        self.post(path, dict(id=pid,action='template',revision=5,stage='gravity'), admin['csrf'])
+        self.assertEqual(self.get(get)['state'], 'draft')
+        self.assertEqual(len(self.get(get)['history']), 4)
+        with closing(sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')) as db:
+            self.assertEqual(db.execute("SELECT SUM(amount) FROM token_ledger WHERE source='adjust:scratch:flappy'").fetchone()[0], 1)
 
     def test_python_guide_is_per_student_and_independent_of_grades(self):
         admin = self.login(self.admin_code, True)

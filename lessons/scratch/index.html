@@ -24,6 +24,7 @@
       padding-top: 1.5rem;
     }
   </style>
+  <link rel="stylesheet" href="welcome.css">
 </head>
 <body>
 <div id="site-header"></div>
@@ -38,7 +39,8 @@
         <h1>🐱 Scratch</h1>
       </div>
       <div class="header-actions">
-        <a href="https://scratch.mit.edu/" class="btn-theory-link" target="_blank" rel="noopener">🐱 Открыть Scratch →</a>
+        <a id="scratch-open" data-lesson="" href="projects.html" class="btn-theory-link">Работы Scratch →</a>
+        <script type="module" src="enter.js"></script>
       </div>
     </div>
     <p class="lead">Учимся программировать, создавая игры.</p>
@@ -51,50 +53,66 @@
     <div class="scratch-section">
     <div>
       <h2 class="section-title">Уроки</h2>
-      <p class="text-muted mb-4">Проходи уроки по порядку.</p>
+      <p class="text-muted mb-4">Выбери игру. Видео и редактор открываются в разных вкладках.</p>
     </div>
 
-    <div class="lessons-list">
+    <div class="lessons-list scratch-games">
 
-      <a href="lesson-1.html" class="lessons-card" style="border-left-color:#ff8c00;">
+      <div data-game="geometry" class="lessons-card" style="border-left-color:#ff8c00;">
         <div class="lesson-card-num" style="background:#fff1dc;" aria-hidden="true">🔺</div>
         <div class="lessons-card-body">
           <div class="lessons-card-title">Geometry Dash</div>
           <div class="lessons-card-sub">Движение, столкновения, перезапуск уровня</div>
         </div>
-        <div class="lessons-card-arrow">→</div>
-      </a>
+        <div class="game-actions">
+          <small></small>
+          <a href="lesson-1.html">▶ Видеоурок</a>
+          <a class="play-game" href="lesson-1.html">Мой проект ↗</a>
+        </div>
+      </div>
 
-      <a href="lesson-2.html" class="lessons-card" style="border-left-color:#e63946;">
+      <div data-game="flappy" class="lessons-card" style="border-left-color:#e63946;">
         <div class="lesson-card-num" style="background:#fde9e9;" aria-hidden="true">🐤</div>
         <div class="lessons-card-body">
           <div class="lessons-card-title">Flappy Bird</div>
           <div class="lessons-card-sub">Переменные, счёт, генерация препятствий</div>
         </div>
-        <div class="lessons-card-arrow">→</div>
-      </a>
+        <div class="game-actions">
+          <small></small>
+          <a href="lesson-2.html">▶ Видеоурок</a>
+          <a class="play-game" href="lesson-2.html">Мой проект ↗</a>
+        </div>
+      </div>
 
-      <a href="lesson-3.html" class="lessons-card" style="border-left-color:#0096c7;">
+      <div data-game="arkanoid" class="lessons-card" style="border-left-color:#0096c7;">
         <div class="lesson-card-num" style="background:#e1f4fb;" aria-hidden="true">🧱</div>
         <div class="lessons-card-body">
           <div class="lessons-card-title">Arkanoid</div>
           <div class="lessons-card-sub">Отражение, разрушение объектов, уровни</div>
         </div>
-        <div class="lessons-card-arrow">→</div>
-      </a>
+        <div class="game-actions">
+          <small></small>
+          <a href="lesson-3.html">▶ Видеоурок</a>
+          <a class="play-game" href="lesson-3.html">Мой проект ↗</a>
+        </div>
+      </div>
 
       <!-- Разделитель перед финальным заданием -->
       <div class="lesson-final-divider">
         <span>После уроков — финальное задание</span>
       </div>
 
-      <a href="tasks.html" class="lessons-card lessons-card--final">
+      <div data-game="own" class="lessons-card lessons-card--final">
         <div class="lesson-card-num" style="background:#f59e0b;">🏆</div>
         <div class="lessons-card-body">
           <div class="lessons-card-title">Создай свою игру</div>
         </div>
-        <div class="lessons-card-arrow">→</div>
-      </a>
+        <div class="game-actions">
+          <small></small>
+          <a href="tasks.html">Задание</a>
+          <a class="play-game" href="tasks.html">Мой проект ↗</a>
+        </div>
+      </div>
 
     </div>
     </div>

@@ -14,5 +14,6 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+python scripts\install_scratch.py || exit /b 1
 python server\portal.py --port 8080
 pause

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' blob: data:; script-src 'self' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://cdn.assets.scratch.mit.edu https://assets.scratch.mit.edu; object-src 'none'; base-uri 'self'; connect-src 'self' blob: data: https://assets.scratch.mit.edu https://cdn.assets.scratch.mit.edu"
+    />
+    <link rel="icon" href="/assets/img/course-icon-scratch.png" />
+    <title>Редактор · RoboSite</title>
+    <base href="/lessons/scratch/gui/" />
+    <link rel="stylesheet" href="../workshop.css" />
+    <script defer src="scratch-gui-standalone.js"></script>
+    <script type="module" src="../editor.js"></script>
+  <link rel="stylesheet" href="../welcome.css">
+  </head>
+  <body class="studio">
+    <header id="bar">
+      <a id="back" href="../index.html">← Игры</a><strong id="title"></strong>
+      <span id="status" role="status">Загружаем редактор…</span>
+    </header>
+    <div id="gui"></div>
+    <dialog id="history">
+      <form method="dialog"><button>Закрыть</button></form>
+      <h2>История версий</h2>
+      <div id="versions"></div>
+    </dialog>
+    <aside id="movie" hidden>
+      <div id="handle">⠿ Видеоурок <button id="close">Скрыть</button></div>
+      <video controls playsinline></video>
+    </aside>
+  </body>
+</html>

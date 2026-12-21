@@ -64,8 +64,27 @@ def initialise():
         CREATE TABLE IF NOT EXISTS teacher_progress (user_id TEXT NOT NULL, item TEXT NOT NULL, checked INTEGER NOT NULL,
           updated INTEGER NOT NULL, PRIMARY KEY(user_id,item), FOREIGN KEY(user_id) REFERENCES users(id));
         CREATE INDEX IF NOT EXISTS ledger_source ON token_ledger(user_id,source);
+        CREATE TABLE IF NOT EXISTS scratch_projects (
+          id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES users(id), lesson TEXT, title TEXT NOT NULL,
+          state TEXT DEFAULT 'draft', note TEXT DEFAULT '', archived INTEGER DEFAULT 0,
+          revision INTEGER DEFAULT 0, updated INTEGER NOT NULL, preview TEXT DEFAULT '');
+        CREATE UNIQUE INDEX IF NOT EXISTS scratch_main ON scratch_projects(owner,lesson) WHERE archived=0;
+        CREATE TABLE IF NOT EXISTS scratch_versions (
+          project TEXT REFERENCES scratch_projects(id), version INTEGER, created INTEGER NOT NULL,
+          checkpoint INTEGER NOT NULL, body BLOB NOT NULL, PRIMARY KEY(project,version));
         CREATE UNIQUE INDEX IF NOT EXISTS one_python_award ON token_ledger(user_id,source) WHERE source LIKE 'python:%';
         """)
+        # Keep the latest active free-form game. Older entries remain downloadable.
+        if not db.execute("SELECT 1 FROM settings WHERE key='scratch_single_game'").fetchone():
+            db.execute("""
+                UPDATE scratch_projects SET lesson='own' WHERE id IN (
+                    SELECT id FROM (
+                        SELECT id, row_number() OVER (PARTITION BY owner ORDER BY updated DESC, rowid DESC) AS pos
+                        FROM scratch_projects WHERE lesson IS NULL AND archived=0
+                    ) WHERE pos=1
+                )""")
+            db.execute("UPDATE scratch_projects SET archived=1 WHERE lesson IS NULL")
+            db.execute("INSERT INTO settings VALUES('scratch_single_game','1')")
         columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
         if "code_cipher" not in columns:
             db.execute("ALTER TABLE users ADD COLUMN code_cipher TEXT")

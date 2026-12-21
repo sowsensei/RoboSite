@@ -21,7 +21,10 @@ async function showActivity(user) {
     $("tokens-title").textContent = "Дополнительные токены: " + user.first + " " + user.last;
     $("tokens-dialog").showModal();
   });
-  balance.append(tokens, extra);
+  const projects = document.createElement("a");
+  projects.href = "/lessons/scratch/projects.html?owner=" + encodeURIComponent(user.id);
+  projects.textContent = "Работы Scratch";
+  balance.append(tokens, projects, extra);
   renderProgress(list, data.teacher_progress.sections, async (item, checked) => {
     const inputs = list.querySelectorAll("input");
     inputs.forEach(input => input.disabled = true);

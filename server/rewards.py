@@ -27,7 +27,8 @@ def mark_progress(db, uid, data):
     if not isinstance(item_id, str) or item_id not in MARKS:
         raise ValueError("Задание не найдено в каталоге.")
     section, group, item = MARKS[item_id]
-    db.execute("BEGIN IMMEDIATE")
+    if not db.in_transaction:
+        db.execute("BEGIN IMMEDIATE")
     previous = db.execute(
         "SELECT checked FROM teacher_progress WHERE user_id=? AND item=?", (uid, item_id)
     ).fetchone()

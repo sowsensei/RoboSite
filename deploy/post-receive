@@ -16,6 +16,7 @@ git --git-dir="$REPO_DIR" archive main | tar -x -C "$TMP_DIR"
 (cd "$TMP_DIR/server" && "$PYTHON" -c "import portal")
 "$PYTHON" "$TMP_DIR/scripts/build_solidcraft.py" --check
 "$PYTHON" "$TMP_DIR/scripts/build_photocraft.py" --check
+"$PYTHON" "$TMP_DIR/scripts/install_scratch.py"
 bash "$TMP_DIR/deploy/build-partials.sh" "$TMP_DIR"
 
 # SQLite backup API создаёт согласованный снимок даже во время работы портала.
