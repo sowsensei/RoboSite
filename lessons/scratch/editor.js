@@ -116,7 +116,13 @@ async function start() {
   }
   const state = new GUI.EditorState({ locale: "ru" });
   GUI.setAppElement($("gui"));
-  GUI.createStandaloneRoot(state, $("gui")).render({ canEditTitle: false, canSave: false });
+  // Scratch's own dirty flag is never cleared by a successful RoboSite save.
+  // Only the portal's beforeunload handler below knows when the server has acknowledged it.
+  GUI.createStandaloneRoot(state, $("gui")).render({
+    canEditTitle: false,
+    canSave: false,
+    noBeforeUnloadHandler: true,
+  });
   const vm = state.store.getState().scratchGui.vm;
   await new Promise((resolve) => {
     vm.runtime.once("PROJECT_LOADED", resolve);
