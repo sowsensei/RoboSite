@@ -964,11 +964,20 @@ body { background:#fffbf2; padding:16px; align-items:flex-start; }
 .difficulty-selector button[aria-pressed="true"] { background:#006b89; border-color:#006b89; color:#fff; }
 .difficulty-selector button:focus-visible { outline:3px solid #e79400; outline-offset:2px; }
 .difficulty-note { font-size:.8rem; color:#5a4632; margin:0 0 8px; }
-.practice-modes { display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin:14px 0; }
-.practice-modes button { border:2px solid #006b89; border-radius:9px; padding:9px 14px; background:#fff; color:#006b89; font-weight:800; cursor:pointer; }
-.practice-modes .competition-button { background:#006b89; color:#fff; }
-.practice-modes button:disabled { opacity:.55; cursor:not-allowed; }
-.competition-note { font-size:.83rem; color:#5a4632; margin:0; }
+.practice-modes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0; }
+.mode { display:flex; flex-direction:column; gap:10px; padding:22px; background:#e4f3f1; border-radius:16px; color:#184f53; }
+.mode:last-child { background:#fff0d6; color:#734017; }
+.mode h2 { font-size:1.35rem; margin:0; color:inherit; }
+.mode p { font-size:1rem; line-height:1.45; margin:0 0 6px; }
+.mode button { width:100%; margin-top:auto; padding:13px 10px; background:#006b89; color:white; border:0; font-size:1rem; font-weight:800; border-radius:10px; cursor:pointer; }
+.mode .competition-button { background:#984307; }
+.mode button:disabled { opacity:.55; cursor:not-allowed; }
+.mode button:enabled:hover { filter:brightness(1.13); }
+.mode button:focus-visible { outline:3px solid #3a2415; outline-offset:3px; }
+.training-toolbar .difficulty-note { align-self:center; font-size:.94rem; line-height:1.45; padding:10px; margin:0; }
+#mode-menu[hidden],#training[hidden],.buttons button[hidden] { display:none!important; }
+@media (max-width:760px) { .training-toolbar .difficulty-note { grid-column:1/-1; padding:0; } }
+@media (max-width:560px) { .practice-modes { grid-template-columns:1fr; gap:10px; } .mode { padding:14px; gap:6px; } }
 #practice-level[hidden],#competition-level[hidden],.progress-bar[hidden]{display:none!important}
 .level-info { margin:0; padding:12px; justify-content:center; gap:10px; background:#e4f3f1; color:#2e1a0e; }
 .level-badge { text-align:left; }
@@ -996,8 +1005,9 @@ body.embedded .home-link { display:none; }
         <div class="header">
             <a class="home-link" href="/index.html">← На главную</a>
             <h1>⌨️ Тренажёр печати</h1>
-            <p>Тренируйся на русском и английском: сначала точность, потом скорость!</p>
+            <p id="mode-caption">Выбери язык, сложность и режим.</p>
         </div>
+        <div id="mode-menu">
         <div class="training-toolbar">
             <div class="language-selector" aria-label="Язык упражнения">
                 <button class="language-btn" onclick="switchLanguage('en')" id="langEnBtn">
@@ -1019,13 +1029,29 @@ body.embedded .home-link { display:none; }
                     <span class="lang-shortcut">S</span>pañol
                 </button>
             </div>
-            <div class="difficulty-selector" role="group" aria-label="Сложность практики">
+            <div class="difficulty-selector" role="group" aria-label="Сложность набора">
                 <button type="button" data-difficulty="1" aria-pressed="true">1 · Буквы и знаки</button>
                 <button type="button" data-difficulty="2" aria-pressed="false">2 · Цифры и − =</button>
                 <button type="button" data-difficulty="3" aria-pressed="false">3 · Символы с Shift</button>
             </div>
+            <p class="difficulty-note" id="difficultyNote">Буквы, пробелы и простая пунктуация. Для заглавных букв нужен Shift.</p>
+        </div>
+        <div class="practice-modes">
+            <section class="mode">
+                <h2>Практика</h2>
+                <p>10 коротких упражнений. После каждого увидишь скорость и точность. Результат останется вне рейтинга.</p>
+                <button type="button" id="startBtn" disabled onclick="startTyping()">Начать практику</button>
+            </section>
+            <section class="mode">
+                <h2>Зачёт</h2>
+                <p id="competition-note">Один текст на 200–300 знаков. Для участия в зачёте войди в профиль.</p>
+                <button type="button" class="competition-button" id="competition-start" disabled>Начать зачёт</button>
+            </section>
+        </div>
+        </div>
+        <div id="training" hidden>
             <div class="level-info">
-            <div class="level-badge"><span id="practice-level">Упражнение <span id="currentLevel">1</span> / 20</span><span id="competition-level" hidden>🏁 Зачёт</span></div>
+            <div class="level-badge"><span id="practice-level">Упражнение <span id="currentLevel">1</span> / 10</span><span id="competition-level" hidden>🏁 Зачёт</span></div>
             <div class="stats-row">
                 <div class="stat-item">⏱️ <span id="timer">0</span> с</div>
                 <div class="stat-item">⚡ <span id="cpm">0</span> зн/мин</div>
@@ -1033,11 +1059,7 @@ body.embedded .home-link { display:none; }
                 <div class="stat-item">🎯 <span id="accuracy">100</span>%</div>
             </div>
             </div>
-        </div>
-        <p class="difficulty-note" id="difficultyNote">Сложность 1: буквы, пробелы и простая пунктуация. Для заглавных букв нужен Shift.</p>
-        <div class="keyboard-shortcuts">Нажми «Начать» и печатай прямо в поле. Серый текст ещё впереди, красный нужно исправить. Стрелки перемещают курсор, Backspace стирает знак слева.</div>
-        <div class="practice-modes"><button type="button" class="competition-button" id="competition-start" disabled>🏁 Начать зачёт</button><p class="competition-note" id="competition-note">Для зачёта войди в профиль. Текст — около 200–300 знаков; результат попадёт в таблицу лидеров.</p></div>
-
+        <div class="keyboard-shortcuts">Печатай по серому тексту. Исправь красные знаки с помощью стрелок и Backspace.</div>
         <div class="progress-bar">
             <div class="progress-fill" id="progressBar" style="width: 5%">
                 <span id="progressText">5%</span>
@@ -1053,19 +1075,15 @@ body.embedded .home-link { display:none; }
         <p class="typing-feedback" id="typingFeedback" role="status" aria-live="polite" hidden></p>
 
         <div class="buttons">
-            <button class="btn-primary" id="startBtn" onclick="startTyping()">
-                Начать практику
-                <span class="shortcut-hint">Enter</span>
-            </button>
-            <button class="btn-secondary" onclick="resetLevel()">
-                Заново
-                <span class="shortcut-hint">Alt+R</span>
-            </button>
-            <button class="btn-warning" onclick="confirmRestart()">
-                🔄 С первого уровня
+            <button class="btn-secondary" id="back-to-modes" onclick="resetLevel()">К выбору режима</button>
+        </div>
+        </div>
+        <div class="buttons">
+            <button class="btn-warning" id="restart-practice" hidden onclick="confirmRestart()">
+                С начала практики
                 <span class="shortcut-hint">Alt+N</span>
             </button>
-            <button class="btn-success" id="show-stats" onclick="showStats()">
+            <button class="btn-success" id="show-stats" hidden onclick="showStats()">
                 📊 Статистика
                 <span class="shortcut-hint">Alt+T</span>
             </button>
@@ -1548,7 +1566,9 @@ body.embedded .home-link { display:none; }
         let currentDifficulty = 1;
         let competitionId = null;
         let currentLanguage = 'ru';
+        const practiceLength = 10;
         let currentLevel = 1;
+        let pendingChallenge = false;
         let currentText = '';
         let userInput = '';
         let startTime = null;
@@ -1599,8 +1619,9 @@ body.embedded .home-link { display:none; }
         // Switch language
         function switchLanguage(lang) {
             if (lang !== 'en' && lang !== 'ru') return;
+            if (pendingChallenge) return;
             if (isTyping) {
-                showAlert('Сначала заверши упражнение', 'Заверши упражнение или нажми «Заново», чтобы сменить язык.', '⚠️');
+                showAlert('Сначала заверши упражнение', 'Заверши упражнение или нажми «К выбору режима», чтобы сменить язык.', '⚠️');
                 return;
             }
             
@@ -1619,8 +1640,9 @@ body.embedded .home-link { display:none; }
         }
 
         function setDifficulty(level) {
+            if (pendingChallenge) return;
             if (isTyping) {
-                showAlert('Сначала заверши упражнение', 'Заверши упражнение или нажми «Заново», чтобы изменить сложность.', '⚠️');
+                showAlert('Сначала заверши упражнение', 'Заверши упражнение или нажми «К выбору режима», чтобы изменить сложность.', '⚠️');
                 return;
             }
             currentDifficulty = level;
@@ -1699,6 +1721,7 @@ body.embedded .home-link { display:none; }
 
             // Enter key handling
             if (e.key === 'Enter') {
+                if (e.target.closest('button, a')) return;
                 // If dialog is open, trigger OK button
                 if (document.getElementById('dialogOverlay').style.display === 'block') {
                     const primaryBtn = document.querySelector('.dialog-buttons .dialog-primary');
@@ -1709,7 +1732,7 @@ body.embedded .home-link { display:none; }
                 }
                 
                 // If no modal is open and not typing, start typing
-                if (!isTyping && !currentOpenModal) {
+                if (!isTyping && !currentOpenModal && !document.getElementById("startBtn").disabled) {
                     e.preventDefault();
                     startTyping();
                     return;
@@ -1824,6 +1847,7 @@ body.embedded .home-link { display:none; }
             
             // Focus the primary button for Enter key
             setTimeout(() => {
+                if (overlay.style.display !== 'block') return;
                 const primaryBtn = document.querySelector('.dialog-buttons .dialog-primary');
                 if (primaryBtn) {
                     primaryBtn.focus();
@@ -1865,17 +1889,24 @@ body.embedded .home-link { display:none; }
                     </div>
                 </div>
                 <p style="margin-top: 15px; text-align: center;">
-                    ${level < 20 ? `Готов к уровню ${level + 1}?` : '🏆 Все уровни пройдены!'}
+                    ${level < practiceLength ? `Дальше упражнение ${level + 1} из ${practiceLength}.` : 'Все 10 упражнений пройдены!'}
                 </p>
             `;
             
-            showDialog(`Уровень ${level} пройден!`, content.innerHTML, '🎉');
+            const finished = level === practiceLength;
+            const buttons = [{text: 'К выбору режима', action: closeDialog, style: 'btn-secondary'}];
+            if (!finished) buttons.unshift({
+                text: 'Следующее упражнение',
+                action: () => { closeDialog(); startTyping(); },
+                style: 'btn-primary'
+            });
+            showDialog(finished ? 'Практика завершена!' : `Упражнение ${level} пройдено!`, content.innerHTML, '🎉', buttons);
         }
 
         function confirmRestart() {
             showDialog(
-                'Начать с первого уровня?',
-                'Перейти к первому уровню? Статистика сохранится.',
+                'Начать практику заново?',
+                'Вернуться к первому упражнению? Статистика сохранится.',
                 '🔄',
                 [
                     {text: 'Отмена', action: closeDialog, style: 'btn-secondary'},
@@ -1889,7 +1920,7 @@ body.embedded .home-link { display:none; }
             resetLevel();
             updateUI();
             saveProgress();
-            showAlert('Готово!', 'Начинай с первого уровня. Удачи!', '✅');
+            showAlert('Готово!', 'Начинай с первого упражнения. Удачи!', '✅');
         }
 
         function confirmClearProgress() {
@@ -2200,7 +2231,7 @@ body.embedded .home-link { display:none; }
             const saved = portalTypingSession && portalTypingSession.role === 'student' && portalTypingData ? JSON.stringify(portalTypingData) : null;
             if (saved) {
                 const data = JSON.parse(saved);
-                currentLevel = data.currentLevel || 1;
+                currentLevel = ((Math.max(1, Number(data.currentLevel) || 1) - 1) % practiceLength) + 1;
                 currentLanguage = ['en', 'ru'].includes(data.currentLanguage) ? data.currentLanguage : 'ru';
                 stats = data.stats || stats;
                 
@@ -2260,13 +2291,21 @@ body.embedded .home-link { display:none; }
         // Update UI elements
         function updateUI() {
             document.getElementById('currentLevel').textContent = currentLevel;
-            const progress = (currentLevel / 20) * 100;
+            document.getElementById('startBtn').textContent = currentLevel === 1
+                ? 'Начать практику' : `Продолжить практику · ${currentLevel} из ${practiceLength}`;
+            document.getElementById('restart-practice').hidden = currentLevel === 1 || isTyping;
+            const progress = (currentLevel / practiceLength) * 100;
             document.getElementById('progressBar').style.width = progress + '%';
             document.getElementById('progressText').textContent = Math.round(progress) + '%';
         }
 
         // Start typing session
         function prepareText(text) {
+            document.getElementById('mode-menu').hidden = true;
+            document.getElementById('training').hidden = false;
+            document.getElementById('restart-practice').hidden = true;
+            const language = currentLanguage === 'ru' ? 'Русский' : 'English';
+            document.getElementById('mode-caption').textContent = language + ' · Сложность ' + currentDifficulty;
             currentText = text;
             userInput = '';
             correctChars = 0;
@@ -2285,8 +2324,8 @@ body.embedded .home-link { display:none; }
         }
 
         function startTyping() {
-            if (isTyping) return;
-            
+            if (isTyping || pendingChallenge) return;
+
             const texts = currentDifficulty === 1 ? getCurrentTexts() : practiceTexts[currentLanguage][currentDifficulty];
             const recentKey = currentLanguage + '-' + currentDifficulty;
             const recent = recentTexts[recentKey] || (recentTexts[recentKey] = []);
@@ -2296,7 +2335,6 @@ body.embedded .home-link { display:none; }
             recent.push(selected);
             if (recent.length > Math.min(10, texts.length - 1)) recent.shift();
             competitionId = null;
-            document.getElementById('competition-note').textContent = 'Практика: результат не попадает в таблицу лидеров.';
             prepareText(text);
         }
 
@@ -2307,18 +2345,19 @@ body.embedded .home-link { display:none; }
         function updateCompetitionNote() {
             const note = document.getElementById('competition-note');
             if (portalTypingSession?.role === 'admin') {
-                note.textContent = 'Пройдите зачёт, чтобы задать ориентир ученикам. На главной появится ваш лучший результат.';
+                note.textContent = 'Один текст на 200–300 знаков. На главной ученики увидят ваш лучший результат.';
             } else if (canTakeTypingChallenge()) {
-                note.textContent = 'Зачёт: длинный случайный текст, результат идёт в таблицу лидеров.';
+                note.textContent = 'Один текст на 200–300 знаков. Исправь все ошибки, чтобы результат попал в таблицу лидеров.';
             } else {
-                note.textContent = 'Для зачёта войди в профиль. Текст — около 200–300 знаков; результат попадёт в таблицу лидеров.';
+                note.textContent = 'Один текст на 200–300 знаков. Для участия в зачёте войди в профиль.';
             }
         }
 
         document.getElementById('competition-start').addEventListener('click', async function () {
-            if (isTyping || !canTakeTypingChallenge()) return;
-            const button = this;
-            button.disabled = true;
+            if (isTyping || pendingChallenge || !canTakeTypingChallenge()) return;
+            pendingChallenge = true;
+            const controls = document.querySelectorAll('#mode-menu button');
+            controls.forEach(button => button.disabled = true);
             try {
                 const response = await fetch('/api/typing/start', {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-Token':portalTypingSession.csrf}, body:JSON.stringify({language:currentLanguage,difficulty:currentDifficulty})});
                 const result = await response.json();
@@ -2327,10 +2366,12 @@ body.embedded .home-link { display:none; }
                 document.getElementById('practice-level').hidden = true;
                 document.getElementById('competition-level').hidden = false;
                 document.querySelector('.progress-bar').hidden = true;
-                document.getElementById('competition-note').textContent = 'Зачёт начался: напечатайте весь текст и исправьте ошибки.';
                 prepareText(result.text);
             } catch (error) { showAlert('Зачёт', error.message, '⚠️'); }
-            finally { button.disabled = false; }
+            finally {
+                pendingChallenge = false;
+                controls.forEach(button => button.disabled = false);
+            }
         });
 
         // Display text with formatting
@@ -2454,8 +2495,8 @@ body.embedded .home-link { display:none; }
         // Complete level - now tracking both CPM and WPM
         function completeLevel() {
             stopTimer();
-            isTyping = false;
             if (competitionId) {
+                document.getElementById('back-to-modes').disabled = true;
                 const id = competitionId;
                 const text = userInput;
                 document.getElementById('typeInput').disabled = true;
@@ -2527,16 +2568,10 @@ body.embedded .home-link { display:none; }
                 fetch('/api/activity', { method:'POST', headers:{ 'Content-Type':'application/json', 'X-CSRF-Token':portalTypingSession.csrf }, body:JSON.stringify({kind:'typing',detail:`Тренажёр: ${cpm} знаков/мин, точность ${accuracy}%, язык ${currentLanguage}, сложность ${currentDifficulty}`}) });
             }
             
+            const completed = currentLevel;
+            currentLevel = completed === practiceLength ? 1 : completed + 1;
             saveProgress();
-            
-            showLevelComplete(currentLevel, cpm, wpm, accuracy, elapsed);
-            
-            if (currentLevel < 20) {
-                currentLevel++;
-                updateUI();
-                saveProgress();
-            }
-            
+            showLevelComplete(completed, cpm, wpm, accuracy, elapsed);
             resetLevel();
         }
 
@@ -2551,10 +2586,10 @@ body.embedded .home-link { display:none; }
             if (acc >= 95 && !stats.achievements.includes('perfectionist')) {
                 stats.achievements.push('perfectionist');
             }
-            if (stats.completedLevels.length >= 10 && !stats.achievements.includes('halfway_there')) {
+            if (stats.completedLevels.length >= 5 && !stats.achievements.includes('halfway_there')) {
                 stats.achievements.push('halfway_there');
             }
-            if (stats.completedLevels.length === 20 && !stats.achievements.includes('master_typist')) {
+            if (stats.completedLevels.length >= practiceLength && !stats.achievements.includes('master_typist')) {
                 stats.achievements.push('master_typist');
             }
             
@@ -2586,6 +2621,11 @@ body.embedded .home-link { display:none; }
             stopTimer();
             isTyping = false;
             competitionId = null;
+            document.getElementById('back-to-modes').disabled = false;
+            document.getElementById('mode-caption').textContent = 'Выбери язык, сложность и режим.';
+            document.getElementById('mode-menu').hidden = false;
+            document.getElementById('training').hidden = true;
+            updateUI();
             document.getElementById('practice-level').hidden = false;
             document.getElementById('competition-level').hidden = true;
             document.querySelector('.progress-bar').hidden = false;
@@ -2624,8 +2664,8 @@ body.embedded .home-link { display:none; }
                 { id: 'speed_demon_cpm', name: 'Быстрые пальцы', desc: 'Достичь 300 знаков в минуту' },
                 { id: 'speed_demon_wpm', name: 'Быстрая печать', desc: 'Достичь 60 условных слов в минуту' },
                 { id: 'perfectionist', name: 'Мастер точности', desc: 'Достичь точности 95%' },
-                { id: 'halfway_there', name: 'Половина пути', desc: 'Пройти 10 уровней' },
-                { id: 'master_typist', name: 'Мастер печати', desc: 'Пройти все 20 уровней' },
+                { id: 'halfway_there', name: 'Половина пути', desc: 'Пройти 5 упражнений' },
+                { id: 'master_typist', name: 'Мастер печати', desc: 'Пройти 10 упражнений' },
                 { id: 'bilingual', name: 'Два языка', desc: 'Тренироваться на двух языках' },
                 { id: 'trilingual', name: 'Три языка', desc: 'Тренироваться на трёх языках' },
                 { id: 'polyglot', name: 'Полиглот', desc: 'Тренироваться на пяти языках' },
@@ -2749,6 +2789,7 @@ body.embedded .home-link { display:none; }
                 return;
             }
             loadProgress();
+            document.getElementById('startBtn').disabled = false;
             document.getElementById('show-stats').hidden = !portalTypingSession || portalTypingSession.role !== 'student';
             updateUI();
             

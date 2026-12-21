@@ -297,6 +297,23 @@ class PortalTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as error: self.login(student['code'])
         self.assertEqual(error.exception.code, 429)
 
+    def test_typing_rotation(self):
+        admin = self.login(self.admin_code, True)
+        for language in ("ru", "en"):
+            for difficulty in (1, 2, 3):
+                texts = []
+                for _ in range(9):
+                    result = self.post("/api/typing/start", {
+                        "language": language, "difficulty": difficulty,
+                    }, admin["csrf"])
+                    text = result["text"]
+                    self.assertTrue(200 <= len(text) <= 300)
+                    self.assertEqual(any(c.isdigit() for c in text), difficulty > 1)
+                    self.assertEqual(any(c in "%+!#№$" for c in text), difficulty == 3)
+                    texts.append(text)
+                self.assertEqual(len(set(texts[:8])), 8)
+                self.assertNotIn(texts[8], texts[5:8])
+
     def test_teacher_typing_best_is_public_and_separate_from_students(self):
         board_path = '/api/leaderboard?language=ru&difficulty=1'
         self.assertIsNone(self.get(board_path)['teacher_cpm'])

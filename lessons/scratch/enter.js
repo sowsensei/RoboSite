@@ -41,9 +41,9 @@ async function refresh() {
 }
 if (session.role === "student") {
   if (cards.length) link.hidden = true;
-  const player = document.querySelector("video");
+  const players = document.querySelectorAll("video");
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) player?.pause();
+    if (document.hidden) players.forEach(player => player.pause());
     else if (cards.length) refresh().catch(() => {});
   });
   await refresh();

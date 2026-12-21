@@ -38,8 +38,9 @@
       border-color: var(--ginger-600);
     }
 
-    #lesson-video { scroll-margin-top: 80px; }
-    .part-links a[aria-current] { color: var(--ink); text-decoration-thickness: 3px; }
+    .lesson-part { scroll-margin-top: 85px; }
+    #part-2 { margin-top: 36px; }
+    .lesson-part time { font-size: 1rem; color: var(--cyan-700); white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -73,40 +74,45 @@
     </nav>
     <script type="module" src="enter.js"></script>
 
-    <nav class="part-links d-flex flex-wrap gap-3 mb-3" aria-label="Части урока">
-      <a href="#part-1" aria-current="true">1. Первые отскоки · 17:39</a>
-      <a href="#part-2">2. Отскоки под углом · 24:03</a>
-    </nav>
-    <div class="video-wrap mb-3">
-      <video id="lesson-video" controls playsinline preload="metadata" width="1440" height="810"
-             poster="/assets/video/arkanoid-1.webp" src="/assets/video/arkanoid-1.mp4"
-             aria-label="Арканоид · Часть 1"></video>
-    </div>
-    <p>Нажми зелёный флаг и пробел. Двигай платформу стрелками ← и →. После промаха во второй части снова нажми пробел.</p>
+    <section class="lesson-part" id="part-1" aria-labelledby="title-1">
+      <h2 class="h4" id="title-1">Часть 1. Первые отскоки <time datetime="PT17M39S">17:39</time></h2>
+      <div class="video-wrap mb-3">
+        <video controls playsinline preload="metadata" width="1440" height="810"
+               poster="/assets/video/arkanoid-1.webp" src="/assets/video/arkanoid-1.mp4"
+               aria-labelledby="title-1"></video>
+      </div>
+      <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-1" data-part="1" data-video="/assets/video/arkanoid-1.mp4">
+        <button type="button" data-time="0"><span>0:00</span> Платформа, мяч и блок</button>
+        <button type="button" data-time="253.5"><span>4:13</span> Границы поля</button>
+        <button type="button" data-time="397.5"><span>6:37</span> Управление стрелками</button>
+        <button type="button" data-time="565"><span>9:25</span> Как остановиться у стены</button>
+        <button type="button" data-time="704"><span>11:44</span> Первый отскок</button>
+        <button type="button" data-time="905"><span>15:05</span> Мяч и платформа</button>
+      </div>
+      <p>Нажми зелёный флаг и пробел. Двигай платформу стрелками ← и →.</p>
+    </section>
     <div class="d-flex flex-wrap gap-3 mb-4">
       <a href="../../content/scratch/lessons/03-arkanoid/assets.zip" download>Рисунки для игры (ZIP)</a>
       <a id="teacher-materials" hidden href="../../content/scratch/lessons/03-arkanoid/Materials.zip" download>Проекты по этапам и шаги урока (ZIP)</a>
     </div>
-    <h2 class="h4" id="title-1">Часть 1. Первые отскоки</h2>
-    <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-1" data-part="1" data-video="/assets/video/arkanoid-1.mp4">
-      <button type="button" data-time="0"><span>0:00</span> Платформа, мяч и блок</button>
-      <button type="button" data-time="253.5"><span>4:13</span> Границы поля</button>
-      <button type="button" data-time="397.5"><span>6:37</span> Управление стрелками</button>
-      <button type="button" data-time="565"><span>9:25</span> Как остановиться у стены</button>
-      <button type="button" data-time="704"><span>11:44</span> Первый отскок</button>
-      <button type="button" data-time="905"><span>15:05</span> Мяч и платформа</button>
-    </div>
-    <h2 class="h4" id="title-2">Часть 2. Отскоки под углом</h2>
-    <p>Продолжай в своём проекте из первой части. Если ты сохранил его на компьютере, открой файл «Отскок.sb3».</p>
-    <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-2" data-part="2" data-video="/assets/video/arkanoid-2.mp4">
-      <button type="button" data-time="0"><span>0:00</span> Куда смотрит мяч?</button>
-      <button type="button" data-time="134"><span>2:14</span> Потолок и платформа</button>
-      <button type="button" data-time="263"><span>4:23</span> Левая и правая стены</button>
-      <button type="button" data-time="464"><span>7:44</span> Попадание в блок</button>
-      <button type="button" data-time="728.5"><span>12:08</span> Стена из клонов</button>
-      <button type="button" data-time="936.5"><span>15:36</span> Счёт и попытки</button>
-      <button type="button" data-time="1174"><span>19:34</span> Победа и проигрыш</button>
-    </div>
+    <section class="lesson-part" id="part-2" aria-labelledby="title-2">
+      <h2 class="h4" id="title-2">Часть 2. Отскоки под углом <time datetime="PT24M03S">24:03</time></h2>
+      <div class="video-wrap mb-3">
+        <video controls playsinline preload="metadata" width="1440" height="810"
+               poster="/assets/video/arkanoid-2.webp" src="/assets/video/arkanoid-2.mp4"
+               aria-labelledby="title-2"></video>
+      </div>
+      <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-2" data-part="2" data-video="/assets/video/arkanoid-2.mp4">
+        <button type="button" data-time="0"><span>0:00</span> Куда смотрит мяч?</button>
+        <button type="button" data-time="134"><span>2:14</span> Потолок и платформа</button>
+        <button type="button" data-time="263"><span>4:23</span> Левая и правая стены</button>
+        <button type="button" data-time="464"><span>7:44</span> Попадание в блок</button>
+        <button type="button" data-time="728.5"><span>12:08</span> Стена из клонов</button>
+        <button type="button" data-time="936.5"><span>15:36</span> Счёт и попытки</button>
+        <button type="button" data-time="1174"><span>19:34</span> Победа и проигрыш</button>
+      </div>
+      <p>Продолжай в проекте из первой части. Если ты сохранил его на компьютере, открой «Отскок.sb3». После промаха нажми пробел для новой подачи.</p>
+    </section>
 
   </div>
 </section>
@@ -114,49 +120,31 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/main.js"></script>
 <script>
-  const player = document.getElementById('lesson-video');
-  const links = [...document.querySelectorAll('.part-links a')];
-  const parts = [...document.querySelectorAll('.scratch-chapters')];
-  let current = parts[0];
-
-  function markChapter() {
-    const active = [...current.children].findLast(button => Number(button.dataset.time) <= player.currentTime);
-    const previous = document.querySelector('.scratch-chapters [aria-current]');
-    if (previous === active) return;
-    previous?.removeAttribute('aria-current');
-    active?.setAttribute('aria-current', 'step');
-  }
-
-  function showPart(part, time, play) {
-    if (current !== part) {
-      current = part;
-      player.poster = part.dataset.video.replace('.mp4', '.webp');
-      player.src = part.dataset.video;
-      player.setAttribute('aria-label', 'Арканоид · Часть ' + part.dataset.part);
+  const players = document.querySelectorAll('.lesson-part video');
+  for (const player of players) {
+    const chapters = [...player.closest('.lesson-part').querySelectorAll('button[data-time]')];
+    let active;
+    function markChapter() {
+      const next = chapters.findLast(button => Number(button.dataset.time) <= player.currentTime);
+      if (next === active) return;
+      active?.removeAttribute('aria-current');
+      next?.setAttribute('aria-current', 'step');
+      active = next;
     }
-    player.currentTime = time;
-    links.forEach((link, i) => {
-      if (parts[i] === part) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+    for (const button of chapters) {
+      button.onclick = () => {
+        player.currentTime = Number(button.dataset.time);
+        player.play().catch(() => {});
+        player.scrollIntoView({ block: 'center' });
+      };
+    }
+    player.addEventListener('play', () => {
+      for (const other of players) if (other !== player) other.pause();
     });
-    history.replaceState(null, '', '#part-' + part.dataset.part);
+    player.addEventListener('timeupdate', markChapter);
+    player.addEventListener('seeked', markChapter);
     markChapter();
-    player.scrollIntoView({ block: 'center' });
-    if (play) player.play().catch(() => {});
   }
-
-  parts.forEach((part, i) => {
-    links[i].onclick = event => {
-      event.preventDefault();
-      showPart(part, 0, true);
-    };
-    for (const button of part.children)
-      button.onclick = () => showPart(part, Number(button.dataset.time), true);
-  });
-  player.addEventListener('timeupdate', markChapter);
-  player.addEventListener('seeked', markChapter);
-  if (location.hash === '#part-2') showPart(parts[1], 0, false);
-  else markChapter();
 </script>
 </body>
 </html>

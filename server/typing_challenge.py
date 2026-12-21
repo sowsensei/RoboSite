@@ -1,50 +1,30 @@
-import itertools
+import json
 import secrets
 import time
 
-# Фрагменты составляются случайным образом в текст примерно на 200–300 символов.
-CHALLENGE_PARTS = {
-    "ru": {
-        1: [
-            "В мастерской ребята собирают робота и обсуждают, как он будет двигаться по дорожке.",
-            "Сначала команда проверяет колёса, затем помогает машине найти дорогу к яркой звезде.",
-            "Если робот повернул не туда, ученики спокойно исправляют команду и пробуют ещё раз.",
-            "После работы друзья показывают друг другу модели и рассказывают о своих открытиях.",
-        ],
-        2: [
-            "Робот-01 проехал 12 клеток по дорожке и нашёл 3 яркие звезды около синего домика.",
-            "Команда-7 собрала 24 детали, а затем проверила 2 мотора и 4 колеса своей модели.",
-            "На экране появился счёт = 15, когда маленький робот преодолел 5 сложных препятствий.",
-            "За 10 минут ребята построили мост длиной 30 клеток и запустили по нему 2 машины.",
-        ],
-        3: [
-            'Команда "Искра" выполнила задание №7 и получила 95% за точность своего робота!',
-            "В файле robot_01.txt записано: 12 + 8 = 20, а цена детали составляет $5.",
-            'Ученик спросил: "Готов?" Затем нажал Shift + 2 и ввёл robot@example.com.',
-            "Задание №3 выполнено на 100%! Имя проекта: robo_team_42, счёт = 15.",
-        ],
-    },
-    "en": {
-        1: [
-            "In the workshop the children build a robot and discuss how it will move along a path.",
-            "First the team checks its wheels, then helps the machine find a bright and shining star.",
-            "If the robot takes a wrong turn, the pupils calmly fix the command and try it once again.",
-            "After the lesson the friends share their models and explain what they have discovered.",
-        ],
-        2: [
-            "Robot-01 travels 12 squares along the path and finds 3 stars beside the blue house.",
-            "Team-7 collects 24 blocks, checks 2 motors and attaches 4 wheels to its new machine.",
-            "The screen shows score = 15 after the little robot passes 5 difficult obstacles.",
-            "In 10 minutes the team builds a bridge 30 squares long and sends 2 cars across.",
-        ],
-        3: [
-            'Team "Spark" finished task #7 and achieved 95% accuracy with its small robot!',
-            "The file robot_01.txt says 12 + 8 = 20, and the price of one part is $5.",
-            'A student asked "Ready?" and typed robot@example.com by pressing Shift + 2.',
-            "Task #3 is 100% complete! The project name is robo_team_42 and the score = 15.",
-        ],
-    },
-}
+from typing_texts import STORIES
+
+
+def next_text(db, participant, language, difficulty):
+    # Keep the rotation across logins, separate from short-lived attempts.
+    key = (participant, language, difficulty)
+    row = db.execute(
+        "SELECT seen FROM typing_rotation WHERE participant=? AND language=? AND difficulty=?", key
+    ).fetchone()
+    seen = json.loads(row["seen"]) if row else []
+    stories = STORIES[language]
+    available = [i for i in range(len(stories)) if i not in seen]
+    if not available:
+        # Start a new round away from the stories used most recently.
+        available = [i for i in range(len(stories)) if i not in seen[-3:]]
+        seen = []
+    index = secrets.choice(available)
+    db.execute(
+        "INSERT OR REPLACE INTO typing_rotation(participant,language,difficulty,seen) VALUES(?,?,?,?)",
+        (*key, json.dumps([*seen, index])),
+    )
+    story = stories[index]
+    return story[0] + " " + story[difficulty]
 
 
 def handle_typing(handler, db, path, data, session):
@@ -54,18 +34,10 @@ def handle_typing(handler, db, path, data, session):
     participant = f"admin:{session_hash}" if teacher else session["user_id"]
     if path == "/api/typing/start":
         language, difficulty = data.get("language"), data.get("difficulty")
-        if language not in CHALLENGE_PARTS or difficulty not in (1, 2, 3):
+        if language not in STORIES or type(difficulty) is not int or difficulty not in (1, 2, 3):
             raise ValueError("Выберите язык и сложность.")
         db.execute("BEGIN IMMEDIATE")
-        parts = CHALLENGE_PARTS[language][difficulty]
-        previous = db.execute(
-            "SELECT text FROM typing_challenges WHERE user_id=? AND language=? AND difficulty=? ORDER BY started DESC LIMIT 1",
-            (participant, language, difficulty),
-        ).fetchone()
-        candidates = [" ".join(choice) for choice in itertools.permutations(parts, 3)]
-        if previous:
-            candidates = [text for text in candidates if text != previous["text"]]
-        text = secrets.choice(candidates)
+        text = next_text(db, "teacher" if teacher else participant, language, difficulty)
         challenge_id = secrets.token_urlsafe(24)
         db.execute(
             "DELETE FROM typing_challenges WHERE user_id=? OR started<?",

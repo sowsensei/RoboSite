@@ -53,6 +53,8 @@ def initialise():
         CREATE INDEX IF NOT EXISTS latest_activity ON activity(user_id,created DESC,id DESC);
         CREATE TABLE IF NOT EXISTS progress (user_id TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL,
           updated INTEGER NOT NULL, PRIMARY KEY(user_id, kind), FOREIGN KEY(user_id) REFERENCES users(id));
+        CREATE TABLE IF NOT EXISTS typing_rotation (participant TEXT NOT NULL, language TEXT NOT NULL,
+          difficulty INTEGER NOT NULL, seen TEXT NOT NULL, PRIMARY KEY(participant,language,difficulty));
         CREATE TABLE IF NOT EXISTS typing_challenges (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, session_hash TEXT NOT NULL,
           language TEXT NOT NULL, difficulty INTEGER NOT NULL, text TEXT NOT NULL, started REAL NOT NULL, used INTEGER NOT NULL DEFAULT 0);
         CREATE TABLE IF NOT EXISTS typing_results (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL, language TEXT NOT NULL,
