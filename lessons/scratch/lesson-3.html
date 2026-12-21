@@ -9,6 +9,38 @@
   <link rel="stylesheet" href="../../css/style.css?v=21">
   <link rel="stylesheet" href="lesson-tabs.css">
   <link rel="stylesheet" href="welcome.css">
+  <style>
+    .scratch-chapters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+      gap: 10px;
+    }
+    .scratch-chapters button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 2px solid var(--sand-300);
+      border-radius: 14px;
+      background: var(--cream-50);
+      color: var(--ink);
+      text-align: left;
+      font-weight: 700;
+    }
+    .scratch-chapters span {
+      min-width: 5ch;
+      color: var(--cyan-700);
+      font-variant-numeric: tabular-nums;
+    }
+    .scratch-chapters button:hover { border-color: var(--ginger-500); }
+    .scratch-chapters button[aria-current] {
+      background: var(--ginger-100);
+      border-color: var(--ginger-600);
+    }
+
+    #lesson-video { scroll-margin-top: 80px; }
+    .part-links a[aria-current] { color: var(--ink); text-decoration-thickness: 3px; }
+  </style>
 </head>
 <body>
 <div id="site-header"></div>
@@ -29,7 +61,7 @@
         <span class="token-reward token-reward-lg"><img src="../../assets/img/token.png" alt="токен">+1 токен за выполнение</span>
       </div>
     </div>
-    <p class="lead">Классика! Платформа, шарик, блоки — создаём легендарную игру.</p>
+    <p class="lead">Нарисуем игровое поле, научим мяч отскакивать под углом и разобьём стену из 35 блоков.</p>
   </div>
 </section>
 
@@ -41,68 +73,90 @@
     </nav>
     <script type="module" src="enter.js"></script>
 
-    <div class="lesson-flow">
-      <div class="lesson-flow-step">
-        <div class="lesson-flow-num">1</div>
-        <div class="lesson-flow-text">
-          <div class="lesson-flow-title">Управление мышью</div>
-          <div class="lesson-flow-desc">Привязываем платформу к курсору и держим её в границах поля</div>
-        </div>
-      </div>
-      <div class="lesson-flow-arrow">→</div>
-      <div class="lesson-flow-step">
-        <div class="lesson-flow-num">2</div>
-        <div class="lesson-flow-text">
-          <div class="lesson-flow-title">Отражение шарика</div>
-          <div class="lesson-flow-desc">Считаем углы отскока от стен и от платформы</div>
-        </div>
-      </div>
-      <div class="lesson-flow-arrow">→</div>
-      <div class="lesson-flow-step">
-        <div class="lesson-flow-num">3</div>
-        <div class="lesson-flow-text">
-          <div class="lesson-flow-title">Блоки и клоны</div>
-          <div class="lesson-flow-desc">Расставляем ряды блоков клонами и разрушаем их при попадании</div>
-        </div>
-      </div>
-      <div class="lesson-flow-arrow">→</div>
-      <div class="lesson-flow-step">
-        <div class="lesson-flow-num">4</div>
-        <div class="lesson-flow-text">
-          <div class="lesson-flow-title">Уровни</div>
-          <div class="lesson-flow-desc">Собираем систему уровней и условие победы</div>
-        </div>
-      </div>
-      <div class="lesson-flow-arrow">→</div>
-      <div class="lesson-flow-step">
-        <div class="lesson-flow-num">5</div>
-        <div class="lesson-flow-text">
-          <div class="lesson-flow-title">Жизни и счёт</div>
-          <div class="lesson-flow-desc">Ведём переменные жизней и очков, обрабатываем проигрыш</div>
-        </div>
-      </div>
+    <nav class="part-links d-flex flex-wrap gap-3 mb-3" aria-label="Части урока">
+      <a href="#part-1" aria-current="true">1. Первые отскоки · 17:39</a>
+      <a href="#part-2">2. Отскоки под углом · 24:03</a>
+    </nav>
+    <div class="video-wrap mb-3">
+      <video id="lesson-video" controls playsinline preload="metadata" width="1440" height="810"
+             poster="/assets/video/arkanoid-1.webp" src="/assets/video/arkanoid-1.mp4"
+             aria-label="Арканоид · Часть 1"></video>
     </div>
-
-    <div class="d-flex justify-content-end mb-3">
-      <a href="../../content/scratch/lessons/03-arkanoid/assets.zip" class="btn-download zip" download>
-        📦 Материалы к уроку (.zip)
-      </a>
+    <p>Нажми зелёный флаг и пробел. Двигай платформу стрелками ← и →. После промаха во второй части снова нажми пробел.</p>
+    <div class="d-flex flex-wrap gap-3 mb-4">
+      <a href="../../content/scratch/lessons/03-arkanoid/assets.zip" download>Рисунки для игры (ZIP)</a>
+      <a id="teacher-materials" hidden href="../../content/scratch/lessons/03-arkanoid/Materials.zip" download>Проекты по этапам и шаги урока (ZIP)</a>
     </div>
-
-    <div class="video-wrap mb-4">
-      <video controls playsinline preload="none" width="1600" height="674"
-             poster="../../assets/video/arkanoid.webp" aria-label="Видеоурок Arkanoid">
-        <source src="../../assets/video/arkanoid.mp4" type="video/mp4">
-        <a href="../../assets/video/arkanoid.mp4">Открыть видео Arkanoid</a>
-      </video>
+    <h2 class="h4" id="title-1">Часть 1. Первые отскоки</h2>
+    <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-1" data-part="1" data-video="/assets/video/arkanoid-1.mp4">
+      <button type="button" data-time="0"><span>0:00</span> Платформа, мяч и блок</button>
+      <button type="button" data-time="253.5"><span>4:13</span> Границы поля</button>
+      <button type="button" data-time="397.5"><span>6:37</span> Управление стрелками</button>
+      <button type="button" data-time="565"><span>9:25</span> Как остановиться у стены</button>
+      <button type="button" data-time="704"><span>11:44</span> Первый отскок</button>
+      <button type="button" data-time="905"><span>15:05</span> Мяч и платформа</button>
+    </div>
+    <h2 class="h4" id="title-2">Часть 2. Отскоки под углом</h2>
+    <p>Продолжай в своём проекте из первой части. Если ты сохранил его на компьютере, открой файл «Отскок.sb3».</p>
+    <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-2" data-part="2" data-video="/assets/video/arkanoid-2.mp4">
+      <button type="button" data-time="0"><span>0:00</span> Куда смотрит мяч?</button>
+      <button type="button" data-time="134"><span>2:14</span> Потолок и платформа</button>
+      <button type="button" data-time="263"><span>4:23</span> Левая и правая стены</button>
+      <button type="button" data-time="464"><span>7:44</span> Попадание в блок</button>
+      <button type="button" data-time="728.5"><span>12:08</span> Стена из клонов</button>
+      <button type="button" data-time="936.5"><span>15:36</span> Счёт и попытки</button>
+      <button type="button" data-time="1174"><span>19:34</span> Победа и проигрыш</button>
     </div>
 
   </div>
 </section>
-
 <div id="site-footer"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/main.js"></script>
+<script>
+  const player = document.getElementById('lesson-video');
+  const links = [...document.querySelectorAll('.part-links a')];
+  const parts = [...document.querySelectorAll('.scratch-chapters')];
+  let current = parts[0];
+
+  function markChapter() {
+    const active = [...current.children].findLast(button => Number(button.dataset.time) <= player.currentTime);
+    const previous = document.querySelector('.scratch-chapters [aria-current]');
+    if (previous === active) return;
+    previous?.removeAttribute('aria-current');
+    active?.setAttribute('aria-current', 'step');
+  }
+
+  function showPart(part, time, play) {
+    if (current !== part) {
+      current = part;
+      player.poster = part.dataset.video.replace('.mp4', '.webp');
+      player.src = part.dataset.video;
+      player.setAttribute('aria-label', 'Арканоид · Часть ' + part.dataset.part);
+    }
+    player.currentTime = time;
+    links.forEach((link, i) => {
+      if (parts[i] === part) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    history.replaceState(null, '', '#part-' + part.dataset.part);
+    markChapter();
+    player.scrollIntoView({ block: 'center' });
+    if (play) player.play().catch(() => {});
+  }
+
+  parts.forEach((part, i) => {
+    links[i].onclick = event => {
+      event.preventDefault();
+      showPart(part, 0, true);
+    };
+    for (const button of part.children)
+      button.onclick = () => showPart(part, Number(button.dataset.time), true);
+  });
+  player.addEventListener('timeupdate', markChapter);
+  player.addEventListener('seeked', markChapter);
+  if (location.hash === '#part-2') showPart(parts[1], 0, false);
+  else markChapter();
+</script>
 </body>
 </html>

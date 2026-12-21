@@ -46,15 +46,22 @@ function video(lesson) {
   const n = Object.keys(lessons).indexOf(lesson);
   const box = $("movie"),
     player = box.querySelector("video");
+  const twoParts = lesson === "arkanoid";
   const storage = key + ":video";
+  let part = twoParts && localStorage.getItem(storage + ":part") === "2" ? "2" : "1";
+  const positionKey = () => twoParts ? storage + ":arkanoid:" + part : storage;
   const lessonUrl = "../lesson-" + (n + 1) + ".html";
   const link = el("a", "▶ Видеоурок ↗", bar, { href: lessonUrl, id: "lesson" });
   pairTabs(lesson, "project", link);
   button("Видео поверх", bar, () => {
     if (!player.src) {
-      player.src = "/assets/video/" + ["geometry-iskra", "scratch-flight", "arkanoid"][n] + ".mp4";
-      player.currentTime = Number(localStorage.getItem(storage)) || 0;
-      player.ontimeupdate = () => localStorage.setItem(storage, player.currentTime);
+      player.src = twoParts
+        ? "/assets/video/arkanoid-" + part + ".mp4"
+        : "/assets/video/" + ["geometry-iskra", "scratch-flight"][n] + ".mp4";
+      player.currentTime = Number(localStorage.getItem(positionKey())) || 0;
+      player.ontimeupdate = () => {
+        if (player.readyState) localStorage.setItem(positionKey(), player.currentTime);
+      };
       fetch(lessonUrl)
         .then((r) => r.text())
         .then((html) => {
@@ -63,12 +70,29 @@ function video(lesson) {
           if (!chapters.length) return;
           const select = el("select", "", box, { ariaLabel: "Главы урока" });
           el("option", "Перейти к главе…", select, { value: "" });
-          for (const chapter of chapters)
-            el("option", chapter.innerText, select, { value: chapter.dataset.time });
+          const groups = new Map();
+          for (const chapter of chapters) {
+            const group = chapter.closest("[data-part]");
+            if (group && !groups.has(group))
+              groups.set(group, el("optgroup", "", select, {
+                label: doc.getElementById(group.getAttribute("aria-labelledby")).textContent,
+              }));
+            const option = el("option", chapter.textContent.trim(), groups.get(group) || select, {
+              value: chapter.dataset.time,
+            });
+            if (group) Object.assign(option.dataset, group.dataset);
+          }
           select.onchange = () => {
             if (select.value) {
+              const target = select.selectedOptions[0].dataset;
+              if (target.part && target.part !== part) {
+                part = target.part;
+                localStorage.setItem(storage + ":part", part);
+                player.src = target.video;
+              }
               player.currentTime = Number(select.value);
-              player.play();
+              select.selectedIndex = 0;
+              player.play().catch(() => {});
             }
           };
         })
