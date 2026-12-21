@@ -285,7 +285,7 @@ class Handler(BaseHTTPRequestHandler):
 
         path = unquote(path)
         target = (ROOT / path.lstrip("/")).resolve()
-        if target == MATERIALS:
+        if target in (MATERIALS, ROOT / "content/scratch/lessons/03-arkanoid/Materials.zip"):
             with connect() as db:
                 session = self.session(db)
                 if not session or session["role"] != "admin":

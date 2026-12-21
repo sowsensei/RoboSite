@@ -73,9 +73,10 @@ class PortalTest(unittest.TestCase):
             self.post(path, {'action':'create','title':'Extra'}, first['csrf'])
         own = {'action':'create', 'lesson':'own'}
         self.assertEqual(self.post(path, own, first['csrf']), self.post(path, own, first['csrf']))
-        with self.assertRaises(urllib.error.HTTPError) as denied:
-            self.client.open(self.base + '/content/scratch/lessons/02-flappy-bird/Materials.zip')
-        self.assertEqual(denied.exception.code, 403)
+        for lesson in ('02-flappy-bird', '03-arkanoid'):
+            with self.assertRaises(urllib.error.HTTPError) as denied:
+                self.client.open(self.base + f'/content/scratch/lessons/{lesson}/Materials.zip')
+            self.assertEqual(denied.exception.code, 403)
         create = {'action':'create','lesson':'flappy','owner':users[1]['id']}
         pid = self.post(path, create, first['csrf'])['id']
         for action in ('archive','rename'):
