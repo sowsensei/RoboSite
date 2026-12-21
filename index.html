@@ -7,7 +7,7 @@
   <title>Кружок робототехники — Марковская СОШ</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body class="landing-body">
 <div id="site-header"></div>
@@ -77,7 +77,7 @@
   <section class="leaderboards" aria-labelledby="leaderboards-title">
     <div class="leaderboards-heading"><h2 id="leaderboards-title">🏆 Лидеры кружка</h2><p>Заработанные токены и лучшие результаты зачёта по печати.</p></div>
     <div class="leaderboards-grid">
-      <article class="leaderboard-card"><h3>🪙 По токенам</h3><p>Всего заработано за задания</p><ol id="leaders-tokens"><li>Загружаем результаты…</li></ol></article>
+      <article class="leaderboard-card"><h3>🪙 По токенам</h3><p>Всего заработано за задания</p><ol id="leaders-tokens" tabindex="0" aria-label="Лидеры по токенам"><li>Загружаем результаты…</li></ol></article>
       <article class="leaderboard-card">
         <h3>⌨️ По скорости печати</h3>
         <div class="leaderboard-filters"><label>Язык <select id="leaders-language"><option value="ru">Русский</option><option value="en">Английский</option></select></label><label>Сложность <select id="leaders-difficulty"><option value="1">1 · Буквы</option><option value="2">2 · Цифры</option><option value="3">3 · Shift</option></select></label></div>
@@ -85,7 +85,7 @@
           <span>Результат преподавателя</span>
           <strong id="leaders-teacher-score"></strong>
         </div>
-        <ol id="leaders-typing"><li>Загружаем результаты…</li></ol>
+        <ol id="leaders-typing" tabindex="0" aria-label="Лидеры по скорости печати"><li>Загружаем результаты…</li></ol>
       </article>
     </div>
   </section>
@@ -102,6 +102,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/main.js?v=3"></script>
 <script src="/js/typing-modal.js"></script>
-<script src="/js/leaderboard.js?v=3"></script>
+<script src="/js/leaderboard.js?v=4"></script>
 </body>
 </html>

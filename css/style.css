@@ -1908,7 +1908,17 @@ kbd {
 .leaderboards-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
 .leaderboard-card { border:2px solid var(--ink); border-radius:14px; padding:18px; background:#fff; box-shadow:var(--pop-sm); }
 .leaderboard-card h3 { font-size:1.1rem; margin:0 0 8px; }
-.leaderboard-card ol { margin:12px 0 0; padding-left:1.6rem; }
+.leaderboard-card ol {
+  margin:12px 0 0;
+  padding:0 8px 0 1.8rem;
+}
+.leaderboard-card ol:has(> li:nth-child(7)) {
+  max-height:calc(6 * (38px + 10px)); /* аватар и отступы строки */
+  overflow-y:auto;
+  scrollbar-color:var(--cyan-700) var(--cream-50);
+}
+.leaderboard-card ol:focus-visible { outline:2px solid var(--cyan-700); outline-offset:3px; }
+.leaderboard-identity { overflow-wrap:anywhere; }
 .leaderboard-card li { padding:5px 0; }
 .leaderboard-row { display:flex; justify-content:space-between; gap:12px; }
 .leaderboard-row strong { white-space:nowrap; color:#006b89; }

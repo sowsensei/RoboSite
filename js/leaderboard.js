@@ -26,6 +26,7 @@
       if (!response.ok) throw new Error('недоступно');
       var data = await response.json(); if (request !== sequence) return;
       render(tokens, data.tokens, 'earned', ' 🪙'); render(typing, data.typing, 'cpm', ' зн/мин');
+      typing.scrollTop = 0;
       if (Number.isInteger(data.teacher_cpm)) {
         teacherScore.textContent = data.teacher_cpm + ' зн/мин';
         teacher.hidden = false;
