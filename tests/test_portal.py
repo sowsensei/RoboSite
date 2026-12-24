@@ -51,6 +51,28 @@ class PortalTest(unittest.TestCase):
         self.post('/api/login', {'code':code, 'admin':admin})
         return self.get('/api/session')
 
+    def test_scratch_sandbox_scripts_without_session(self):
+        assets = ROOT / 'lessons/scratch/gui/static/assets'
+        names = ('runner', 'measure-svg', 'paper-core.min', 'paper-import')
+        if not assets.is_dir():
+            self.skipTest('Scratch GUI is not installed')
+        for name in names:
+            matches = list(assets.glob(name + '.*.js'))
+            self.assertEqual(len(matches), 1, name)
+            request = urllib.request.Request(
+                self.base + '/static/assets/' + matches[0].name + '?resource',
+                headers={'Origin': 'null'},
+            )
+            with self.client.open(request) as response:
+                self.assertEqual(response.status, 200)
+                self.assertIn('javascript', response.headers['Content-Type'])
+                self.assertEqual(response.read(), matches[0].read_bytes())
+        for path in ('/static/assets/other.0123456789abcdef0123.js',
+                     '/lessons/scratch/gui/scratch-gui-standalone.js'):
+            with self.assertRaises(urllib.error.HTTPError) as denied:
+                self.client.open(self.base + path)
+            self.assertEqual(denied.exception.code, 403)
+
     def test_labyrinth_lesson(self):
         admin = self.login(self.admin_code, True)
         student = self.post('/api/admin/create', {

@@ -7,6 +7,7 @@ import hmac
 import json
 import mimetypes
 import os
+import re
 import secrets
 import sys
 import time
@@ -47,6 +48,12 @@ PROTECTED = (
     "/content/",
     "/js/python/",
     "/assets/video/",
+)
+
+# Scratch's sandboxed iframe has an opaque origin and may not send the portal
+# session cookie. These are public library scripts, not project data.
+SCRATCH_SANDBOX_SCRIPT = re.compile(
+    r"/static/assets/(?:runner|measure-svg|paper-core\.min|paper-import)\.[0-9a-f]{20}\.js"
 )
 
 
@@ -116,6 +123,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(404)
         trailing = path.endswith("/")
         path = posixpath.normpath("/" + path.lstrip("/"))
+        scratch_sandbox_script = bool(SCRATCH_SANDBOX_SCRIPT.fullmatch(path))
         # Standalone Scratch uses root-relative URLs for worker bundles and icons.
         if path.startswith(("/chunks/", "/static/")) or path == "/extension-worker.js":
             path = "/lessons/scratch/gui" + path
@@ -254,7 +262,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if (
                 any(path == prefix.rstrip("/") or path.startswith(prefix) for prefix in PROTECTED)
-                and not session
+                and not session and not scratch_sandbox_script
             ):
                 course_root = path.startswith("/lessons/") and path + "/" in PROTECTED
                 if path.endswith((".html", "/")) or course_root:
