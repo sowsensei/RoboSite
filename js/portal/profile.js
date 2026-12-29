@@ -87,14 +87,16 @@ export function initProfile(session) {
 }
 
 function renderPortrait(target, user, avatar, effect) {
+  if (target.dataset.avatar === avatar && target.dataset.effect === effect) return;
+  target.dataset.avatar = avatar;
   const uploaded = avatar === "uploaded";
   const icon = document.createElement(uploaded ? "img" : "span");
   if (uploaded) {
     icon.src = "/api/avatar/" + encodeURIComponent(user.id);
     icon.alt = "";
   } else icon.className = "avatar-sprite avatar-" + avatar;
-  target.dataset.effect = effect;
   target.replaceChildren(icon);
+  portal.decorateAvatar(target, effect);
 }
 
 function initCollection({ user, avatars }, { collections, effects, tokens }) {

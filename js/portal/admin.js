@@ -185,7 +185,7 @@ async function loadUsers() {
     const portrait = document.createElement("span");
     portrait.className = "avatar-sprite leaderboard-avatar avatar-" +
       (user.avatar === "uploaded" ? "robot" : user.avatar);
-    portrait.dataset.effect = user.effect;
+    portal.decorateAvatar(portrait, user.effect);
     portrait.setAttribute("aria-hidden", "true");
     name.prepend(portrait);
     name.title = "Открыть прогресс · " + user.birth + " · Возраст " + user.age;

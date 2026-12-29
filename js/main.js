@@ -12,7 +12,14 @@
       return r.json().then(function (data) { if (!r.ok) throw Object.assign(new Error(data.error || 'Ошибка запроса.'), {status:r.status}); return data; });
     });
   }
-  window.RoboPortal = { session: getSession, post: api };
+  function decorateAvatar(node, effect) {
+    node.dataset.effect = effect || 'none';
+    if (!effect || effect === 'none') return;
+    import('./avatar-effects.js').then(({ decorate }) => {
+      if (node.isConnected && node.dataset.effect === effect) decorate(node, effect);
+    });
+  }
+  window.RoboPortal = { session: getSession, post: api, decorateAvatar };
   function include(placeholderId, url) {
     var el = document.getElementById(placeholderId);
     if (!el) return Promise.resolve();
@@ -42,10 +49,15 @@
         var avatarNames = Object.keys(session.avatars);
         function showAccountAvatar(avatar, effect) {
           account.textContent = session.user.first + ' ' + session.user.last;
-          var icon = document.createElement(avatar === 'uploaded' ? 'img' : 'span');
-          if (avatar === 'uploaded') { icon.src = '/api/avatar/' + encodeURIComponent(session.user.id); icon.alt = ''; }
+          var icon = document.createElement('span');
+          if (avatar === 'uploaded') {
+            var photo = document.createElement('img');
+            photo.src = '/api/avatar/' + encodeURIComponent(session.user.id);
+            photo.alt = '';
+            icon.append(photo);
+          }
           else { icon.className = 'avatar-sprite avatar-' + (avatarNames.indexOf(avatar) >= 0 ? avatar : 'robot'); icon.setAttribute('aria-hidden', 'true'); }
-          icon.dataset.effect = effect || 'none';
+          decorateAvatar(icon, effect);
           icon.classList.add('portal-nav-avatar'); account.prepend(icon);
         }
         showAccountAvatar(session.user.avatar, session.user.effect);

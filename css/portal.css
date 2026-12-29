@@ -130,7 +130,7 @@ details[open] > :is(.track-summary,.group-summary)::after { transform:rotate(225
 
 .portal-card .student-name { display:flex; align-items:center; gap:12px; }
 .student-name .leaderboard-avatar { width:30px; height:30px; flex-basis:30px; }
-#current-avatar > *, #preview-avatar > *, #locked-avatar > *, .choice-portrait > * {
+:is(#current-avatar,#preview-avatar,#locked-avatar,.choice-portrait) > :not(canvas) {
   display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit;
 }
 #current-avatar { font-size:26px; }
@@ -146,11 +146,12 @@ details[open] > :is(.track-summary,.group-summary)::after { transform:rotate(225
   background:transparent; color:inherit; font-size:.72rem; border:2px solid transparent; border-radius:14px;
 }
 .choice-portrait, #preview-avatar, #locked-avatar { display:block; width:46px; height:46px; border-radius:10px; font-size:16px; }
+#preview-avatar, #locked-avatar { width:68px; height:68px; border-radius:15px; margin:4px 8px; }
 .portrait-list button:hover { border-color:var(--night-edge, #ffb868); }
 .portrait-list button[aria-pressed=true] { border-color:#f58a20; background:#ffad4424; }
 .effect-panel, .locked-preview, .locked-effects { padding:16px; border-radius:16px; background:#201c32; color:#fff; }
 .effect-panel .portrait-list, .locked-effects { gap:4px; }
-:is(#effects,.locked-effects) button { width:78px; padding:12px 0 6px; line-height:1.3; }
+:is(#effects,.locked-effects) button { width:78px; padding:16px 0 6px; line-height:1.3; }
 #first-effect:not(:empty) { display:block; margin-top:10px; }
 .collection-actions { margin-top:16px; border-top:1px solid var(--night-edge, #ecdfcd); padding-top:16px; }
 .collection-actions small { display:block; }
@@ -170,26 +171,3 @@ details[open] > :is(.track-summary,.group-summary)::after { transform:rotate(225
   :is(#avatars,#locked-bundles .portrait-list:not(.locked-effects)) .choice-portrait { width:40px; height:40px; }
   #apply-look { width:100%; }
 }
-
-/* Keep particles on the larger portraits only. */
-:is(#current-avatar,#preview-avatar,.choice-portrait):is([data-effect="emerald"],[data-effect="sparks"],[data-effect="portal"],[data-effect="legend"])::before {
-  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-  background:radial-gradient(circle at 8% 44%, white 2px, transparent 3px),
-    radial-gradient(circle at 78% 92%, white 2px, transparent 3px),
-    radial-gradient(circle at 25% 7%, white 1px, transparent 2px),
-    radial-gradient(circle at 94% 65%, white 1px, transparent 2px);
-  filter:drop-shadow(0 0 3px var(--rim));
-}
-[data-effect="portal"]::before { box-shadow:inset 0 0 12px #9d4bff; }
-[data-effect="emerald"]::before { border:4px dotted #87ffd7; }
-[data-effect="legend"]::before { border:3px double #fff2a1; }
-@media (prefers-reduced-motion:no-preference) {
-  :is(#current-avatar,#preview-avatar,.choice-portrait)[data-effect]::before {
-    animation:portrait-glints 1.8s ease-in-out infinite alternate;
-  }
-  :is(#current-avatar,#preview-avatar,.choice-portrait)[data-effect="storm"]::after {
-    animation:portrait-bolt 3s ease-in-out infinite;
-  }
-}
-@keyframes portrait-glints { to { opacity:.4; transform:translateY(-3px); } }
-@keyframes portrait-bolt { 0%,70%,100% { opacity:.65; } 80% { opacity:1; transform:scale(1.3); } }
