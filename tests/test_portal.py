@@ -102,24 +102,44 @@ class PortalTest(unittest.TestCase):
             self.assertEqual(reward[0], 1)
 
     def test_scratch_basketball_lesson(self):
+        self.check_scratch_lesson('basketball', '05-basketball', 5, 'Площадка.sb3', '5. Баскетбол.sb3')
+
+    def test_scratch_lava_lesson(self):
+        self.check_scratch_lesson('lava', '06-lava', 11, 'Старт.sb3', '11. Искра.sb3')
+
+    def check_scratch_lesson(self, lesson, folder_name, count, starter, final):
         admin = self.login(self.admin_code, True)
         student = self.post('/api/admin/create', {
             'first': 'Иван', 'last': 'Тест', 'birth': '2016-01-01',
         }, admin['csrf'])
-        folder = self.base + '/content/scratch/lessons/05-basketball/'
+        folder = self.base + f'/content/scratch/lessons/{folder_name}/'
         with self.client.open(folder + 'Materials.zip') as response:
             with zipfile.ZipFile(io.BytesIO(response.read())) as archive:
-                self.assertEqual(len([n for n in archive.namelist() if n.endswith('.sb3')]), 5)
-                game = archive.read('5. Баскетбол.sb3')
+                self.assertEqual(len([n for n in archive.namelist() if n.endswith('.sb3')]), count)
+                game = archive.read(final)
         self.post('/api/logout', {}, admin['csrf'])
         pupil = self.login(student['code'])
         with self.client.open(folder + 'assets.zip') as response:
             with zipfile.ZipFile(io.BytesIO(response.read())) as assets:
-                with zipfile.ZipFile(io.BytesIO(assets.read('Площадка.sb3'))) as project:
+                with zipfile.ZipFile(io.BytesIO(assets.read(starter))) as project:
                     targets = json.loads(project.read('project.json'))['targets']
-                    self.assertFalse(any(t['blocks'] for t in targets))
+                    if lesson == 'lava':
+                        sprites = {t['name']: t for t in targets}
+                        for name, count in [('Искра', 6), ('Островки', 2)]:
+                            definitions = [b for b in sprites[name]['blocks'].values()
+                                           if isinstance(b, dict) and b['opcode'] == 'procedures_definition']
+                            self.assertEqual(len(definitions), count)
+                            self.assertTrue(all(b['next'] is None for b in definitions))
+                        with zipfile.ZipFile(io.BytesIO(game)) as finished:
+                            result = json.loads(finished.read('project.json'))['targets']
+                            ready = [b for t in result for b in t['blocks'].values()
+                                     if isinstance(b, dict) and b['opcode'] == 'procedures_definition']
+                            self.assertEqual(len(ready), 8)
+                            self.assertTrue(all(b['next'] for b in ready))
+                    else:
+                        self.assertFalse(any(t['blocks'] for t in targets))
         path = '/api/scratch'
-        pid = self.post(path, {'action': 'create', 'lesson': 'basketball'}, pupil['csrf'])['id']
+        pid = self.post(path, {'action': 'create', 'lesson': lesson}, pupil['csrf'])['id']
         self.post(path, dict(action='save', id=pid, revision=0,
                              file=base64.b64encode(game).decode()), pupil['csrf'])
         self.post(path, dict(action='submit', id=pid, revision=1), pupil['csrf'])
@@ -127,7 +147,8 @@ class PortalTest(unittest.TestCase):
         admin = self.login(self.admin_code, True)
         self.post(path, dict(action='accepted', id=pid, revision=2), admin['csrf'])
         with closing(sqlite3.connect(Path(self.tmp.name) / 'portal.sqlite3')) as db:
-            reward = db.execute("SELECT SUM(amount) FROM token_ledger WHERE source='adjust:scratch:basketball'").fetchone()
+            reward = db.execute("SELECT SUM(amount) FROM token_ledger WHERE source=?",
+                                ('adjust:scratch:' + lesson,)).fetchone()
             self.assertEqual(reward[0], 1)
 
     def test_scratch_private_history_and_review(self):
@@ -150,9 +171,14 @@ class PortalTest(unittest.TestCase):
         self.assertTrue(self.get('/api/session')['scratch_welcome_seen'])
         with self.assertRaises(urllib.error.HTTPError):
             self.post(path, {'action':'create','title':'Extra'}, first['csrf'])
+        workshop = {'action': 'create', 'lesson': 'atelier'}
+        workshop_id = self.post(path, workshop, first['csrf'])['id']
+        lava_id = self.post(path, {'action': 'create', 'lesson': 'lava'}, first['csrf'])['id']
+        self.assertNotEqual(workshop_id, lava_id)
+        self.assertEqual(self.post(path, workshop, first['csrf'])['id'], workshop_id)
         own = {'action':'create', 'lesson':'own'}
         self.assertEqual(self.post(path, own, first['csrf']), self.post(path, own, first['csrf']))
-        for lesson in ('02-flappy-bird', '03-arkanoid', '04-labyrinth', '05-basketball'):
+        for lesson in ('02-flappy-bird', '03-arkanoid', '04-labyrinth', '05-basketball', '06-lava', 'atelier'):
             with self.assertRaises(urllib.error.HTTPError) as denied:
                 self.client.open(self.base + f'/content/scratch/lessons/{lesson}/Materials.zip')
             self.assertEqual(denied.exception.code, 403)

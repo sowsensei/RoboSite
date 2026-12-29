@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><script src="/js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Видео · Мастерская — Искра с нуля · Scratch</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../css/style.css?v=29">
+  <link rel="stylesheet" href="lesson-tabs.css?v=29">
+  <link rel="stylesheet" href="welcome.css?v=29">
+  <link rel="stylesheet" href="lesson-parts.css">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-header page-header-compact">
+  <div class="container">
+    <nav class="crumbs">
+      <a href="../index.html">Уроки</a>
+      <span class="sep">›</span>
+      <a href="index.html">Scratch</a>
+    </nav>
+    <div class="header-row">
+      <div class="title-line">
+        <span class="badge-section">Мастерская</span>
+        <h1>Искра с нуля</h1>
+      </div>
+      <div class="header-actions">
+        <span class="token-reward token-reward-lg"><img src="../../assets/img/token.png" alt="токен">+1 токен за выполнение</span>
+      </div>
+    </div>
+    <p class="lead">Нарисуй своего героя и доведи его до монеты, пока не поднялась лава. Начни с пустого проекта. Первые два занятия — с видео, ещё четыре — с инструкциями и проверками.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:980px;">
+    <nav class="lesson-tabs" aria-label="Занятие Scratch">
+      <span aria-current="page">Мастерская</span>
+      <a id="scratch-open" data-lesson="atelier" href="./">Мой проект ↗</a>
+    </nav>
+    <script type="module" src="enter.js"></script>
+
+    <p>Работай в одном проекте все шесть занятий. Файл «Старт.sb3» здесь не нужен. <a href="#climb">Перейти к занятиям 3–6 ↓</a></p>
+    <section class="lesson-part" id="part-1" aria-labelledby="title-1">
+      <h2 class="h4" id="title-1">Занятие 1. Рисуем Искру и второй костюм <time datetime="PT6M23S">6:23</time></h2>
+      <div class="video-wrap mb-3">
+        <video controls playsinline preload="metadata" width="1440" height="810"
+               poster="/assets/video/atelier-1.webp" src="/assets/video/atelier-1.mp4"
+               aria-labelledby="title-1"></video>
+      </div>
+      <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-1" data-part="1" data-video="/assets/video/atelier-1.mp4">
+        <button type="button" data-time="0"><span>0:00</span> Каким получится герой</button>
+        <button type="button" data-time="9"><span>0:09</span> Новый спрайт</button>
+        <button type="button" data-time="31"><span>0:31</span> Растровый режим и масштаб</button>
+        <button type="button" data-time="69"><span>1:09</span> Кисть и размер клетки</button>
+        <button type="button" data-time="98"><span>1:38</span> Силуэт шлема</button>
+        <button type="button" data-time="120.5"><span>2:00</span> Уши и воротник</button>
+        <button type="button" data-time="152"><span>2:32</span> Тело и лапы</button>
+        <button type="button" data-time="192.5"><span>3:12</span> Белая часть шлема</button>
+        <button type="button" data-time="248"><span>4:08</span> Глаза и рюкзак</button>
+        <button type="button" data-time="276.5"><span>4:36</span> Шарф и уши</button>
+        <button type="button" data-time="324"><span>5:24</span> Дублируем костюм</button>
+        <button type="button" data-time="341"><span>5:41</span> Двигаем лапы</button>
+        <button type="button" data-time="370"><span>6:10</span> Сравниваем кадры</button>
+      </div>
+      <p>Нарисуй силуэт, добавь глаза и шарф, а затем измени положение лап в копии костюма. Имена костюмов могут быть любыми. Важно, чтобы при переключении голова оставалась на месте.</p>
+    </section>
+    <p><a id="teacher-materials" hidden href="../../content/scratch/lessons/atelier/Materials.zip" download>Для учителя — 10 проектов по этапам и план занятий (ZIP)</a></p>
+    <section class="lesson-part" id="part-2" aria-labelledby="title-2">
+      <h2 class="h4" id="title-2">Занятие 2. Создаём команду «Шаг» <time datetime="PT4M45S">4:45</time></h2>
+      <div class="video-wrap mb-3">
+        <video controls playsinline preload="metadata" width="1440" height="810"
+               poster="/assets/video/atelier-2.webp" src="/assets/video/atelier-2.mp4"
+               aria-labelledby="title-2"></video>
+      </div>
+      <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-2" data-part="2" data-video="/assets/video/atelier-2.mp4">
+        <button type="button" data-time="0"><span>0:00</span> Зачем свой блок</button>
+        <button type="button" data-time="12"><span>0:12</span> Имя и параметр</button>
+        <button type="button" data-time="39"><span>0:39</span> Определение команды</button>
+        <button type="button" data-time="53.5"><span>0:53</span> Передаём сдвиг</button>
+        <button type="button" data-time="63"><span>1:03</span> Смена костюма и пауза</button>
+        <button type="button" data-time="83"><span>1:23</span> Проверяем 80 и −80</button>
+        <button type="button" data-time="121"><span>2:01</span> Флаг и цикл</button>
+        <button type="button" data-time="149.5"><span>2:29</span> Правая стрелка</button>
+        <button type="button" data-time="192.5"><span>3:12</span> Левая стрелка</button>
+        <button type="button" data-time="224"><span>3:44</span> Проверяем бег</button>
+        <button type="button" data-time="242"><span>4:02</span> Одна пауза для двух направлений</button>
+        <button type="button" data-time="270"><span>4:30</span> Самостоятельная проверка</button>
+      </div>
+      <p>В «Других блоках» создай «Шаг» с параметром «сдвиг». Проверь, что вызовы с числами 80 и −80 возвращают кота в центр. Сохрани игру и продолжай в этом же проекте.</p>
+    </section>
+    <section class="mt-5" id="climb">
+      <h2 class="h4">Продолжение. Собери свою игру с лавой</h2>
+      <p>Оставь свой проект с Искрой и блоком «Шаг». Дальше идут четыре занятия с текстовыми инструкциями. В конце у тебя получится короткая игра с пятью островками. Цель — успеть забрать монету до того, как лава догонит героя.</p>
+      <details class="mb-3">
+        <summary class="fw-bold">3. Прыжок и приземление на землю</summary>
+        <p class="mt-3">У спрайта Искры замени стартовые координаты под флагом на x = −120, y = −120. Нарисуй на фоне полоску земли примерно в 45 шагах от нижнего края. Центр кота чуть выше земли, потому что у него есть лапы.</p>
+        <p>Создай общие переменные «Скорость», «Опора» и «Было Y». В «Других блоках» создай «Прыжок» без параметров. Включай прыжок только с опоры. Иначе при удержании пробела герой полетит вверх.</p>
+        <pre class="text-wrap p-3 border rounded">определить Прыжок
+  если клавиша пробел нажата И Опора = 1
+    задать Скорость значение 13
+  задать Опора значение 0
+  задать Было Y значение (положение y)
+  изменить Скорость на −1
+  изменить y на (Скорость)
+  если положение y &lt; −120
+    установить y в −120
+    задать Скорость значение 0
+    задать Опора значение 1</pre>
+        <p>Вызови блок в отдельном скрипте Искры. Тогда пауза внутри «Шага» не замедлит падение. Перед циклом добавь короткую паузу, чтобы Искра успела перейти на старт.</p>
+        <pre class="text-wrap p-3 border rounded">когда зелёный флаг нажат
+  задать Скорость значение 0
+  задать Опора значение 1
+  ждать 0.2 секунды
+  повторять всегда
+    Прыжок</pre>
+        <p><b>Проверка.</b> Подпрыгни на месте. Во время полёта нажми пробел ещё раз. Второго толчка быть не должно. Попробуй заменить 13 на 9 и сравни высоту. Верни 13 перед следующим занятием.</p>
+      </details>
+      <details class="mb-3">
+        <summary class="fw-bold">4. Рисуем островок и делаем пять копий</summary>
+        <p class="mt-3">Создай спрайт «Островок». В векторном режиме нарисуй прямоугольник шириной 88 и высотой 10 шагов. Поставь его центр на крестик. Добавь светлый кант сверху и несколько тёмных камней снизу. Камни не должны сильно смещать середину рисунка.</p>
+        <p>У островка создай блок «Этаж» с двумя числовыми параметрами «лево» и «высота». Перетащи овалы прямо из шапки определения в поля x и y. Каждая копия запомнит то место, где находился оригинал при её создании.</p>
+        <pre class="text-wrap p-3 border rounded">определить Этаж (лево) (высота)
+  перейти в x: (лево) y: (высота)
+  создать клон самого себя
+
+когда зелёный флаг нажат
+  спрятаться
+  Этаж (−65) (−90)
+  Этаж (−10) (−40)
+  Этаж (45) (10)
+  Этаж (100) (60)
+  Этаж (45) (110)
+
+когда я начинаю как клон
+  показаться</pre>
+        <p><b>Проверка.</b> Видишь пять ступенек? Пока кот проходит сквозь них. Добавь островку переменную «Верх» <b>только для этого спрайта</b>. Под «показаться» задай «Верх» значение «положение y + 20». Это расстояние от центра островка до центра стоящего кота. Подстрой его под размер своего героя.</p>
+      </details>
+      <details class="mb-3">
+        <summary class="fw-bold">5. Как запрыгнуть снизу и остаться сверху</summary>
+        <p class="mt-3">У Искры после вызова «Прыжок» внутри цикла вставь «передать Проверка и ждать». Создай новое сообщение «Проверка». Сразу после прыжка кот проверит все платформы перед следующим движением.</p>
+        <p>У островка открой «Сенсоры». В блоке «… от …» выбери Искру и её положение x или y. Так каждый клон сравнит свои координаты с координатами героя. В «Операторах» найди функцию «модуль» — расстояние слева и справа будет положительным.</p>
+        <p>Создай ещё одну общую переменную «Посадка». Вложи четыре проверки друг в друга. Оригинал островка тоже получает сообщение, поэтому перед созданием клонов задай его локальной переменной «Верх» значение −500. У копий оно уже меняется после появления.</p>
+        <pre class="text-wrap p-3 border rounded">когда я получу Проверка
+  если Скорость &lt; 0
+    если модуль ((положение x от Искра) − положение x) &lt; 44
+      если Было Y &gt; (Верх − 1)
+        если (положение y от Искра) &lt; (Верх + 1)
+          задать Посадка значение (Верх)
+          передать Встать и ждать</pre>
+        <p>Создай сообщение «Встать». Последний скрипт собирается у Искры. Так изменить координату героя может только сам герой.</p>
+        <pre class="text-wrap p-3 border rounded">когда я получу Встать
+  установить y в (Посадка)
+  задать Скорость значение 0
+  задать Опора значение 1</pre>
+        <p><b>Проверка.</b> Прыгни вправо и отпусти стрелку над первым островком. Если кот проходит сквозь него, проверь «Было Y» — его нужно запоминать до изменения высоты. Попробуй пройти все пять ступеней.</p>
+      </details>
+      <details class="mb-3">
+        <summary class="fw-bold">6. Рисуем лаву и монету. Победа и проигрыш</summary>
+        <p class="mt-3">Нарисуй спрайт «Монета» диаметром около 20 шагов. Добавь жёлтый ободок и белый блик. Сделай копию костюма, сожми её по горизонтали к центру. Не меняй центр монеты. Два костюма будут создавать эффект вращения.</p>
+        <pre class="text-wrap p-3 border rounded">когда зелёный флаг нажат
+  перейти в x: 45 y: 145
+  показаться
+  повторять пока не касается Искра
+    следующий костюм
+    ждать 0.12 секунды
+  спрятаться
+  передать Победа</pre>
+        <p>Для спрайта «Лава» нарисуй красный прямоугольник на всю ширину сцены и высотой 300 шагов. Добавь оранжевые волны и жёлтую кромку. При старте центр прямоугольника будет ниже сцены. Занятие верхнего края остаётся видимой.</p>
+        <pre class="text-wrap p-3 border rounded">когда зелёный флаг нажат
+  перейти в x: 0 y: −310
+  перейти на передний слой
+  ждать 2 секунды
+  повторять пока не касается Искра
+    изменить y на 1
+    ждать 0.1 секунды
+  передать Проигрыш</pre>
+        <p>У Искры собери два скрипта. Сначала останови остальные скрипты Искры, чтобы кот замер. Покажи результат две секунды, потом останови всю игру.</p>
+        <pre class="text-wrap p-3 border rounded">когда я получу Победа
+  стоп [другие скрипты спрайта]
+  говорить [Монета моя!] 2 секунды
+  стоп всё
+
+когда я получу Проигрыш
+  стоп [другие скрипты спрайта]
+  говорить [Лава догнала!] 2 секунды
+  стоп всё</pre>
+        <p><b>Проверка.</b> Первый раз останься на месте, второй раз беги за монетой. Проверь оба исхода и перезапуск флагом. Придумай свой маршрут, изменяя только числа в вызовах «Этаж». Перенеси монету к новой финишной платформе.</p>
+      </details>
+      <p>Сохрани игру. В <a href="lesson-6.html">«Пол — это лава!» с камерой и рекордом</a> используется отдельный проект с готовой графикой и частью программ. Там можно посмотреть, как работают движущиеся платформы и прокрутка мира.</p>
+    </section>
+
+
+  </div>
+</section>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/main.js"></script>
+<script type="module" src="lesson-parts.js"></script>
+</body>
+</html>

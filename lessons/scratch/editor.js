@@ -46,11 +46,11 @@ function video(lesson) {
   const n = Object.keys(lessons).indexOf(lesson);
   const box = $("movie"),
     player = box.querySelector("video");
-  const twoParts = lesson === "arkanoid" || lesson === "labyrinth" || lesson === "basketball";
+  const twoParts = ["arkanoid", "labyrinth", "basketball", "lava", "atelier"].includes(lesson);
   const storage = key + ":video";
   let part = twoParts && localStorage.getItem(storage + ":part") === "2" ? "2" : "1";
   const positionKey = () => twoParts ? storage + ":" + lesson + ":" + part : storage;
-  const lessonUrl = "../lesson-" + (n + 1) + ".html";
+  const lessonUrl = lesson === "atelier" ? "../atelier.html" : "../lesson-" + (n + 1) + ".html";
   const link = el("a", "▶ Видеоурок ↗", bar, { href: lessonUrl, id: "lesson" });
   pairTabs(lesson, "project", link);
   button("Видео поверх", bar, () => {

@@ -35,6 +35,16 @@
               "tokens": 1
             },
             {
+              "id": "scratch:atelier",
+              "title": "Искра с нуля",
+              "tokens": 1
+            },
+            {
+              "id": "scratch:lava",
+              "title": "Пол — это лава!",
+              "tokens": 1
+            },
+            {
               "id": "scratch:own",
               "title": "Собственная игра",
               "tokens": 1
