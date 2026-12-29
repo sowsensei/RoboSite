@@ -3,6 +3,7 @@ export const lessons = {
   flappy: "Flappy Bird",
   arkanoid: "Arkanoid",
   labyrinth: "Лабиринт",
+  basketball: "Баскетбол",
   own: "Моя игра",
 };
 export const labels = {

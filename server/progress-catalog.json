@@ -30,6 +30,11 @@
               "tokens": 1
             },
             {
+              "id": "scratch:basketball",
+              "title": "Баскетбол",
+              "tokens": 1
+            },
+            {
               "id": "scratch:own",
               "title": "Собственная игра",
               "tokens": 1
