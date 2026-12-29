@@ -27,7 +27,7 @@ function lessonsPanel(group) {
 
 export const courses = {
   start: "Старт", scratch: "Scratch", python: "Python", lego: "LEGO EV3",
-  solidcraft: "SolidCraft", photocraft: "PhotoCraft", printing: "3D-печать", typing: "Зачёт по печати",
+  solidcraft: "SolidCraft", photocraft: "PhotoCraft", wordcraft: "WordCraft", printing: "3D-печать", typing: "Зачёт по печати",
 };
 
 export function courseIcon(id) {
@@ -176,6 +176,7 @@ export function renderProgress(target, sections, mark, current) {
           const open = element("a", "course-task", item.title);
           open.href = section.path + item.page;
           line.replaceChildren(entry.checked ? "✓ " : "○ ", open);
+          if (item.opened && !entry.checked) label.append(element("small", "profile-muted", "Открывали"));
         }
         if (entry.tokens) label.append(badge);
         refresh();

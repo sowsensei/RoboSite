@@ -150,11 +150,14 @@ class Handler(BaseHTTPRequestHandler):
                     )
                 return self.reply(200, result)
             if path.startswith("/api/courses/"):
-                if not session:
+                course_id = path.removeprefix("/api/courses/")
+                if not session and course_id != "wordcraft":
                     return self.reply(401, {"error": "Войдите в профиль."})
-                course = manual_course(db, session["user_id"], path.removeprefix("/api/courses/"))
+                course = manual_course(db, session["user_id"] if session else None, course_id)
                 if not course:
                     return self.reply(404, {"error": "Курс не найден."})
+                if course_id == "wordcraft":
+                    course["student"] = bool(session and session["role"] == "student")
                 return self.reply(200, course)
             if path == "/api/leaderboard":
                 return leaderboard(self, db)
@@ -281,6 +284,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_error(403)
             if path.startswith("/api/"):
                 return self.reply(404, {"error": "Не найдено."})
+            if path == "/lessons/wordcraft":
+                self.send_response(301)
+                self.send_header("Location", path + "/")
+                self.end_headers()
+                return
             if path == "/lessons/print3d" or path.startswith("/lessons/print3d/"):
                 self.send_response(301)
                 self.send_header("Location", path.replace("/lessons/print3d", "/lessons/solidcraft", 1))
@@ -415,7 +423,7 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError("Неизвестный тип события.")
                     detail = str(data.get("detail", ""))[:200]
                     course = data.get("course") if kind == "lesson" else "typing"
-                    if course not in (None, "start", "scratch", "python", "lego", "solidcraft", "photocraft", "printing", "typing"):
+                    if course not in (None, "start", "scratch", "python", "lego", "solidcraft", "photocraft", "wordcraft", "printing", "typing"):
                         raise ValueError("Неизвестный раздел.")
                     db.execute(
                         "INSERT INTO activity(user_id,kind,detail,created,course) VALUES(?,?,?,?,?)",

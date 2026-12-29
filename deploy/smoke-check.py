@@ -9,6 +9,13 @@ from pathlib import Path
 base = 'https://robo.markovo-school.ru'
 code = Path(sys.argv[1]).read_text(encoding='utf-8').strip().split()[-1]
 client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+with client.open(base + '/api/courses/wordcraft', timeout=15) as response:
+    course = json.load(response)
+    if course['student'] or sum(len(group['items']) for group in course['groups']) != 20:
+        raise SystemExit('unexpected public WordCraft catalog')
+with client.open(base + '/lessons/wordcraft/', timeout=15) as response:
+    if b'data-course="wordcraft"' not in response.read():
+        raise SystemExit('WordCraft is unavailable to guests')
 request = urllib.request.Request(base + '/api/login',
     data=json.dumps({'code': code, 'admin': True}).encode(),
     headers={'Content-Type': 'application/json', 'Origin': base}, method='POST')

@@ -110,6 +110,7 @@ def teacher_items(db, uid):
     catalog = deepcopy(CATALOG)
     for section in catalog["sections"]:
         populate_section(section, checks, paid, lessons)
+        populate_visits(db, uid, section)
     return catalog
 
 
@@ -120,7 +121,20 @@ def manual_course(db, uid, course_id):
     result = deepcopy(section)
     checks = checked_items(db, uid) if uid else {}
     populate_section(result, checks, credits(db, uid) if uid else {}, {})
+    populate_visits(db, uid, result)
     return result
+
+
+def populate_visits(db, uid, section):
+    if not uid or section["id"] != "wordcraft":
+        return
+    opened = {row[0] for row in db.execute(
+        "SELECT DISTINCT detail FROM activity WHERE user_id=? AND kind='lesson' AND course=?",
+        (uid, section["id"]),
+    )}
+    for group in section["groups"]:
+        for item in group["items"]:
+            item["opened"] = "Открыт урок: " + item["title"] in opened
 
 
 def populate_section(section, checks, paid, lessons):

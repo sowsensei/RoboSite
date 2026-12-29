@@ -564,6 +564,56 @@ class PortalTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'scratch:slides', 'checked':True}, admin['csrf'])
         with self.assertRaises(urllib.error.HTTPError): self.post('/api/admin/progress-mark', {'id':student['id'], 'item':'missing', 'checked':True}, admin['csrf'])
 
+    def test_wordcraft_public_course(self):
+        subprocess.run([sys.executable, 'scripts/build_wordcraft.py', '--check'], cwd=ROOT, check=True)
+        path = '/api/courses/wordcraft'
+        public = self.get(path)
+        self.assertFalse(public['student'])
+        self.assertEqual([len(g['items']) for g in public['groups']], [4] * 5)
+        for group in public['groups']:
+            for item in group['items']:
+                with self.client.open(self.base + public['path'] + item['page']) as response:
+                    html = response.read().decode()
+                    self.assertIn(item['title'], html)
+                    self.assertIn('data-course="wordcraft"', html)
+                    if item['id'] == 'wordcraft:note':
+                        self.assertEqual(html.count('class="model-card wc-step"'), 6)
+                        self.assertEqual(html.count('class="wc-locate"'), 16)
+                        self.assertIn('/js/wordcraft-note.js', html)
+        for asset in ('blank.webp', 'example.docx'):
+            with self.client.open(self.base + public['path'] + 'assets/note/' + asset) as response:
+                self.assertEqual(response.read(), (ROOT / 'lessons/wordcraft/assets/note' / asset).read_bytes())
+        with self.client.open(self.base + public['path'] + 'assets/edit.docx') as response:
+            self.assertTrue(zipfile.is_zipfile(io.BytesIO(response.read())))
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.get('/api/courses/photocraft')
+        self.assertEqual(error.exception.code, 401)
+        admin = self.login(self.admin_code, True)
+        student = self.post('/api/admin/create', {
+            'first':'Тест', 'last':'Автор', 'birth':'2016-01-01'
+        }, admin['csrf'])
+        for index, group in enumerate(public['groups']):
+            for item in group['items']:
+                mark = {'id':student['id'], 'item':item['id'], 'checked':True}
+                result = self.post('/api/admin/progress-mark', mark, admin['csrf'])
+                self.assertEqual(result['earned'], index + (item == group['items'][-1]))
+        self.assertEqual(self.post('/api/admin/progress-mark', mark, admin['csrf'])['earned'], 5)
+        self.post('/api/logout', {}, admin['csrf'])
+        session = self.login(student['code'])
+        self.post('/api/activity', {'kind':'lesson', 'course':'wordcraft',
+                  'detail':'Открыт урок: Первая записка'}, session['csrf'])
+        course = self.get(path)
+        self.assertTrue(course['student'])
+        self.assertTrue(course['groups'][0]['items'][0]['opened'])
+        self.assertFalse(course['groups'][0]['items'][1]['opened'])
+        self.assertTrue(all(g['reward']['credited'] for g in course['groups']))
+        results = self.get('/api/my-results')
+        self.assertEqual(results['tokens']['earned'], 5)
+        profile = next(s for s in results['teacher_progress']['sections'] if s['id'] == 'wordcraft')
+        self.assertEqual(profile['groups'], course['groups'])
+        self.post('/api/logout', {}, session['csrf'])
+        self.assertEqual(self.get(path), public)
+
     def test_photocraft_course(self):
         subprocess.run([sys.executable, 'scripts/build_photocraft.py', '--check'], cwd=ROOT, check=True)
         path = '/api/courses/photocraft'

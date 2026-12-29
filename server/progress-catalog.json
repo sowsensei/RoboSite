@@ -429,6 +429,184 @@
           ]
         }
       ]
+    },
+    {
+      "id": "wordcraft",
+      "title": "WordCraft · Текстовые документы",
+      "tab_title": "WordCraft",
+      "path": "/lessons/wordcraft/",
+      "groups": [
+        {
+          "id": "text",
+          "title": "Файл и Главная · Текст",
+          "reward": {
+            "id": "wordcraft:section:text",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "wordcraft:note",
+              "title": "Первая записка",
+              "page": "index.html",
+              "skill": "Создание и сохранение"
+            },
+            {
+              "id": "wordcraft:edit",
+              "title": "Приглашение без ошибок",
+              "page": "edit.html",
+              "skill": "Выделение и буфер обмена"
+            },
+            {
+              "id": "wordcraft:font",
+              "title": "Турнир роботов",
+              "page": "font.html",
+              "skill": "Шрифт и цвет"
+            },
+            {
+              "id": "wordcraft:paragraph",
+              "title": "Письмо организатору",
+              "page": "paragraph.html",
+              "skill": "Абзац и интервалы"
+            }
+          ]
+        },
+        {
+          "id": "objects",
+          "title": "Главная и Вставка · Объекты",
+          "reward": {
+            "id": "wordcraft:section:objects",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "wordcraft:lists",
+              "title": "Поездка в музей",
+              "page": "lists.html",
+              "skill": "Маркеры и нумерация"
+            },
+            {
+              "id": "wordcraft:table",
+              "title": "Расписание кружка",
+              "page": "table.html",
+              "skill": "Строки и столбцы"
+            },
+            {
+              "id": "wordcraft:picture",
+              "title": "Паспорт робота",
+              "page": "picture.html",
+              "skill": "Рисунок в тексте"
+            },
+            {
+              "id": "wordcraft:layout",
+              "title": "Программа выставки",
+              "page": "layout.html",
+              "skill": "Поля и ориентация"
+            }
+          ]
+        },
+        {
+          "id": "publish",
+          "title": "Макет и Файл · Публикация",
+          "reward": {
+            "id": "wordcraft:section:publish",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "wordcraft:break",
+              "title": "Двухстраничная инструкция",
+              "page": "break.html",
+              "skill": "Разрыв страницы"
+            },
+            {
+              "id": "wordcraft:replace",
+              "title": "Спасаем памятку",
+              "page": "replace.html",
+              "skill": "Поиск и замена"
+            },
+            {
+              "id": "wordcraft:pdf",
+              "title": "Документ для отправки",
+              "page": "pdf.html",
+              "skill": "DOCX и PDF"
+            },
+            {
+              "id": "wordcraft:event",
+              "title": "День открытых дверей",
+              "page": "event.html",
+              "skill": "Базовый проект"
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Стили и Ссылки · Доклад",
+          "reward": {
+            "id": "wordcraft:section:report",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "wordcraft:styles",
+              "title": "Каркас доклада",
+              "page": "styles.html",
+              "skill": "Стили заголовков"
+            },
+            {
+              "id": "wordcraft:toc",
+              "title": "Живое оглавление",
+              "page": "toc.html",
+              "skill": "Вставка и обновление"
+            },
+            {
+              "id": "wordcraft:numbers",
+              "title": "Каждой странице свой номер",
+              "page": "numbers.html",
+              "skill": "Колонтитулы"
+            },
+            {
+              "id": "wordcraft:wrap",
+              "title": "Иллюстрация в статье",
+              "page": "wrap.html",
+              "skill": "Обтекание и подпись"
+            }
+          ]
+        },
+        {
+          "id": "project",
+          "title": "Рецензирование и свой проект",
+          "reward": {
+            "id": "wordcraft:section:project",
+            "tokens": 1
+          },
+          "items": [
+            {
+              "id": "wordcraft:sources",
+              "title": "Откуда взялись сведения",
+              "page": "sources.html",
+              "skill": "Ссылки и сноски"
+            },
+            {
+              "id": "wordcraft:review",
+              "title": "Работа в редакции",
+              "page": "review.html",
+              "skill": "Комментарии и исправления"
+            },
+            {
+              "id": "wordcraft:draft",
+              "title": "Свой проект. Черновик",
+              "page": "draft.html",
+              "skill": "План и сборка"
+            },
+            {
+              "id": "wordcraft:final",
+              "title": "Выпуск и защита",
+              "page": "final.html",
+              "skill": "Итоговый проект"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

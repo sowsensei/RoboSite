@@ -1,0 +1,56 @@
+.word-course .model-header { background:var(--night-cool,#e6f0ff); border-color:var(--night-edge,#bbd6f7) }
+.word-course .eyebrow, .word-course .lesson-label { color:var(--night-blue,#225e9b) }
+.word-course .model-header a, .word-course .model-nav p a { color:inherit; text-decoration:underline }
+.word-course .model-nav p a { display:inline; padding:0 }
+.word-course .model-card, .word-course .practice-card { line-height:1.65 }
+.word-course .step h3 { font-size:1.15rem }
+.word-start { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center }
+.word-files { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+.word-paper { background:#fff; color:#192e46; border:1px solid #d5deea; box-shadow:0 6px 16px #17396012;
+  padding:22px; white-space:pre-wrap; overflow-wrap:anywhere; font:1rem/1.55 Arial,sans-serif; min-height:155px }
+.word-paper small { display:block; font:bold .75rem system-ui; color:#30689a; padding-bottom:9px; margin-bottom:13px; border-bottom:2px solid #d8e6f6 }
+.word-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:16px 0; align-items:start }
+.word-tabs details { background:var(--night-cool,#edf5ff); border-radius:10px; padding:12px 16px; color:var(--night-blue,#205a91) }
+.word-tabs summary { cursor:pointer; font-weight:700 }
+.word-tabs a { display:block; padding:6px 0; color:inherit }
+.word-course :is(h3,p,.model-header,.word-tabs) { overflow-wrap:anywhere }
+.wc-guide nav { display:flex; flex-wrap:wrap; gap:8px }
+.wc-guide a,.wc-view button { padding:7px 12px; background:var(--night-cool,#edf5ff); color:var(--night-blue,#205a91); border:0; border-radius:9px; font-weight:700; text-decoration:none }
+.wc-guide a:hover,.wc-view button:hover { text-decoration:underline }
+.word-course :is(.wc-step,#steps,#start,#practice,#tools,#review) { scroll-margin-top:82px }
+.wc-step h3,.wc-view header { display:flex; align-items:center; gap:12px }
+.wc-step .step-number { flex:none }
+.wc-step summary { font-weight:700; cursor:pointer }
+.wc-step details { margin-top:14px }
+.wc-action,.wc-focus { display:grid; grid-template-columns:minmax(0,1fr) min(44%,330px); align-items:center; gap:20px; padding:16px 0; border-top:1px solid var(--night-edge,#dedfe2) }
+.wc-action:last-child { padding-bottom:0 }
+.wc-action h4 { font-size:1.08rem; font-weight:750; margin:0 0 7px; color:var(--night-blue,#204f86) }
+.wc-action p,.wc-focus p { margin:0 }
+.wc-locate { display:block; background:var(--night-cool,#edf5ff); color:var(--night-blue,#184e8f); border:1px solid var(--night-edge,#c6dcf8); border-radius:12px; overflow:hidden; text-decoration:none; cursor:zoom-in }
+.wc-locate:hover,.wc-locate:focus-visible { outline:3px solid #498cd6; outline-offset:2px }
+.wc-caption { display:block; padding:6px; font-size:.9rem; font-weight:750; text-align:center }
+.wc-detail,.wc-scene { display:block; position:relative; overflow:hidden; background:#212326 }
+.wc-detail { height:130px }
+.wc-detail img { position:absolute; width:100%; max-width:none; height:auto; margin:0; border:0; border-radius:0 }
+.wc-detail i,.wc-scene i { display:none; position:absolute; border:3px solid #ffb31e; border-radius:6px; box-shadow:0 0 0 1px #432c0c,0 0 0 4px #ffae183b; pointer-events:none; box-sizing:border-box }
+.wc-detail.ready i,.wc-scene.ready i { display:block }
+.wc-view { box-sizing:border-box; width:min(1060px,96vw); max-width:96vw; max-height:92dvh; padding:0 20px 16px; border:0; border-radius:18px; background:var(--night-card,#fffdf9); color:var(--night-ink,#24303f) }
+.wc-view::backdrop { background:#091829b8 }
+.wc-view header { position:sticky; top:0; z-index:1; justify-content:space-between; padding:16px 0; background:inherit }
+.wc-view h2 { font-size:1.3rem; margin:0 }
+.wc-view button { white-space:nowrap; cursor:pointer }
+.wc-scene { width:fit-content; max-width:100%; margin:auto; border-radius:6px }
+.wc-scene img { display:block; width:auto; max-width:100%; max-height:48dvh; height:auto }
+.wc-focus { grid-template-columns:min(54%,520px) 1fr; margin-top:16px; padding-bottom:0 }
+.wc-focus .wc-detail { height:170px; border-radius:8px }
+@media (max-width:680px) {
+  .wc-action,.wc-focus { grid-template-columns:minmax(0,1fr); gap:12px }
+  .wc-view { padding:0 12px 12px }
+  .wc-view h2 { font-size:1.05rem }
+  .wc-focus .wc-detail { height:130px }
+}
+@media (max-width:680px) {
+  .word-start,.word-tabs { grid-template-columns:1fr }
+  .word-course .model-header img { display:none }
+  .word-course .step h3 { font-size:1.03rem }
+}

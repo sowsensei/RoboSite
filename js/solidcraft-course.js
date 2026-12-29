@@ -38,6 +38,22 @@ function render(course) {
   if (active < 0) throw new Error("Урок отсутствует в каталоге");
   nav.querySelector("p").textContent =
     "Покажи работы преподавателю. За все работы раздела ты получишь награду.";
+  if (courseId === "wordcraft") {
+    const note = nav.querySelector("p");
+    const total = course.groups.reduce((sum, group) => sum + group.reward.tokens, 0);
+    if (course.student) {
+      const earned = course.groups.reduce((sum, group) => sum + group.reward.credited, 0);
+      note.textContent = "Зачтено " + lessons.filter(item => item.checked).length + " из " + lessons.length +
+        " · Токены " + earned + " из " + total + ". Покажите работу преподавателю для зачёта.";
+      const profile = node("a", "Мой профиль");
+      profile.href = "/profile.html";
+      note.append(" ", profile);
+    } else {
+      const login = node("a", "Войти как ученик");
+      login.href = "/login.html?next=" + encodeURIComponent(location.pathname);
+      note.replaceChildren("Все уроки открыты. ", login, ", чтобы видеть зачёты и получать токены за разделы.");
+    }
+  }
   const toggle = node("button", "Все уроки");
   toggle.className = "model-nav-toggle";
   toggle.type = "button";
@@ -59,10 +75,10 @@ function render(course) {
     const earned = group.reward.credited;
     const status = node(
       "p",
-      (group.page ? "Этапов зачтено " : "Зачтено ") +
+      (course.student === false ? "Уроков " + group.items.length : (group.page ? "Этапов зачтено " : "Зачтено ") +
         done +
         " / " +
-        group.items.length +
+        group.items.length) +
         " · " +
         (earned ? "Награда получена" : "+" + group.reward.tokens + " 🪙"),
     );
@@ -83,7 +99,7 @@ function render(course) {
         document.querySelector(".lesson-label").textContent = group.page ? "Итоговая мастерская" : "Урок " + number(order) + " · " + label;
       }
       const text = node("span", item.title);
-      text.append(node("small", (item.checked ? "✓ Зачтено · " : "") + (item.page ? item.skill : "Скоро")));
+      text.append(node("small", (item.checked ? "✓ Зачтено · " : item.opened ? "Открывали · " : "") + (item.page ? item.skill : "Скоро")));
       if (item.checked) link.classList.add("is-credited");
       link.append(node("b", group.page ? "★" : orientation ? "00" : order), text);
       row.append(link);
