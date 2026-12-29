@@ -5,9 +5,9 @@
   padding: 26px;
   margin: auto;
   border: none;
-  background: #fff;
+  background: var(--night-card, #fff);
   border-radius: 24px;
-  color: #262441;
+  color: var(--night-ink, #262441);
   font:
     16px/1.45 system-ui,
     sans-serif;
@@ -48,8 +48,8 @@
   position: absolute;
   left: 0;
   top: 2px;
-  background: #eeeaff;
-  color: #5645c3;
+  background: var(--night-panel, #eeeaff);
+  color: var(--night-purple, #5645c3);
   width: 32px;
   height: 32px;
   border-radius: 10px;
@@ -59,7 +59,7 @@
 }
 .scratch-welcome li div {
   font-size: 15px;
-  color: #56546b;
+  color: var(--night-ink, #56546b);
 }
 .scratch-welcome button,
 .scratch-help {
@@ -75,11 +75,11 @@
   color: white;
 }
 .scratch-help {
-  background: #eeeaff;
-  color: #46389c;
+  background: var(--night-panel, #eeeaff);
+  color: var(--night-purple, #46389c);
 }
 .scratch-help:hover {
-  background: #e2dbff;
+  background: var(--night-panel, #e2dbff);
 }
 .lessons-list.scratch-games {
   grid-template-columns: minmax(0, 1fr);
@@ -99,11 +99,11 @@
 .game-actions a,
 .game-actions button {
   font: 650 15px system-ui;
-  color: #47389d;
+  color: var(--night-purple, #47389d);
   text-decoration: none;
   padding: 10px 15px;
   border-radius: 12px;
-  background: #eeebff;
+  background: var(--night-panel, #eeebff);
   border: 0;
 }
 .game-actions .play-game {
@@ -116,13 +116,13 @@
 }
 .game-actions small {
   font-size: 14px;
-  color: #605b73;
+  color: var(--night-ink, #605b73);
 }
 .game-actions .accepted {
-  color: #217456;
+  color: var(--night-green, #217456);
 }
 .game-actions .returned {
-  color: #ae450a;
+  color: var(--night-gold, #ae450a);
 }
 .lesson-tabs .scratch-help {
   margin-left: auto;

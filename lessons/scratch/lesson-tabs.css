@@ -15,10 +15,10 @@
   color: white;
 }
 .lesson-tabs a {
-  background: #efedff;
-  color: #4537a3;
+  background: var(--night-panel, #efedff);
+  color: var(--night-purple, #4537a3);
   text-decoration: none;
 }
 .lesson-tabs a:hover {
-  background: #e0dcff;
+  background: var(--night-panel, #e0dcff);
 }

@@ -100,98 +100,112 @@ function renderPortrait(target, user, avatar, effect) {
 function initCollection({ user, avatars }, { collections, effects, tokens }) {
   const earned = tokens.earned;
   const costs = Object.assign({}, ...Object.values(collections));
-  const tabs = $("collection-tabs");
   const apply = $("apply-look");
   const dialog = $("avatar-dialog");
-  const effectTab = "Эффекты";
-  let avatar, effect, tab;
+  let { avatar, effect } = user;
+  const nameOf = (id, fx) => (avatars[id] || "Моё фото") + " · " + effects[fx][0];
+
+  function choice(key, isEffect, select) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.key = key;
+    const name = isEffect ? effects[key][0] : avatars[key];
+    button.title = name;
+    button.setAttribute("aria-label", name);
+    const portrait = document.createElement("span");
+    portrait.className = "choice-portrait";
+    renderPortrait(portrait, user, isEffect ? avatar : key, isEffect ? key : "none");
+    button.append(portrait);
+    if (isEffect) button.append(name);
+    button.onclick = () => select(key);
+    return button;
+  }
 
   function preview() {
     renderPortrait($("preview-avatar"), user, avatar, effect);
-    const needed = Math.max(costs[avatar] || 0, effects[effect][1]);
-    $("look-name").textContent = (avatars[avatar] || "Моё фото") + " · " + effects[effect][0];
-    $("look-progress").setAttribute("aria-label", "Токены для открытия образа");
-    $("look-info").textContent = earned < needed
-      ? "Токены: " + earned + " / " + needed + " · Осталось " + (needed - earned)
-      : "Доступно · Токенов: " + earned;
-    $("look-progress").hidden = earned >= needed;
-    $("look-progress").max = needed || 1;
-    $("look-progress").value = earned;
-    apply.disabled = earned < needed || (avatar === user.avatar && effect === user.effect);
-    $("avatar-status").textContent = "";
-    for (const button of $("avatars").querySelectorAll("button")) {
-      button.setAttribute("aria-pressed", String(button.dataset.key === (tab === effectTab ? effect : avatar)));
+    $("look-name").textContent = nameOf(avatar, effect);
+    const saved = avatar === user.avatar && effect === user.effect;
+    apply.disabled = saved;
+    $("avatar-status").textContent = saved ? "Так тебя видят в рейтинге" : "Нажми «Применить», чтобы сохранить";
+    for (const button of $("avatars").children) {
+      button.setAttribute("aria-pressed", String(button.dataset.key === avatar));
+    }
+    for (const button of $("effects").children) {
+      button.setAttribute("aria-pressed", String(button.dataset.key === effect));
+      renderPortrait(button.firstChild, user, avatar, button.dataset.key);
     }
   }
 
-  function showTab(title) {
-    tab = title;
-    const isEffect = tab === effectTab;
-    for (const button of tabs.children) button.setAttribute("aria-pressed", String(button.textContent === tab));
-    const grid = $("avatars");
-    grid.classList.toggle("themed", !isEffect && Object.keys(collections[tab]).length === 6);
-    grid.replaceChildren();
-    if (!isEffect && title !== "Базовые") {
-      const threshold = Object.values(collections[title])[0];
-      const extras = Object.values(effects).filter(([, level]) => level === threshold);
-      const note = document.createElement("strong");
-      note.className = "bundle-info";
-      const progress = earned >= threshold ? "Комплект открыт" : "🔒 Комплект · " + earned + " / " + threshold;
-      note.textContent = progress + " · Все аватары и эффекты «" + extras.map(([name]) => name).join("» и «") + "»";
-      grid.append(note);
-    }
-    for (const key of Object.keys(isEffect ? effects : collections[tab])) {
-      const [name, cost] = isEffect ? effects[key] : [avatars[key], costs[key]];
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "avatar-choice";
-      button.dataset.key = key;
-      const portrait = document.createElement("span");
-      portrait.className = "choice-portrait";
-      renderPortrait(portrait, user, isEffect ? avatar : key, isEffect ? key : "none");
-      button.append(portrait, name);
-      if (isEffect) {
-        const label = document.createElement("small");
-        label.textContent = cost > earned ? "🔒 " + earned + " / " + cost : "Открыто";
-        button.append(label);
+  for (const [key, level] of Object.entries(costs)) {
+    if (level <= earned) $("avatars").append(choice(key, false, id => {
+      avatar = id;
+      preview();
+    }));
+  }
+  for (const [key, [, level]] of Object.entries(effects)) {
+    if (level <= earned) $("effects").append(choice(key, true, id => {
+      effect = id;
+      preview();
+    }));
+  }
+
+  const levels = [...new Set([...Object.values(costs), ...Object.values(effects).map(([, level]) => level)])]
+    .filter(level => level > earned).sort((a, b) => a - b);
+  if ($("effects").childElementCount === 1) {
+    $("first-effect").textContent = "До первых эффектов · " + earned + " / " + levels[0];
+  }
+  $("show-locked").hidden = !levels.length;
+  $("all-open").hidden = !!levels.length;
+  $("show-locked").onclick = () => {
+    let trialAvatar = avatar, trialEffect = effect;
+    const container = $("locked-bundles");
+    container.replaceChildren();
+    function tryOn() {
+      renderPortrait($("locked-avatar"), user, trialAvatar, trialEffect);
+      $("locked-name").textContent = nameOf(trialAvatar, trialEffect);
+      for (const button of container.querySelectorAll(".locked-effects button")) {
+        renderPortrait(button.firstChild, user, trialAvatar, button.dataset.key);
       }
-      button.onclick = () => {
-        if (isEffect) effect = key;
-        else avatar = key;
-        preview();
-      };
-      grid.append(button);
     }
-    preview();
-  }
-
-  for (const title of [...Object.keys(collections), effectTab]) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = title;
-    button.onclick = () => showTab(title);
-    tabs.append(button);
-  }
-  $("avatar-open").disabled = false;
-  $("avatar-open").onclick = () => {
-    ({ avatar, effect } = user);
-    showTab(Object.keys(collections).find(title => avatar in collections[title]) || "Базовые");
+    for (const level of levels) {
+      const group = Object.keys(collections).find(title => Object.values(collections[title]).includes(level));
+      const heading = document.createElement("h3");
+      heading.textContent = (group ? group + " и эффекты" : "Эффекты") + " · " + earned + " / " + level;
+      const list = document.createElement("div");
+      list.className = "portrait-list";
+      const fx = document.createElement("div");
+      fx.className = "portrait-list locked-effects";
+      for (const [key, cost] of Object.entries(costs)) {
+        if (cost === level) list.append(choice(key, false, id => { trialAvatar = id; tryOn(); }));
+      }
+      for (const [key, [, cost]] of Object.entries(effects)) {
+        if (cost === level) fx.append(choice(key, true, id => { trialEffect = id; tryOn(); }));
+      }
+      container.append(heading, list, fx);
+    }
+    tryOn();
     dialog.showModal();
+    dialog.scrollTop = 0;
   };
   $("avatar-close").onclick = () => dialog.close();
+  $("avatar-open").disabled = false;
+  $("avatar-open").onclick = () => $("collection-title").focus();
+  $("wardrobe").hidden = false;
+  preview();
   apply.onclick = async () => {
     const look = { avatar, effect };
-    dialog.inert = true;
+    $("wardrobe").inert = true;
     try {
       await portal.post("/api/profile", look);
       Object.assign(user, look);
       renderPortrait($("current-avatar"), user, avatar, effect);
       window.dispatchEvent(new CustomEvent("robosite-avatar-updated", { detail: look }));
-      dialog.close();
+      preview();
+      $("avatar-status").textContent = "Сохранено · Образ виден в рейтинге";
     } catch (error) {
       $("avatar-status").textContent = error.message;
     } finally {
-      dialog.inert = false;
+      $("wardrobe").inert = false;
     }
   };
 }

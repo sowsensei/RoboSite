@@ -1,7 +1,7 @@
 body {
   margin: 0;
-  background: #f6f7fb;
-  color: #202942;
+  background: var(--bs-body-bg, #f6f7fb);
+  color: var(--night-ink, #202942);
   font:
     16px/1.45 system-ui,
     sans-serif;
@@ -28,7 +28,7 @@ body > main nav,
 }
 body > main a,
 #bar a {
-  color: #454095;
+  color: var(--night-purple, #454095);
   text-decoration: none;
   font-weight: 650;
 }
@@ -44,9 +44,9 @@ dialog button,
 #handle button {
   font: 600 14px system-ui;
   cursor: pointer;
-  background: white;
-  color: #353564;
-  border: 1px solid #dcdcea;
+  background: var(--night-card, white);
+  color: var(--night-ink, #353564);
+  border: 1px solid var(--night-edge, #dcdcea);
   border-radius: 12px;
   padding: 10px 15px;
 }
@@ -54,7 +54,7 @@ body > main button:hover,
 #bar button:hover,
 dialog button:hover,
 #filters [aria-pressed="true"] {
-  background: #e8e5ff;
+  background: var(--night-panel, #e8e5ff);
 }
 body > main .primary,
 #bar .primary {
@@ -79,10 +79,10 @@ body > main .primary:hover,
 article,
 dialog,
 table {
-  background: white;
+  background: var(--night-card, white);
   border-radius: 20px;
   padding: 18px;
-  border: 1px solid #e6e5f2;
+  border: 1px solid var(--night-edge, #e6e5f2);
 }
 article {
   overflow-wrap: anywhere;
@@ -91,7 +91,7 @@ article {
   display: grid;
   place-items: center;
   aspect-ratio: 4/3;
-  background: #fff0d6;
+  background: var(--night-warm, #fff0d6);
   border-radius: 14px;
   overflow: hidden;
   font-size: 24px;
@@ -108,14 +108,14 @@ article h2 {
 small {
   display: block;
   margin: 5px 0 16px;
-  color: #637085;
+  color: var(--night-muted, #637085);
 }
 details {
   margin-top: 12px;
 }
 summary {
   cursor: pointer;
-  color: #515e76;
+  color: var(--night-muted, #515e76);
 }
 details button {
   margin: 6px 6px 0 0;
@@ -128,17 +128,17 @@ table {
 td,
 th {
   padding: 14px;
-  border-bottom: 1px solid #e8e9f1;
+  border-bottom: 1px solid var(--night-edge, #e8e9f1);
   white-space: nowrap;
 }
 #grid .accepted {
-  color: #137358;
+  color: var(--night-green, #137358);
 }
 #grid .submitted {
-  color: #275fc3;
+  color: var(--night-blue, #275fc3);
 }
 #grid .returned {
-  color: #b3470d;
+  color: var(--night-gold, #b3470d);
 }
 .studio {
   display: flex;
@@ -152,7 +152,7 @@ th {
   position: relative;
 }
 #bar {
-  background: white;
+  background: var(--night-card, white);
   padding: 7px 12px;
   gap: 8px;
   font-size: 14px;
@@ -165,7 +165,7 @@ th {
 }
 #status {
   margin-right: auto;
-  color: #536181;
+  color: var(--night-muted, #536181);
 }
 #bar button,
 #handle button,

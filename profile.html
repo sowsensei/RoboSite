@@ -1,21 +1,39 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Мой профиль — RoboSite</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"><link rel="stylesheet" href="/css/style.css?v=28"><link rel="stylesheet" href="/css/portal.css?v=9"></head>
+<html lang="ru"><head><meta charset="utf-8"><script src="/js/theme.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Мой профиль — RoboSite</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"><link rel="stylesheet" href="/css/style.css?v=29"><link rel="stylesheet" href="/css/portal.css?v=29">  <link rel="stylesheet" href="/css/theme.css">
+</head>
 <body><div id="site-header"></div><main class="profile-wrap">
   <section class="profile-hero portal-card"><button type="button" class="profile-avatar-button" id="avatar-open" disabled aria-label="Изменить аватар"><span class="profile-avatar" id="current-avatar"></span><span class="avatar-edit">Коллекция</span></button><div class="profile-identity"><span class="profile-kicker">МОЙ ПРОФИЛЬ</span><h1 id="profile-name">Мой профиль</h1><p id="profile-birth"></p><p id="my-tokens" class="profile-total">Загружаем результаты…</p></div><button type="button" class="portal-secondary" id="logout">Выйти</button></section>
+  <section id="wardrobe" class="portal-card" hidden aria-labelledby="collection-title">
+    <div class="collection-head">
+      <h2 id="collection-title" tabindex="-1">Моя коллекция</h2>
+      <button id="show-locked" type="button" aria-haspopup="dialog">🔒 Что ещё можно открыть?</button>
+      <strong id="all-open" hidden>Все награды открыты!</strong>
+    </div>
+    <div class="collection-body">
+      <div>
+        <h3>Выбери аватар</h3>
+        <div id="avatars" class="portrait-list"></div>
+      </div>
+      <div class="effect-panel">
+        <h3>Примерь эффект</h3>
+        <div id="effects" class="portrait-list"></div>
+        <small id="first-effect"></small>
+      </div>
+    </div>
+    <div class="collection-actions">
+      <span id="preview-avatar"></span>
+      <div><strong id="look-name"></strong><small id="avatar-status" role="status"></small></div>
+      <button type="button" id="apply-look">Применить</button>
+    </div>
+  </section>
   <section class="portal-card profile-progress"><div class="profile-section-head"><div><span class="profile-kicker">ДОСТИЖЕНИЯ</span><h2>Мой прогресс</h2><a href="/lessons/scratch/">Игры Scratch →</a></div><small class="profile-muted" id="my-confirmed"></small></div><div id="my-progress" class="profile-progress-grid"><p>Загружаем прогресс…</p></div><div class="profile-muted mt-3" id="python-guide-link" hidden></div></section>
   <section class="portal-card profile-extra"><span class="profile-kicker">БОЛЬШЕ ВОЗМОЖНОСТЕЙ</span><h2>Дополнительные токены</h2><p>Преподаватель может начислить их за хорошую работу, участие в конкурсах и соревнованиях.</p><div id="my-extra">Загружаем…</div></section>
   <section class="portal-card profile-about"><span class="profile-kicker">НЕМНОГО О СЕБЕ</span><h2>О себе</h2><form id="profile-form"><label for="about">Расскажи о своих увлечениях — по желанию</label><textarea id="about" maxlength="200" rows="3" placeholder="Мне нравится…"></textarea><div><button type="submit">Сохранить</button></div><p class="portal-status" role="status"></p></form></section>
 </main><div id="site-footer"></div>
 <dialog id="avatar-dialog" class="portal-dialog" aria-labelledby="avatar-title">
-  <div class="portal-dialog-head"><h2 id="avatar-title">Моя коллекция</h2><button type="button" class="portal-dialog-close" id="avatar-close" aria-label="Закрыть">✕</button></div>
-  <div class="collection-preview">
-    <span id="preview-avatar"></span>
-    <div><strong id="look-name"></strong><small id="look-info"></small><progress id="look-progress"></progress></div>
-    <button id="apply-look" type="button">Применить</button>
-  </div>
-  <p id="avatar-status" role="status"></p>
-  <div id="collection-tabs" role="group" aria-label="Коллекции"></div>
-  <div class="avatar-grid" id="avatars" role="group" aria-label="Примерка"></div>
-  <small class="profile-muted">Примеряй любые сочетания. Награды открываются комплектами, токены не списываются.</small>
+  <div class="portal-dialog-head"><h2 id="avatar-title">Следующие награды</h2><button type="button" class="portal-dialog-close" id="avatar-close" aria-label="Закрыть">✕</button></div>
+  <p>Нажми на миниатюру, чтобы примерить. Токены не списываются.</p>
+  <div class="locked-preview"><span id="locked-avatar"></span><strong id="locked-name" aria-live="polite"></strong></div>
+  <div id="locked-bundles"></div>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="/js/main.js?v=4"></script><script type="module" src="/js/portal.js?v=12"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="/js/main.js?v=4"></script><script type="module" src="/js/portal.js?v=13"></script></body></html>

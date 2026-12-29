@@ -1,0 +1,117 @@
+/* Shared by the portal, lessons and standalone training pages. */
+button.theme-toggle {
+  display:grid; place-items:center; flex:none; width:38px; height:38px; padding:0;
+  border:1px solid #d6bf9a; border-radius:50%; cursor:pointer;
+  background:#fff4df; color:#47345c; font: bold 25px/1 "Segoe UI Symbol",sans-serif;
+}
+.theme-toggle > span { display:grid; place-items:center; width:100%; height:100%; }
+.theme-toggle span span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+.theme-toggle:hover { box-shadow:0 0 0 3px #ff94184d; }
+.theme-toggle:focus-visible { outline:3px solid #ff9418; outline-offset:3px; }
+.navbar .theme-toggle { margin-left:auto; margin-right:10px; }
+@media (min-width:992px) { .navbar .theme-toggle { order:3; margin:0 0 0 12px; } }
+@media (max-width:480px) {
+  .navbar .navbar-brand { font-size:clamp(.78rem,3.8vw,1rem); margin-right:4px; white-space:normal; flex:1; }
+  .navbar .navbar-toggler { padding:5px; }
+}
+.typing-page button.theme-toggle { position:absolute; top:10px; right:10px; }
+.typing-page .header { position:relative; padding-right:48px; }
+.scratch-projects main button.theme-toggle { padding:0; border-radius:50%; }
+:root:not([data-bs-theme="dark"]) .to-light, [data-bs-theme="dark"] .to-dark { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  body, .navbar, .portal-card, .landing-screen, .landing-panel, .leaderboard-card {
+    transition:background-color .2s, color .2s, transform .08s, box-shadow .08s;
+  }
+}
+
+:root[data-bs-theme="dark"] {
+  color-scheme:dark;
+  --ink:#f7f2eb;
+  --brown-900:#faf5ef;
+  --brown-700:#e3e1ee;
+  --brown-500:#bdbace;
+  --brown-300:#aba9c4;
+  --cream-50:#141421;
+  --cream-100:#2b2b42;
+  --cream-200:#383851;
+  --sand-300:#44435b;
+  --sand-400:#63627d;
+  --ginger-100:#493329;
+  --ginger-500:#ff9c3d;
+  --ginger-600:#ffb660;
+  --ginger-700:#ffbb70;
+  --cyan-700:#79ddff;
+  --grape-500:#cbb6ff;
+  --color-dark:#11111e;
+  --bg-card:#222235;
+  --pop:4px 4px 0 #090911;
+  --pop-sm:2px 2px 0 #090911;
+  --pop-lg:6px 6px 0 #090911;
+  --bs-body-bg:#141421;
+  --bs-body-color:#e3e1ee;
+  --night-card:#222235;
+  --night-panel:#2d2d45;
+  --night-edge:#494963;
+  --night-ink:#edeaf5;
+  --night-muted:#c2bfd5;
+  --night-blue:#94ccff;
+  --night-green:#80e1bd;
+  --night-gold:#ffcd75;
+  --night-red:#ff9eaa;
+  --night-purple:#cebcff;
+  --night-cool:#233950;
+  --night-warm:#49342a;
+  --night-success:#193e37;
+  --night-alert:#502c3a;
+  --night-action:#2e1a0e;
+  background:#141421;
+}
+[data-bs-theme="dark"] button.theme-toggle { color:#ffd166; background:#32324c; border-color:#686585; }
+[data-bs-theme="dark"] .navbar { background:#1b1b2c !important; border-color:#46455d; box-shadow:0 2px 8px #0003; }
+[data-bs-theme="dark"] .dropdown-menu { background:#25253a; --bs-dropdown-link-hover-bg:#373751; }
+[data-bs-theme="dark"] :is(.portal-card,.portal-dialog,.landing-panel,.leaderboard-card,.subject-card,.lessons-card,.lesson-card,.hero-info-card,.typing-dialog,.profile-avatar) {
+  border-color:var(--night-edge);
+}
+[data-bs-theme="dark"] :is(.landing-panel,.leaderboard-card,.hero-info-card,.typing-dialog-close,.leaderboard-filters select,.subject-card--upcoming) {
+  background:var(--night-card);
+}
+[data-bs-theme="dark"] :is(.landing-panel:hover,.subject-card:hover,.lessons-card:hover,.leaderboard-filters select) { background:var(--night-panel); }
+[data-bs-theme="dark"] :is(.landing-panel-badge,.btn-hero-primary,.timeline-num,.enroll-num,.start-button,.start-button:hover,.admin-views button[aria-pressed=true],#apply-look:enabled) { color:var(--night-action); }
+[data-bs-theme="dark"] :is(.leaderboard-row strong,.subject-card--upcoming .subject-card-title) { color:var(--cyan-700); }
+[data-bs-theme="dark"] :is(.reward-system-block,.token-reward) { background:var(--night-warm); color:var(--night-gold); }
+[data-bs-theme="dark"] :is(.reward-step-title,.reward-step-desc) { color:var(--night-ink); }
+[data-bs-theme="dark"] :is(footer,.btn-download,.lesson-flow-num) { background-color:#10101c; color:#faf5ef; }
+[data-bs-theme="dark"] :is(.portal-card,.portal-dialog) :is(input,textarea,select) { background:#19192b; color:var(--night-ink); }
+[data-bs-theme="dark"] .portal-card button, [data-bs-theme="dark"] .portal-dialog button { border-color:var(--night-edge); }
+[data-bs-theme="dark"] :is(.portal-card,.portal-dialog) .portrait-list button:not(:hover,[aria-pressed=true]) { border-color:transparent; }
+[data-bs-theme="dark"] :is(.portal-card,.portal-dialog) .portrait-list button:is(:hover,[aria-pressed=true]) { border-color:#ff9c3d; }
+[data-bs-theme="dark"] :is(.effect-panel,.locked-preview,.locked-effects) { background:#101020; }
+[data-bs-theme="dark"] .photo-course { --purple:#cbb6ff; --pale:#383151; }
+[data-bs-theme="dark"] .photo-course .model-header { background:linear-gradient(110deg,#352950,#222e4c); }
+[data-bs-theme="dark"] .photo-course :is(.versions button[aria-pressed=true],.versions button:hover,.video-chapters button[aria-current]) { color:#261e38; }
+[data-bs-theme="dark"] .python-basics { --basics-blue:#94ccff; --basics-border:#494963; --basics-muted:#c2bfd5; --basics-surface:#222235; }
+[data-bs-theme="dark"] .python-course { --course-blue:#94ccff; --lesson-border:#494963; }
+[data-bs-theme="dark"] .typing-page { background:#141421; color:var(--night-ink); }
+[data-bs-theme="dark"] .typing-page .text-display span.current { color:#161622; }
+[data-bs-theme="dark"] .typing-page .stat-item { background:#26263c; color:#fff; }
+
+[data-bs-theme="dark"] .portal-card button:not(.portal-secondary,.student-name,.profile-avatar-button,.theme-toggle),
+[data-bs-theme="dark"] .portal-dialog button:not(.portal-secondary,.portal-dialog-close) { color:var(--night-action); }
+[data-bs-theme="dark"] :is(.portal-card,.portal-dialog) :is(.portrait-list button,.cal-month button,#show-locked,#apply-look:disabled,.admin-views button[aria-pressed=false]) { color:var(--night-ink); }
+[data-bs-theme="dark"] .landing-panel--featured { border-color:var(--ginger-500); }
+[data-bs-theme="dark"] .landing-panel--featured:hover { box-shadow:8px 8px 0 #090911; }
+
+[data-bs-theme="dark"] .navbar-toggler-icon { filter:brightness(0) invert(1); }
+[data-bs-theme="dark"] :is(.navbar .dropdown-menu,footer,.start-panel,.start-intro,.start-finish,.page-header) { border-color:var(--night-edge); }
+[data-bs-theme="dark"] .landing-panel-body { background:transparent; }
+[data-bs-theme="dark"] .track-arrow { color:var(--night-muted); }
+[data-bs-theme="dark"] :is(.track-summary,.group-summary)::after { border-color:var(--night-gold); }
+[data-bs-theme="dark"] :is(#guide-ok,#basics-run,.basics-button-primary:hover:not(:disabled),.course-button.button-primary:hover,.category-badge-small,.category-badge-medium,.token-price-small,.token-price-medium,.quiz-start,.quiz-actions button) { color:var(--night-action); }
+[data-bs-theme="dark"] .track-step-num { background:#383852 !important; color:white; }
+[data-bs-theme="dark"] .typing-page .btn-success { background:#14643e; }
+[data-bs-theme="dark"] .avatar-edit { white-space:nowrap; font-size:.62rem; }
+[data-bs-theme="dark"] .track-summary, [data-bs-theme="dark"] .student-head { background:#2b2b42; }
+[data-bs-theme="dark"] .course-track[open] > .track-summary { background:#493329; }
+[data-bs-theme="dark"] :is(.cal-month button,.admin-views button,.portal-card .portal-secondary,.portal-dialog .portal-dialog-close,.student-name) { color:var(--night-ink); }
+[data-bs-theme="dark"] .admin-views button[aria-pressed=true] { color:var(--night-action); }
+

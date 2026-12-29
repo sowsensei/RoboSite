@@ -4,7 +4,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
 -->
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/js/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="TypeMaster">
     <link rel="icon" type="image/x-icon" href="favicon.ico"/>
@@ -29,7 +29,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .container {
-            background: white;
+            background: var(--night-card, white);
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             max-width: 900px;
@@ -58,7 +58,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         h1 {
-            color: #764ba2;
+            color: var(--night-purple, #764ba2);
             font-size: 2em;
             margin-bottom: 5px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
@@ -66,7 +66,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
 
         .header p {
             font-size: 0.9em;
-            color: #666;
+            color: var(--night-muted, #666);
         }
 
         .language-selector {
@@ -80,8 +80,8 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         .language-btn {
             padding: 8px 16px;
             border: 2px solid #764ba2;
-            background: white;
-            color: #764ba2;
+            background: var(--night-card, white);
+            color: var(--night-purple, #764ba2);
             border-radius: 20px;
             cursor: pointer;
             transition: all 0.3s;
@@ -114,14 +114,14 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
             text-align: center;
             margin-top: 10px;
             font-size: 0.8em;
-            color: #999;
+            color: var(--night-muted, #999);
         }
 
         .keyboard-shortcuts kbd {
-            background: #f0f0f0;
+            background: var(--night-panel, #f0f0f0);
             padding: 2px 6px;
             border-radius: 3px;
-            border: 1px solid #ccc;
+            border: 1px solid var(--night-edge, #ccc);
             font-family: monospace;
             font-size: 0.9em;
             box-shadow: 0 1px 2px rgba(0,0,0,0.1);
@@ -157,11 +157,11 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
             border-radius: 20px;
             font-weight: 500;
             font-size: 0.9em;
-            color: #333;
+            color: var(--night-ink, #333);
         }
 
         .text-display {
-            background: #f8f9fa;
+            background: var(--night-card, #f8f9fa);
             padding: 20px;
             border-radius: 15px;
             margin-bottom: 15px;
@@ -180,12 +180,12 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .text-display span.correct {
-            color: #28a745;
+            color: var(--night-green, #28a745);
             background: rgba(40, 167, 69, 0.1);
         }
 
         .text-display span.incorrect {
-            color: #dc3545;
+            color: var(--night-red, #dc3545);
             background: rgba(220, 53, 69, 0.2);
             animation: shake 0.3s;
         }
@@ -216,7 +216,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
             width: 100%;
             padding: 12px;
             font-size: 1em;
-            border: 2px solid #ddd;
+            border: 2px solid var(--night-edge, #ddd);
             border-radius: 10px;
             transition: all 0.3s;
         }
@@ -297,7 +297,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
 
         .btn-warning {
             background: #ffc107;
-            color: #333;
+            color: var(--night-ink, #333);
         }
 
         .btn-warning:hover, .btn-warning:active {
@@ -334,7 +334,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .help-section h3 {
-            color: #764ba2;
+            color: var(--night-purple, #764ba2);
             margin-bottom: 10px;
             font-size: 1.1em;
         }
@@ -349,7 +349,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
             justify-content: space-between;
             align-items: center;
             padding: 8px;
-            background: #f8f9fa;
+            background: var(--night-card, #f8f9fa);
             border-radius: 8px;
         }
 
@@ -360,17 +360,17 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .shortcut-key kbd {
-            background: white;
+            background: var(--night-card, white);
             padding: 3px 8px;
             border-radius: 4px;
-            border: 1px solid #ddd;
+            border: 1px solid var(--night-edge, #ddd);
             font-family: monospace;
             font-weight: bold;
             box-shadow: 0 2px 3px rgba(0,0,0,0.1);
         }
 
         .shortcut-description {
-            color: #666;
+            color: var(--night-muted, #666);
             font-size: 0.9em;
         }
 
@@ -425,7 +425,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         .calendar-day-header {
             text-align: center;
             font-weight: bold;
-            color: #764ba2;
+            color: var(--night-purple, #764ba2);
             padding: 5px;
             font-size: 0.9em;
         }
@@ -437,7 +437,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
             align-items: center;
             justify-content: center;
             border-radius: 8px;
-            background: #f8f9fa;
+            background: var(--night-card, #f8f9fa);
             cursor: pointer;
             transition: all 0.3s;
             position: relative;
@@ -479,7 +479,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .calendar-day.has-data {
-            background: #e8f5e9;
+            background: var(--night-success, #e8f5e9);
             border: 2px solid #4caf50;
         }
 
@@ -506,16 +506,16 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .progress-indicator.positive {
-            color: #28a745;
+            color: var(--night-green, #28a745);
         }
 
         .progress-indicator.negative {
-            color: #dc3545;
+            color: var(--night-red, #dc3545);
         }
 
         /* Daily Stats Display */
         .daily-stats {
-            background: #f8f9fa;
+            background: var(--night-card, #f8f9fa);
             padding: 15px;
             border-radius: 10px;
             margin-top: 10px;
@@ -523,7 +523,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
 
         .daily-stats-header {
             font-weight: bold;
-            color: #764ba2;
+            color: var(--night-purple, #764ba2);
             margin-bottom: 10px;
             display: flex;
             align-items: center;
@@ -537,7 +537,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .daily-stat-item {
-            background: white;
+            background: var(--night-card, white);
             padding: 10px;
             border-radius: 8px;
             text-align: center;
@@ -547,12 +547,12 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         .daily-stat-value {
             font-size: 1.2em;
             font-weight: bold;
-            color: #764ba2;
+            color: var(--night-purple, #764ba2);
         }
 
         .daily-stat-label {
             font-size: 0.8em;
-            color: #666;
+            color: var(--night-muted, #666);
             margin-top: 2px;
         }
 
@@ -563,7 +563,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
             gap: 10px;
             margin-top: 10px;
             padding: 10px;
-            background: white;
+            background: var(--night-card, white);
             border-radius: 8px;
         }
 
@@ -586,7 +586,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .dialog-box {
-            background: white;
+            background: var(--night-card, white);
             border-radius: 20px;
             padding: 25px;
             position: absolute;
@@ -615,7 +615,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         .dialog-header {
             font-size: 1.3em;
             font-weight: bold;
-            color: #764ba2;
+            color: var(--night-purple, #764ba2);
             margin-bottom: 15px;
             display: flex;
             align-items: center;
@@ -623,13 +623,13 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .dialog-content {
-            color: #333;
+            color: var(--night-ink, #333);
             line-height: 1.6;
             margin-bottom: 20px;
         }
 
         .dialog-stats {
-            background: #f8f9fa;
+            background: var(--night-card, #f8f9fa);
             padding: 15px;
             border-radius: 10px;
             margin: 10px 0;
@@ -680,7 +680,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .modal-content {
-            background-color: white;
+            background-color: var(--night-card, white);
             margin: 20px auto;
             padding: 20px;
             border-radius: 20px;
@@ -712,7 +712,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
 
         .close:hover, .close:active {
-            color: #000;
+            color: var(--night-ink, #000);
         }
 
         .stats-grid {
@@ -749,7 +749,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         .progress-bar {
             width: 100%;
             height: 25px;
-            background: #e9ecef;
+            background: var(--night-panel, #e9ecef);
             border-radius: 15px;
             overflow: hidden;
             margin: 15px 0;
@@ -769,7 +769,7 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
 
         .achievement {
             background: #ffd700;
-            color: #333;
+            color: var(--night-ink, #333);
             padding: 10px 15px;
             border-radius: 10px;
             margin: 8px 0;
@@ -946,27 +946,27 @@ Copyright (c) 2025 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>
         }
     </style>
 <style>
-.home-link { display:inline-block; margin-bottom:12px; color:#51408e; font-weight:700; }
-.storage-note,.source-note { margin:14px auto 0; color:#555; font-size:.85rem; text-align:center; }
-.source-note a { color:#51408e; }
-body { background:#fffbf2; padding:16px; align-items:flex-start; }
+.home-link { display:inline-block; margin-bottom:12px; color:var(--night-purple, #51408e); font-weight:700; }
+.storage-note,.source-note { margin:14px auto 0; color:var(--night-ink, #555); font-size:.85rem; text-align:center; }
+.source-note a { color:var(--night-purple, #51408e); }
+body { background:var(--night-warm, #fffbf2); padding:16px; align-items:flex-start; }
 .container { max-width:1100px; max-height:none; overflow:visible; box-shadow:none; border:2px solid #2e1a0e; border-radius:16px; animation:none; }
 .header { text-align:left; margin-bottom:14px; }
-.header h1 { color:#3a2415; font-size:1.55rem; text-shadow:none; }
-.header p { color:#5a4632; }
+.header h1 { color:var(--night-ink, #3a2415); font-size:1.55rem; text-shadow:none; }
+.header p { color:var(--night-ink, #5a4632); }
 .training-toolbar { display:grid; grid-template-columns:125px 205px 1fr; gap:12px; margin:14px 0; align-items:stretch; }
 .language-selector { flex-direction:column; margin:0; gap:7px; }
-.language-btn { border-radius:9px; border-color:#006b89; color:#006b89; padding:9px; }
+.language-btn { border-radius:9px; border-color:#006b89; color:var(--night-blue, #006b89); padding:9px; }
 .language-btn.active { background:#006b89; }
 .language-btn[hidden] { display:none; }
 .difficulty-selector { display:flex; flex-direction:column; gap:6px; }
-.difficulty-selector button { text-align:left; border:1px solid #aacdc9; border-radius:8px; padding:6px 9px; background:#fff; color:#315b58; font-weight:700; cursor:pointer; font-size:.8rem; }
+.difficulty-selector button { text-align:left; border:1px solid var(--night-edge, #aacdc9); border-radius:8px; padding:6px 9px; background:var(--night-card, #fff); color:var(--night-ink, #315b58); font-weight:700; cursor:pointer; font-size:.8rem; }
 .difficulty-selector button[aria-pressed="true"] { background:#006b89; border-color:#006b89; color:#fff; }
 .difficulty-selector button:focus-visible { outline:3px solid #e79400; outline-offset:2px; }
-.difficulty-note { font-size:.8rem; color:#5a4632; margin:0 0 8px; }
+.difficulty-note { font-size:.8rem; color:var(--night-ink, #5a4632); margin:0 0 8px; }
 .practice-modes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0; }
-.mode { display:flex; flex-direction:column; gap:10px; padding:22px; background:#e4f3f1; border-radius:16px; color:#184f53; }
-.mode:last-child { background:#fff0d6; color:#734017; }
+.mode { display:flex; flex-direction:column; gap:10px; padding:22px; background:var(--night-success, #e4f3f1); border-radius:16px; color:var(--night-ink, #184f53); }
+.mode:last-child { background:var(--night-warm, #fff0d6); color:var(--night-gold, #734017); }
 .mode h2 { font-size:1.35rem; margin:0; color:inherit; }
 .mode p { font-size:1rem; line-height:1.45; margin:0 0 6px; }
 .mode button { width:100%; margin-top:auto; padding:13px 10px; background:#006b89; color:white; border:0; font-size:1rem; font-weight:800; border-radius:10px; cursor:pointer; }
@@ -979,30 +979,32 @@ body { background:#fffbf2; padding:16px; align-items:flex-start; }
 @media (max-width:760px) { .training-toolbar .difficulty-note { grid-column:1/-1; padding:0; } }
 @media (max-width:560px) { .practice-modes { grid-template-columns:1fr; gap:10px; } .mode { padding:14px; gap:6px; } }
 #practice-level[hidden],#competition-level[hidden],.progress-bar[hidden]{display:none!important}
-.level-info { margin:0; padding:12px; justify-content:center; gap:10px; background:#e4f3f1; color:#2e1a0e; }
+.level-info { margin:0; padding:12px; justify-content:center; gap:10px; background:var(--night-success, #e4f3f1); color:var(--night-ink, #2e1a0e); }
 .level-badge { text-align:left; }
 .stats-row { justify-content:flex-start; }
-.stat-item { border:1px solid #c8dfdc; }
-.keyboard-shortcuts { text-align:left; font-size:.9rem; color:#5a4632; }
-.text-display { font-family:Consolas, 'Courier New', monospace; font-size:1.35rem; min-height:160px; line-height:1.8; color:#9a9187; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; }
-.text-display span.correct { color:#2e1a0e; background:transparent; }
-.text-display span.incorrect { color:#ad2637; background:#ffe3e3; text-decoration:underline 2px; text-underline-offset:4px; }
+.stat-item { border:1px solid var(--night-edge, #c8dfdc); }
+.keyboard-shortcuts { text-align:left; font-size:.9rem; color:var(--night-ink, #5a4632); }
+.text-display { font-family:Consolas, 'Courier New', monospace; font-size:1.35rem; min-height:160px; line-height:1.8; color:var(--night-muted, #9a9187); white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; }
+.text-display span.correct { color:var(--night-ink, #2e1a0e); background:transparent; }
+.text-display span.incorrect { color:var(--night-red, #ad2637); background:var(--night-alert, #ffe3e3); text-decoration:underline 2px; text-underline-offset:4px; }
 .text-display span.current { background:transparent; animation:none; padding:0; border-radius:0; }
 .text-display span.current::before, .text-display .end-caret::before { content:''; position:absolute; left:-2px; top:0; height:1.3em; border-left:3px solid #e79400; animation:pulse 1.2s infinite; }
 .text-display:has(+ .input-area input:focus-visible) { outline:3px solid #006b89; outline-offset:3px; }
 .input-area { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-.typing-feedback { margin:0 0 12px; padding:10px 12px; border-radius:8px; background:#fff0dd; color:#743b06; font-weight:700; line-height:1.45; }
+.typing-feedback { margin:0 0 12px; padding:10px 12px; border-radius:8px; background:var(--night-warm, #fff0dd); color:var(--night-gold, #743b06); font-weight:700; line-height:1.45; }
 .typing-feedback[hidden] { display:none; }
 .input-area input { font-size:1.2rem; }
-.home-link { color:#006b89; }
+.home-link { color:var(--night-blue, #006b89); }
 body.embedded .home-link { display:none; }
 @media (max-width:760px) { .training-toolbar { grid-template-columns:105px 1fr; } .level-info { grid-column:1 / -1; } }
 @media (max-width:560px) { body { padding:8px; } .container { padding:15px; } .stats-row { gap:5px; } .stat-item { font-size:.8rem; padding:5px 8px; } .text-display { font-size:1.15rem; min-height:140px; } }
 </style>
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
-<body>
+<body class="typing-page">
     <div class="container">
         <div class="header">
+            <button type="button" class="theme-toggle"><span class="to-dark" title="Включить тёмную тему">☾<span>Включить тёмную тему</span></span><span class="to-light" title="Включить светлую тему">☀<span>Включить светлую тему</span></span></button>
             <a class="home-link" href="/index.html">← На главную</a>
             <h1>⌨️ Тренажёр печати</h1>
             <p id="mode-caption">Выбери язык, сложность и режим.</p>
