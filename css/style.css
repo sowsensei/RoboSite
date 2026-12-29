@@ -1948,3 +1948,52 @@ kbd {
 .avatar-robot{background-position:0 0}.avatar-cat{background-position:25% 0}.avatar-fox{background-position:50% 0}.avatar-panda{background-position:75% 0}.avatar-rocket{background-position:100% 0}.avatar-star{background-position:0 100%}.avatar-dragon{background-position:25% 100%}.avatar-owl{background-position:50% 100%}.avatar-alien{background-position:75% 100%}.avatar-tiger{background-position:100% 100%}
 .portal-nav-avatar{vertical-align:middle}
 .leaderboard-row{align-items:center}.leaderboard-identity{display:flex;align-items:center;gap:10px;min-width:0}.leaderboard-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid #e8dfd1}
+
+/* Collection portraits share one 4 × 3 sheet. */
+.avatar-steve { background-position:0 0%; }
+.avatar-alex { background-position:33.333% 0%; }
+.avatar-creeper { background-position:66.667% 0%; }
+.avatar-zombie { background-position:100% 0%; }
+.avatar-villager { background-position:0 50%; }
+.avatar-enderman { background-position:33.333% 50%; }
+.avatar-jin { background-position:66.667% 50%; }
+.avatar-king { background-position:100% 50%; }
+.avatar-lili { background-position:0 100%; }
+.avatar-kazuya { background-position:33.333% 100%; }
+.avatar-yoshimitsu { background-position:66.667% 100%; }
+.avatar-heihachi { background-position:100% 100%; }
+.avatar-sprite:is(.avatar-steve,.avatar-alex,.avatar-creeper,.avatar-zombie,.avatar-villager,.avatar-enderman,.avatar-jin,.avatar-king,.avatar-lili,.avatar-kazuya,.avatar-yoshimitsu,.avatar-heihachi) {
+  background-image:url('/assets/img/collection.webp'); background-size:400% 300%;
+}
+[data-effect="neon"] { --rim:#09bfff; }
+[data-effect="sparks"] { --rim:#ff9924; --marks:"✦"; }
+[data-effect="emerald"] { --rim:#00c77b; --marks:"▪"; }
+[data-effect="portal"] { --rim:#9d4bff; --marks:"✧"; }
+[data-effect="storm"] { --rim:#596bff; --marks:"ϟ"; }
+[data-effect="rage"] { --rim:#ff3925; --marks:"🔥"; }
+[data-effect="chroma"] { --rim:#f72bbb; }
+[data-effect="legend"] { --rim:#ffbb00; --marks:"👑"; }
+[data-effect]:not([data-effect="none"]) {
+  position:relative; overflow:visible; outline:2px solid var(--rim); outline-offset:1px;
+  box-shadow:0 0 12px 3px var(--rim);
+}
+[data-effect]::after {
+  content:var(--marks,none); position:absolute; right:-8%; top:-15%; line-height:1;
+  color:white; text-shadow:0 1px 3px var(--rim),0 0 4px var(--rim); pointer-events:none;
+}
+[data-effect="chroma"] { box-shadow:0 -4px 6px #ff8c44,4px 0 6px cyan,0 4px 6px #af5cff,-4px 0 6px lime; }
+[data-effect="rage"] { box-shadow:0 -5px 10px #ff3822,0 3px 6px #ffad00; }
+@media (prefers-reduced-motion:no-preference) {
+  :is(#current-avatar,#preview-avatar,.choice-portrait)[data-effect]:not([data-effect="none"]) {
+    animation:rim-pulse 2s ease-in-out infinite alternate;
+  }
+  :is(#current-avatar,#preview-avatar,.choice-portrait)[data-effect]::after {
+    animation:mark-float 1.6s ease-in-out infinite alternate;
+  }
+  :is(#current-avatar,#preview-avatar,.choice-portrait)[data-effect="chroma"] {
+    animation-name:prism;
+  }
+}
+@keyframes rim-pulse { to { outline-offset:4px; outline-color:transparent; } }
+@keyframes mark-float { to { transform:translateY(-4px) rotate(12deg); } }
+@keyframes prism { to { box-shadow:0 -4px 7px cyan,4px 0 7px lime,0 4px 7px #ff8c44,-4px 0 7px #af5cff; outline-color:#09bfff; } }

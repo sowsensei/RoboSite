@@ -20,18 +20,51 @@ AVATARS = {
 }
 
 
+MINECRAFT_UNLOCK = 5
+TEKKEN_UNLOCK = 10
+COLLECTIONS = {
+    "Базовые": dict.fromkeys(AVATARS, 0),
+    "Minecraft": dict.fromkeys(("steve", "alex", "creeper", "zombie", "villager", "enderman"), MINECRAFT_UNLOCK),
+    "Tekken 8": dict.fromkeys(("jin", "king", "lili", "kazuya", "yoshimitsu", "heihachi"), TEKKEN_UNLOCK),
+}
+AVATARS.update({
+    "steve": "Стив", "alex": "Алекс", "creeper": "Крипер", "zombie": "Зомби",
+    "villager": "Житель", "enderman": "Эндермен", "jin": "Дзин", "king": "Кинг",
+    "lili": "Лили", "kazuya": "Кадзуя", "yoshimitsu": "Ёсимицу", "heihachi": "Хэйхати",
+})
+EFFECTS = {
+    "none": ("Без эффекта", 0),
+    "neon": ("Неон", 2), "sparks": ("Искры", 2),
+    "emerald": ("Изумруд", MINECRAFT_UNLOCK), "portal": ("Портал", MINECRAFT_UNLOCK),
+    "storm": ("Молния", TEKKEN_UNLOCK), "rage": ("Ярость", TEKKEN_UNLOCK),
+    "chroma": ("Хрома", 15), "legend": ("Легенда", 15),
+}
+AVATAR_COSTS = {key: cost for group in COLLECTIONS.values() for key, cost in group.items()}
+
+
 def update_profile(db, uid, data):
-    avatar = data.get("avatar", "robot")
-    if avatar not in AVATARS and avatar != "uploaded":
-        raise ValueError("Выберите аватар.")
     about = str(data.get("about", "")).strip()
     if len(about) > 200:
         raise ValueError("Описание должно быть не длиннее 200 символов.")
-    db.execute("UPDATE users SET avatar=?,about=? WHERE id=?", (avatar, about, uid))
+    if "avatar" in data or "effect" in data:
+        row = db.execute("SELECT avatar,effect FROM users WHERE id=?", (uid,)).fetchone()
+        avatar = data.get("avatar", row["avatar"])
+        effect = data.get("effect", row["effect"])
+        uploaded = avatar == "uploaded" and row["avatar"] == "uploaded"
+        if not isinstance(avatar, str) or (avatar not in AVATARS and not uploaded):
+            raise ValueError("Выберите аватар.")
+        if not isinstance(effect, str) or effect not in EFFECTS:
+            raise ValueError("Выберите эффект.")
+        required = max(AVATAR_COSTS.get(avatar, 0), EFFECTS[effect][1])
+        if totals_for(db, uid)["earned"] < required:
+            raise ValueError(f"Нужно токенов для этого комплекта: {required}.")
+        db.execute("UPDATE users SET avatar=?,effect=? WHERE id=?", (avatar, effect, uid))
+    if "about" in data:
+        db.execute("UPDATE users SET about=? WHERE id=?", (about, uid))
 
 
 def public_user(row):
-    user = {k: row[k] for k in ("id", "first", "last", "middle", "birth", "avatar", "about")}
+    user = {k: row[k] for k in ("id", "first", "last", "middle", "birth", "avatar", "effect", "about")}
     birth = dt.date.fromisoformat(row["birth"])
     today = dt.date.today()
     user["age"] = today.year - birth.year - ((today.month, today.day) < (birth.month, birth.day))
@@ -95,7 +128,7 @@ def list_students(db):
         if item in MARKS:
             counts[uid] = counts.get(uid, 0) + 1
     rows = db.execute("""
-        SELECT u.id,u.first,u.last,u.middle,u.birth,u.avatar,u.about,u.active,u.created,
+        SELECT u.id,u.first,u.last,u.middle,u.birth,u.avatar,u.effect,u.about,u.active,u.created,
                a.course,a.kind,a.detail AS detail,a.created AS recent
         FROM users u LEFT JOIN activity a ON a.id=(
             SELECT id FROM activity WHERE user_id=u.id AND (

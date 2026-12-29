@@ -21,7 +21,7 @@ from database import DATA, ROOT, connect, initialise
 from leaderboard import leaderboard
 from progress import manual_course, save_progress, teacher_items
 from rewards import totals_for
-from students import AVATARS, admin, calendar_month, list_students, public_user, update_profile
+from students import AVATARS, COLLECTIONS, EFFECTS, admin, calendar_month, list_students, public_user, update_profile
 from typing_challenge import handle_typing
 from scratch_projects import MATERIALS, scratch
 
@@ -238,6 +238,7 @@ class Handler(BaseHTTPRequestHandler):
                     {
                         "typing_results": [dict(row) for row in results],
                         "tokens": dict(totals),
+                        "collections": COLLECTIONS, "effects": EFFECTS,
                         "extra_tokens": [dict(row) for row in extra],
                         "teacher_progress": teacher_items(db, uid),
                         "python_guide": {"seen": len(seen_steps(db, uid)), "total": len(GUIDE_IDS)},

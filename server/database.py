@@ -88,6 +88,8 @@ def initialise():
             db.execute("UPDATE scratch_projects SET archived=1 WHERE lesson IS NULL")
             db.execute("INSERT INTO settings VALUES('scratch_single_game','1')")
         columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
+        if "effect" not in columns:
+            db.execute("ALTER TABLE users ADD COLUMN effect TEXT NOT NULL DEFAULT 'none'")
         if "code_cipher" not in columns:
             db.execute("ALTER TABLE users ADD COLUMN code_cipher TEXT")
         if "course" not in {row["name"] for row in db.execute("PRAGMA table_info(activity)")}:

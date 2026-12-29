@@ -40,15 +40,16 @@
       if (!account) return;
       if (session.role === 'student') {
         var avatarNames = Object.keys(session.avatars);
-        function showAccountAvatar(avatar) {
+        function showAccountAvatar(avatar, effect) {
           account.textContent = session.user.first + ' ' + session.user.last;
           var icon = document.createElement(avatar === 'uploaded' ? 'img' : 'span');
           if (avatar === 'uploaded') { icon.src = '/api/avatar/' + encodeURIComponent(session.user.id); icon.alt = ''; }
           else { icon.className = 'avatar-sprite avatar-' + (avatarNames.indexOf(avatar) >= 0 ? avatar : 'robot'); icon.setAttribute('aria-hidden', 'true'); }
+          icon.dataset.effect = effect || 'none';
           icon.classList.add('portal-nav-avatar'); account.prepend(icon);
         }
-        showAccountAvatar(session.user.avatar);
-        window.addEventListener('robosite-avatar-updated', function (event) { showAccountAvatar(event.detail); });
+        showAccountAvatar(session.user.avatar, session.user.effect);
+        window.addEventListener('robosite-avatar-updated', function (event) { showAccountAvatar(event.detail.avatar, event.detail.effect); });
         account.href = '/profile.html';
         var remaining = session.expires * 1000 - Date.now();
         if (remaining > 0) {

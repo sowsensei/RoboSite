@@ -1,6 +1,6 @@
 import { portal, $, status } from "./portal/ui.js";
-import { initAdmin } from "./portal/admin.js?v=7";
-import { initProfile } from "./portal/profile.js?v=7";
+import { initAdmin } from "./portal/admin.js?v=9";
+import { initProfile } from "./portal/profile.js?v=10";
 
 function lessonDestination() {
   const next = new URLSearchParams(location.search).get("next");

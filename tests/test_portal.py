@@ -412,6 +412,35 @@ class PortalTest(unittest.TestCase):
         self.assertEqual(board['teacher_cpm'], best)
         self.assertEqual([row['cpm'] for row in board['typing']], [student_cpm])
 
+    def test_collection(self):
+        admin = self.login(self.admin_code, True)
+        student = self.post('/api/admin/create', {'first':'Тест', 'last':'Кот', 'birth':'2016-05-01'}, admin['csrf'])
+        self.post('/api/admin/tokens', {'id':student['id'], 'amount':5, 'reason':'Проект'}, admin['csrf'])
+        self.post('/api/logout', {}, admin['csrf'])
+        csrf = self.login(student['code'])['csrf']
+        self.post('/api/profile', {'avatar':'alex', 'effect':'neon'}, csrf)
+        for change in ({'avatar':'king'}, {'effect':'rage'}, {'effect':'bad'}, {'avatar':'uploaded'}):
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                self.post('/api/profile', change, csrf)
+            self.assertEqual(error.exception.code, 400)
+        self.post('/api/profile', {'about':'Minecraft'}, csrf)
+        user = self.get('/api/session')['user']
+        self.assertEqual((user['avatar'], user['effect'], user['about']), ('alex', 'neon', 'Minecraft'))
+        results = self.get('/api/my-results')
+        self.assertEqual(results['tokens']['earned'], 5)
+        for key in ('neon', 'sparks'):
+            self.assertEqual(results['effects'][key][1], 2)
+        for key in ('chroma', 'legend'):
+            self.assertEqual(results['effects'][key][1], 15)
+        for group, threshold, effects in [('Minecraft', 5, ('emerald', 'portal')), ('Tekken 8', 10, ('storm', 'rage'))]:
+            self.assertEqual(len(results['collections'][group]), 6)
+            self.assertEqual(set(results['collections'][group].values()), {threshold})
+            for key in effects:
+                self.assertEqual(results['effects'][key][1], threshold)
+        for avatar in results['collections']['Minecraft']:
+            self.post('/api/profile', {'avatar':avatar}, csrf)
+        self.assertEqual(self.get('/api/leaderboard')['tokens'][0]['effect'], 'neon')
+
     def test_tokens_challenge_and_leaderboards(self):
         with self.assertRaises(urllib.error.HTTPError) as error: self.post('/api/typing/start', {'language':'ru', 'difficulty':1})
         self.assertEqual(error.exception.code, 401)
@@ -440,7 +469,7 @@ class PortalTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError): self.post('/api/typing/finish', {'id':challenge['id'], 'text':challenge['text']}, session['csrf'])
         board = self.get('/api/leaderboard?language=en&difficulty=3')
         self.assertEqual(board['tokens'][0]['earned'], 4)
-        self.assertEqual(set(board['tokens'][0]), {'first','last','avatar','earned'})
+        self.assertEqual(set(board['tokens'][0]), {'first','last','avatar','effect','earned'})
         self.assertEqual(board['tokens'][0]['avatar'], 'fox')
         self.assertEqual(board['typing'][0]['avatar'], 'fox')
         self.assertEqual(board['tokens'][0]['last'], 'Л.')

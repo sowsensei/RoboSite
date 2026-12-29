@@ -1,5 +1,5 @@
 import { $, request, button } from "./ui.js";
-import { courses } from "./progress.js?v=6";
+import { courses } from "./progress.js?v=7";
 
 const monthName = new Intl.DateTimeFormat("ru", { month: "long", year: "numeric", timeZone: "UTC" });
 const week = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];

@@ -38,7 +38,7 @@ export function courseIcon(id) {
   }
   const icon = element("img", "course-icon");
   const file = { solidcraft: "model", printing: "print" }[id] || id;
-  icon.src = "/assets/img/course-icon-" + file + ".png";
+  icon.src = "/assets/img/course-icon-" + file + ".webp";
   icon.alt = "";
   return icon;
 }

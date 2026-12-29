@@ -1,6 +1,6 @@
-import { initCalendar } from "./calendar.js";
+import { initCalendar } from "./calendar.js?v=1";
 import { portal, $, status, request, tokenBadge, button } from "./ui.js";
-import { renderProgress, courses, courseIcon, meter, track } from "./progress.js?v=6";
+import { renderProgress, courses, courseIcon, meter, track } from "./progress.js?v=7";
 var tokenUser = null;
 async function showActivity(user) {
   var data = await request("/api/admin/activity/" + encodeURIComponent(user.id));
@@ -182,6 +182,12 @@ async function loadUsers() {
     row.dataset.course = event?.course || "";
     const name = button(fullName, () => showActivity(user).catch(e => alert(e.message)));
     name.className = "student-name";
+    const portrait = document.createElement("span");
+    portrait.className = "avatar-sprite leaderboard-avatar avatar-" +
+      (user.avatar === "uploaded" ? "robot" : user.avatar);
+    portrait.dataset.effect = user.effect;
+    portrait.setAttribute("aria-hidden", "true");
+    name.prepend(portrait);
     name.title = "Открыть прогресс · " + user.birth + " · Возраст " + user.age;
     if (!user.active) name.append(" · доступ отключён");
 
