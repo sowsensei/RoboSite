@@ -57,45 +57,64 @@ def tools():
     return "".join(blocks)
 
 
-def illustrations(shots):
-    rows = []
-    for image, label, action, x, y, width, height in shots:
-        path = f"assets/note/{image}.webp"
-        if not (OUT / path).is_file():
-            raise FileNotFoundError(path)
-        rows.append(f"""<div class="wc-action">
-<div><h4>{escape(label)}</h4><p>{escape(action)}</p></div>
-<a href="{path}" class="wc-locate" aria-label="Где найти — {escape(label)}"
- data-box="{x},{y},{width},{height}">
-<span class="wc-detail"><img loading="lazy" src="{path}" alt="{escape(label)} в WordCraft"><i></i></span>
-<span class="wc-caption">Где найти <span aria-hidden="true">↗</span></span></a></div>""")
-    return "".join(rows)
+def video_block(video):
+    folder = video["folder"]
+    duration = video["duration"]
+    times = [time for time, _ in video["chapters"]]
+    if times != sorted(set(times)) or times[0] != 0 or times[-1] >= duration:
+        raise ValueError(f"Check chapters for {folder}")
+    for filename in (f"{folder}.mp4", f"{folder}.vtt", "poster.jpg"):
+        if not (ASSETS / folder / filename).is_file():
+            raise FileNotFoundError(filename)
+    buttons = "".join(
+        f'<button type="button" data-start="{t}"><b>{t//60}:{t%60:02}</b>{escape(label)}</button>'
+        for t, label in video["chapters"]
+    )
+    return f"""<section id="video" class="intro-film wc-film" aria-labelledby="film-title">
+<h3 id="film-title">Видеоурок · {duration//60}:{duration%60:02} · без звука</h3>
+<video controls playsinline preload="metadata" width="1920" height="1080" poster="assets/{folder}/poster.jpg"
+ src="assets/{folder}/{folder}.mp4" aria-labelledby="film-title">
+<track kind="captions" label="Русский" srclang="ru" src="assets/{folder}/{folder}.vtt">
+</video>
+<div class="film-chapters" role="group" aria-label="Главы видео">{buttons}</div>
+<p>Подсказки появляются рядом с курсором. Чтобы повторить действие, нажмите на название главы.</p>
+</section>
+<script type="module" src="/js/solidcraft/film.js?v=3"></script>"""
 
 
 def first_steps(data):
-    links = "".join(f'<a href="#step-{i}">{i}. {label}</a>' for i, label in enumerate(
-        ["Новый лист", "Ввод текста", "Меню «Файл»", "Папка", "Имя файла", "Открытие"], 1))
-    result = f"""<section class="model-card wc-guide"><h3>Перед началом</h3>
-<p>Оставьте урок открытым. Переключайтесь между ним и WordCraft через значки на панели задач Windows.
-На снимках показана версия 0.22.0 с тёмной темой. Нажмите «Где найти», чтобы увидеть расположение кнопки и крупный фрагмент.</p>
-<nav aria-label="К шагу урока">{links}</nav></section>"""
-    for i, step in enumerate(data["steps"], 1):
-        extra = ""
-        if i == 2:
-            extra = """<details><summary>Как исправить ошибку или переключить язык?</summary>
-<p>Нажмите Backspace, чтобы стереть символ слева от курсора. Если случайно удалили целую строку, удерживайте Ctrl и нажмите Z.
-Если печатаются английские буквы, нажмите на ENG на панели задач Windows и выберите русский язык. Для двоеточия на стандартной русской раскладке нажмите Shift и 6.</p></details>"""
-        result += f"""<section class="model-card wc-step" id="step-{i}">
-<h3><span class="step-number">{i}</span>{escape(step["title"])}</h3>
-<p>{escape(step["body"])}</p>{illustrations(step["shots"])}{extra}</section>"""
-    return result
+    tools = [
+        ("Лист", "M6 3H16L22 9V25H6Z M16 3V10H22 M10 15H18 M10 19H16"),
+        ("Курсор", "M9 4H19 M14 4V24 M9 24H19"),
+        ("Enter", "M24 6V16H5 M12 9L5 16L12 23"),
+        ("Сохранить", "M4 4H20L24 8V24H4Z M9 4V11H19V4 M9 24V16H19V24"),
+        ("Открыть", "M3 22V5H12L15 9H24V12 M3 22L7 12H26L22 22Z"),
+        ("Выделить", "M6 4L23 15L15 16L12 24Z M17 18L21 24"),
+    ]
+    chapters = data["video"]["chapters"]
+    if len(tools) != len(data["steps"]) or len(tools) != len(chapters):
+        raise ValueError("Check first lesson tools and chapters")
+    icons, rows = [], []
+    for i, ((label, path), (title, body), (time, _)) in enumerate(zip(tools, data["steps"], chapters), 1):
+        icons.append(f'<a href="#step-{i}"><svg viewBox="0 0 28 28" aria-hidden="true">'
+                     f'<path d="{path}"/></svg>{label}</a>')
+        rows.append(f"""<li id="step-{i}"><span class="step-number">{i}</span>
+<div><h4>{escape(title)}</h4><p>{escape(body)}</p>
+<a href="#video" data-film-chapter="{i}">▶ Повторить в видео · {time//60}:{time%60:02}</a></div></li>""")
+    return f"""<section class="model-card wc-repeat">
+<h3>Повторите в WordCraft</h3>
+<nav aria-label="Инструменты урока">{"".join(icons)}</nav>
+<ol>{"".join(rows)}</ol>
+<details><summary>Как набрать двоеточие и исправить ошибку?</summary>
+<p>На стандартной русской раскладке удерживайте Shift и нажмите 6. Если печатаются английские буквы, нажмите ENG на панели задач Windows и выберите русский язык. Чтобы отменить последнее действие, нажмите Ctrl+Z.</p></details>
+</section>"""
 
 
 def lesson(number, item, key, data):
     title = escape(item["title"])
     level = "Основы" if number <= 12 else "Продвинутый уровень"
     draft = escape(data["draft"])
-    start = "Наберите текст с образца в новом документе." if number == 1 else (
+    start = "В первой строке укажите место, во второй — день и время. В конце урока измените время встречи." if number == 1 else (
         "Откройте свой проект из урока 19. Скачайте лист проверки." if number == 20 else
         "Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.")
     files = "" if number == 1 else (
@@ -106,18 +125,13 @@ def lesson(number, item, key, data):
     steps = first_steps(data) if number == 1 else "".join(f'<section class="model-card step" id="step-{i}"><span class="step-number">{i}</span>'
                     f'<div><h3>{escape(label)}</h3><p>{escape(body)}</p></div></section>'
                     for i, (label, body) in enumerate(data["steps"], 1))
+    video = video_block(data["video"]) if data.get("video") else ""
     hints = ""
-    viewer = ""
     if number == 1:
         if not (ASSETS / "note/example.docx").is_file():
             raise FileNotFoundError("note/example.docx")
-        hints = (illustrations(data["hints"]) +
-                 '<a href="assets/note/example.docx" download>Скачать готовую записку для сравнения · DOCX</a>')
-        viewer = """<dialog class="wc-view" aria-labelledby="wc-label">
-<header><h2 id="wc-label"></h2><form method="dialog"><button autofocus>Закрыть ×</button></form></header>
-<div class="wc-scene"><img alt=""><i></i></div>
-<div class="wc-focus"><span class="wc-detail"><img alt=""><i></i></span><p></p></div>
-</dialog><script src="/js/wordcraft-note.js" defer></script>"""
+        hints = ('<p>Откройте обе записки. В учебной должно быть 12:30, а в вашей — новое время встречи.</p>'
+                 '<a href="assets/note/example.docx" download>Скачать образец · DOCX</a>')
     options = [(True, data["correct"]), (False, data["wrong"])]
     if number in (2, 3, 5, 8, 10, 11, 14, 16, 17, 20):
         options.reverse()
@@ -153,7 +167,7 @@ def lesson(number, item, key, data):
 <article class="model-lesson" id="lesson">
 <div class="lesson-intro"><span class="lesson-label">Урок {number:02} · WordCraft</span>
 <h2>{title}</h2><div class="chips"><span>{level}</span><span>{item["skill"]}</span><span>45 минут</span></div></div>
-<nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
+{video}<nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
 <section id="start" class="model-card word-start">
 <div><span class="eyebrow">Задача</span><h3>{escape(data["goal"])}</h3>
 <p>{start}</p><div class="word-files">{files}{sample}</div></div>
@@ -179,7 +193,7 @@ def lesson(number, item, key, data):
 <script src="/js/main.js"></script>
 <script type="module" src="/js/solidcraft-course.js?v=3"></script>
 <script type="module" src="/js/solidcraft/workshop.js"></script>
-{viewer}</body></html>
+</body></html>
 """
 
 

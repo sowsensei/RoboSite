@@ -577,10 +577,18 @@ class PortalTest(unittest.TestCase):
                     self.assertIn(item['title'], html)
                     self.assertIn('data-course="wordcraft"', html)
                     if item['id'] == 'wordcraft:note':
-                        self.assertEqual(html.count('class="model-card wc-step"'), 6)
-                        self.assertEqual(html.count('class="wc-locate"'), 16)
-                        self.assertIn('/js/wordcraft-note.js', html)
-        for asset in ('blank.webp', 'example.docx'):
+                        self.assertLess(html.index('<video '), html.index('id="steps"'))
+                        self.assertIn('src="assets/note/note.mp4"', html)
+                        self.assertIn('/js/solidcraft/film.js', html)
+                        self.assertEqual(html.count('data-start="'), 6)
+                        self.assertEqual(html.count('data-film-chapter="'), 6)
+                        self.assertNotIn('wc-locate', html)
+        video = self.base + public['path'] + 'assets/note/note.mp4'
+        with self.client.open(urllib.request.Request(video, headers={'Range': 'bytes=0-63'})) as response:
+            self.assertEqual(response.status, 206)
+            self.assertEqual(response.headers.get_content_type(), 'video/mp4')
+            self.assertIn(b'ftyp', response.read())
+        for asset in ('poster.jpg', 'note.vtt', 'example.docx'):
             with self.client.open(self.base + public['path'] + 'assets/note/' + asset) as response:
                 self.assertEqual(response.read(), (ROOT / 'lessons/wordcraft/assets/note' / asset).read_bytes())
         with self.client.open(self.base + public['path'] + 'assets/edit.docx') as response:
