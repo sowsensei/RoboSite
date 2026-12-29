@@ -67,7 +67,14 @@
   border-width:0 2px 2px 0; transform:rotate(45deg);
 }
 details[open] > :is(.track-summary,.group-summary)::after { transform:rotate(225deg); margin-top:6px; }
-.track-score { display:flex; width:50%; gap:14px; align-items:center; }
+.track-score { display:flex; width:45%; gap:14px; align-items:center; }
+.track-summary > .achievement-token {
+  flex:none; padding:4px 8px; border-radius:12px; font-weight:800;
+  background:var(--night-warm, #fff0cc); color:var(--night-gold, #795000);
+  font-variant-numeric:tabular-nums;
+}
+#activity-dialog .track-summary { flex-wrap:wrap; }
+#activity-dialog .track-score { order:1; width:100%; }
 .track-score strong, .group-summary strong { color:var(--night-green, #146851); white-space:nowrap; text-align:right; }
 .track-score strong { min-width:128px; }
 .lesson-meter { display:block; min-width:0; margin:0; background:var(--night-panel, #e6ded1); border:none; border-radius:8px; overflow:hidden; }
@@ -119,6 +126,8 @@ details[open] > :is(.track-summary,.group-summary)::after { transform:rotate(225
   .track-summary, .group-summary { gap:8px; padding:8px; flex-wrap:wrap; }
   .course-icon { width:30px; height:30px; }
   .track-summary b { font-size:.9rem; flex:1; }
+  .track-summary > .achievement-token { padding:3px 5px; font-size:.75rem; gap:2px; }
+  .track-summary > .achievement-token img { width:16px; height:16px; }
   .track-note { max-width:35%; text-align:right; font-size:.8rem; }
   .track-score, .group-summary .lesson-meter { order:1; width:100%; }
   .track-score strong { min-width:auto; }

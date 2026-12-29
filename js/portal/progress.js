@@ -68,8 +68,9 @@ export function renderProgress(target, sections, mark, current) {
     const card = track(target, section.id, score, section.id === current);
     if (mark) card.classList.add("portal-progress-group");
     const lessons = section.groups.flatMap(group => group.lessons || []);
+    const reward = tokenBadge("");
+    score.after(reward);
     const heading = element("div", "achievement-heading");
-    const title = element("span", "");
     card.append(heading);
     if (section.path && !mark) {
       const open = element("a", "course-open", "Открыть курс →");
@@ -88,8 +89,9 @@ export function renderProgress(target, sections, mark, current) {
       const unit = lessons.length ? "Задания" : "Работы";
       score.replaceChildren(meter(section.title, done, total), element("strong", "", unit + " " + done + " / " + total));
       heading.classList.toggle("is-complete", complete);
-      title.textContent = "Зачтено преподавателем · " + checked + " / " + marks.length;
-      heading.replaceChildren(title, tokenBadge(earned + " / " + possible));
+      heading.textContent = "Зачтено преподавателем · " + checked + " / " + marks.length;
+      reward.lastChild.textContent = "Токены " + earned + " из " + possible;
+      reward.title = "Заработано в разделе: " + earned + ". Можно заработать ещё: " + (possible - earned);
     }
     for (const group of section.groups) {
       const grid = element(

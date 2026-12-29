@@ -1,5 +1,5 @@
 import { portal, $, status, request, tokenBadge } from "./ui.js";
-import { renderProgress, track } from "./progress.js?v=7";
+import { renderProgress, track } from "./progress.js?v=8";
 export function initProfile(session) {
   if (session.role !== "student") {
     location.href = "/login.html";

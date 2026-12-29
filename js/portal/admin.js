@@ -1,6 +1,6 @@
-import { initCalendar } from "./calendar.js?v=1";
+import { initCalendar } from "./calendar.js?v=2";
 import { portal, $, status, request, tokenBadge, button } from "./ui.js";
-import { renderProgress, courses, courseIcon, meter, track } from "./progress.js?v=7";
+import { renderProgress, courses, courseIcon, meter, track } from "./progress.js?v=8";
 var tokenUser = null;
 async function showActivity(user) {
   var data = await request("/api/admin/activity/" + encodeURIComponent(user.id));
