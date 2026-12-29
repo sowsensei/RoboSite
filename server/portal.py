@@ -300,7 +300,6 @@ class Handler(BaseHTTPRequestHandler):
             ROOT / "content/scratch/lessons/04-labyrinth/Materials.zip",
             ROOT / "content/scratch/lessons/05-basketball/Materials.zip",
             ROOT / "content/scratch/lessons/06-lava/Materials.zip",
-            ROOT / "content/scratch/lessons/atelier/Materials.zip",
         ):
             with connect() as db:
                 session = self.session(db)

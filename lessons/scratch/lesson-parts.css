@@ -29,3 +29,9 @@
 .lesson-part { scroll-margin-top: 85px; }
 #part-2 { margin-top: 36px; }
 .lesson-part time { font-size: 1rem; color: var(--cyan-700); white-space: nowrap; }
+
+.lava-guide summary { padding: .8rem 0; font-weight: 700; }
+.lava-guide details { border-top: 1px solid var(--sand-300); }
+.lava-guide figure { padding: 1rem; border-radius: 14px; background: white; color: #10172f; }
+.lava-guide figcaption { margin-bottom: .75rem; font-weight: 700; }
+.lava-guide img { display: block; max-width: 100%; height: auto; }

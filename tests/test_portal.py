@@ -105,7 +105,7 @@ class PortalTest(unittest.TestCase):
         self.check_scratch_lesson('basketball', '05-basketball', 5, 'Площадка.sb3', '5. Баскетбол.sb3')
 
     def test_scratch_lava_lesson(self):
-        self.check_scratch_lesson('lava', '06-lava', 11, 'Старт.sb3', '11. Искра.sb3')
+        self.check_scratch_lesson('lava', '06-lava', 7, 'Старт.sb3', '07. Игра.sb3')
 
     def check_scratch_lesson(self, lesson, folder_name, count, starter, final):
         admin = self.login(self.admin_code, True)
@@ -119,25 +119,28 @@ class PortalTest(unittest.TestCase):
                 game = archive.read(final)
         self.post('/api/logout', {}, admin['csrf'])
         pupil = self.login(student['code'])
-        with self.client.open(folder + 'assets.zip') as response:
-            with zipfile.ZipFile(io.BytesIO(response.read())) as assets:
-                with zipfile.ZipFile(io.BytesIO(assets.read(starter))) as project:
-                    targets = json.loads(project.read('project.json'))['targets']
-                    if lesson == 'lava':
-                        sprites = {t['name']: t for t in targets}
-                        for name, count in [('Искра', 6), ('Островки', 2)]:
-                            definitions = [b for b in sprites[name]['blocks'].values()
-                                           if isinstance(b, dict) and b['opcode'] == 'procedures_definition']
-                            self.assertEqual(len(definitions), count)
-                            self.assertTrue(all(b['next'] is None for b in definitions))
-                        with zipfile.ZipFile(io.BytesIO(game)) as finished:
-                            result = json.loads(finished.read('project.json'))['targets']
-                            ready = [b for t in result for b in t['blocks'].values()
-                                     if isinstance(b, dict) and b['opcode'] == 'procedures_definition']
-                            self.assertEqual(len(ready), 8)
-                            self.assertTrue(all(b['next'] for b in ready))
-                    else:
-                        self.assertFalse(any(t['blocks'] for t in targets))
+        if lesson == 'lava':
+            with self.client.open(folder + urllib.parse.quote(starter)) as response:
+                start_file = response.read()
+            with zipfile.ZipFile(io.BytesIO(game)) as finished:
+                result = json.loads(finished.read('project.json'))['targets']
+                self.assertEqual({t['name'] for t in result if not t['isStage']},
+                                 {'Искра', 'Островки', 'Скалы', 'Магма', 'Цифры', 'Панель', 'Заставка'})
+                definitions = [b for t in result for b in t['blocks'].values()
+                               if isinstance(b, dict) and b['opcode'] == 'procedures_definition']
+                self.assertEqual(len(definitions), 8)
+                self.assertTrue(all(b['next'] for b in definitions))
+        else:
+            with self.client.open(folder + 'assets.zip') as response:
+                with zipfile.ZipFile(io.BytesIO(response.read())) as assets:
+                    start_file = assets.read(starter)
+        with zipfile.ZipFile(io.BytesIO(start_file)) as project:
+            targets = json.loads(project.read('project.json'))['targets']
+            self.assertFalse(any(t['blocks'] for t in targets))
+            if lesson == 'lava':
+                self.assertFalse(any(t['variables'] for t in targets))
+                for key in ('costumes', 'sounds'):
+                    self.assertEqual([t[key] for t in targets], [t[key] for t in result])
         path = '/api/scratch'
         pid = self.post(path, {'action': 'create', 'lesson': lesson}, pupil['csrf'])['id']
         self.post(path, dict(action='save', id=pid, revision=0,
@@ -171,14 +174,11 @@ class PortalTest(unittest.TestCase):
         self.assertTrue(self.get('/api/session')['scratch_welcome_seen'])
         with self.assertRaises(urllib.error.HTTPError):
             self.post(path, {'action':'create','title':'Extra'}, first['csrf'])
-        workshop = {'action': 'create', 'lesson': 'atelier'}
-        workshop_id = self.post(path, workshop, first['csrf'])['id']
-        lava_id = self.post(path, {'action': 'create', 'lesson': 'lava'}, first['csrf'])['id']
-        self.assertNotEqual(workshop_id, lava_id)
-        self.assertEqual(self.post(path, workshop, first['csrf'])['id'], workshop_id)
+        with self.assertRaises(urllib.error.HTTPError):
+            self.post(path, {'action': 'create', 'lesson': 'atelier'}, first['csrf'])
         own = {'action':'create', 'lesson':'own'}
         self.assertEqual(self.post(path, own, first['csrf']), self.post(path, own, first['csrf']))
-        for lesson in ('02-flappy-bird', '03-arkanoid', '04-labyrinth', '05-basketball', '06-lava', 'atelier'):
+        for lesson in ('02-flappy-bird', '03-arkanoid', '04-labyrinth', '05-basketball', '06-lava'):
             with self.assertRaises(urllib.error.HTTPError) as denied:
                 self.client.open(self.base + f'/content/scratch/lessons/{lesson}/Materials.zip')
             self.assertEqual(denied.exception.code, 403)

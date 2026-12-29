@@ -46,16 +46,17 @@ function video(lesson) {
   const n = Object.keys(lessons).indexOf(lesson);
   const box = $("movie"),
     player = box.querySelector("video");
-  const twoParts = ["arkanoid", "labyrinth", "basketball", "lava", "atelier"].includes(lesson);
-  const storage = key + ":video";
+  const lava = lesson === "lava" || lesson === "atelier";
+  const twoParts = ["arkanoid", "labyrinth", "basketball"].includes(lesson);
+  const storage = key + (lava ? ":lava-full" : ":video");
   let part = twoParts && localStorage.getItem(storage + ":part") === "2" ? "2" : "1";
   const positionKey = () => twoParts ? storage + ":" + lesson + ":" + part : storage;
-  const lessonUrl = lesson === "atelier" ? "../atelier.html" : "../lesson-" + (n + 1) + ".html";
+  const lessonUrl = lava ? "../lesson-6.html" : "../lesson-" + (n + 1) + ".html";
   const link = el("a", "▶ Видеоурок ↗", bar, { href: lessonUrl, id: "lesson" });
   pairTabs(lesson, "project", link);
   button("Видео поверх", bar, () => {
     if (!player.src) {
-      player.src = twoParts
+      player.src = lava ? "/assets/video/lava.mp4" : twoParts
         ? "/assets/video/" + lesson + "-" + part + ".mp4"
         : "/assets/video/" + ["geometry-iskra", "scratch-flight"][n] + ".mp4";
       player.currentTime = Number(localStorage.getItem(positionKey())) || 0;

@@ -83,7 +83,7 @@ async function start() {
       else button("Начать", td, () => create({ lesson, owner: u.id }));
     }
     if (owner) {
-      const old = projects.filter((p) => p.owner === u.id && p.archived);
+      const old = projects.filter((p) => p.owner === u.id && (p.archived || p.lesson === "atelier"));
       if (old.length) {
         const details = el("details", "", $("filters"));
         el("summary", "Ранее сохранённые работы", details);

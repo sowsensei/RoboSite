@@ -5,7 +5,6 @@ export const lessons = {
   labyrinth: "Лабиринт",
   basketball: "Баскетбол",
   lava: "Пол — это лава!",
-  atelier: "Искра с нуля",
   own: "Моя игра",
 };
 export const labels = {

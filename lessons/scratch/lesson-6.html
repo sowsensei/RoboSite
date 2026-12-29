@@ -31,10 +31,9 @@
         <span class="token-reward token-reward-lg"><img src="../../assets/img/token.png" alt="токен">+1 токен за выполнение</span>
       </div>
     </div>
-    <p class="lead">Помоги Искре сбежать от лавы и подняться на 100 метров. Жёлтые островки движутся, красные рассыпаются под лапами. Сколько монет получится собрать?</p>
+    <p class="lead">Сможешь подняться на 100 метров? Прыгай по движущимся и хрупким островкам, собирай монеты и уходи от лавы.</p>
   </div>
 </section>
-
 <section class="section">
   <div class="container" style="max-width:980px;">
     <nav class="lesson-tabs" aria-label="Занятие Scratch">
@@ -42,65 +41,191 @@
       <a id="scratch-open" data-lesson="lava" href="./">Мой проект ↗</a>
     </nav>
     <script type="module" src="enter.js"></script>
-
-    <p>Хочешь нарисовать героя и создать свои блоки с нуля? Начни с <a href="atelier.html">мастерской «Искра с нуля»</a>. Для неё есть отдельный проект.</p>
-    <p>Перед началом <a href="../../content/scratch/lessons/06-lava/assets.zip" download>скачай материалы</a> и распакуй архив. В новом проекте открой «Старт.sb3» через меню «Файл». В нём уже есть рисунки, звуки, меню, табло и часть кода. Ты запрограммируешь остальные блоки у Искры и островков.</p>
-
+    <p>Скачай <a href="../../content/scratch/lessons/06-lava/Старт.sb3" download>Старт.sb3 — рисунки и звуки</a>. Открой «Мой проект» и загрузи файл через меню «Файл» в Scratch. Включи «Видео поверх» и собирай код вместе с уроком.</p>
+    <p><strong>Уже начал?</strong> Продолжай со своего места. Загрузка стартового файла заменит текущий проект. Если хочешь сохранить прежнюю игру, сначала скачай её на компьютер.</p>
     <section class="lesson-part" id="part-1" aria-labelledby="title-1">
-      <h2 class="h4" id="title-1">Часть 1. Островки, бег и прыжок <time datetime="PT11M6S">11:06</time></h2>
+      <h2 class="h4" id="title-1">Весь код игры <time>29:16</time></h2>
       <div class="video-wrap mb-3">
         <video controls playsinline preload="metadata" width="1440" height="810"
-               poster="/assets/video/lava-1.webp" src="/assets/video/lava-1.mp4"
-               aria-labelledby="title-1"></video>
+               poster="/assets/video/lava.webp" src="/assets/video/lava.mp4" aria-labelledby="title-1"></video>
       </div>
-      <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-1" data-part="1" data-video="/assets/video/lava-1.mp4">
+      <p>У кота в примере имя Искра. Сначала собери блок «Бег». Дальше красная метка показывает, какую строку добавить. Ставь видео на паузу и сверяй отступы внутри условий и циклов.</p>
+      <p>Число в блоке «изменить костюм» означает номер костюма в списке. Для формулы перетащи зелёный блок прямо на поле выбора костюма.</p>
+      <h3 class="h5">Главы видео</h3>
+      <div class="scratch-chapters mb-4" role="group" aria-label="Главы видео">
         <button type="button" data-time="0"><span>0:00</span> Как играть</button>
-        <button type="button" data-time="14"><span>0:14</span> Открываем Старт.sb3</button>
-        <button type="button" data-time="34"><span>0:34</span> Комета на фоне</button>
-        <button type="button" data-time="109.5"><span>1:49</span> Пять костюмов Искры</button>
-        <button type="button" data-time="132.5"><span>2:12</span> Шесть островков</button>
-        <button type="button" data-time="212.5"><span>3:32</span> Первый запуск</button>
-        <button type="button" data-time="225.5"><span>3:45</span> Приземление</button>
-        <button type="button" data-time="287.5"><span>4:47</span> Монета и звук</button>
-        <button type="button" data-time="342"><span>5:42</span> Бег вправо</button>
-        <button type="button" data-time="410"><span>6:50</span> Копия для левой стрелки</button>
-        <button type="button" data-time="441.5"><span>7:21</span> Проверяем бег</button>
-        <button type="button" data-time="462.5"><span>7:42</span> Прыжок с опоры</button>
-        <button type="button" data-time="578"><span>9:38</span> Гравитация</button>
-        <button type="button" data-time="638"><span>10:38</span> Первая монета</button>
+        <button type="button" data-time="10"><span>0:10</span> Открываем Старт.sb3</button>
+        <button type="button" data-time="30"><span>0:30</span> Общие переменные</button>
+        <button type="button" data-time="166"><span>2:46</span> Свой блок «Бег»</button>
+        <button type="button" data-time="288"><span>4:48</span> Пять новых команд</button>
+        <button type="button" data-time="366"><span>6:06</span> Прыжок</button>
+        <button type="button" data-time="389"><span>6:29</span> Гравитация</button>
+        <button type="button" data-time="404"><span>6:44</span> Камера</button>
+        <button type="button" data-time="416"><span>6:56</span> Подъём лавы</button>
+        <button type="button" data-time="426"><span>7:06</span> Новый рекорд</button>
+        <button type="button" data-time="439"><span>7:19</span> Начало игры</button>
+        <button type="button" data-time="499"><span>8:19</span> Игровой цикл</button>
+        <button type="button" data-time="534"><span>8:54</span> Вызов команды</button>
+        <button type="button" data-time="574"><span>9:34</span> Погоня</button>
+        <button type="button" data-time="602"><span>10:02</span> Анимация бега</button>
+        <button type="button" data-time="650"><span>10:50</span> Касание лавы</button>
+        <button type="button" data-time="690"><span>11:30</span> Новая попытка</button>
+        <button type="button" data-time="778"><span>12:58</span> Переменные островков</button>
+        <button type="button" data-time="944"><span>15:44</span> Шесть платформ</button>
+        <button type="button" data-time="964"><span>16:04</span> Приземление</button>
+        <button type="button" data-time="979"><span>16:19</span> Взять монету</button>
+        <button type="button" data-time="994"><span>16:34</span> Расстановка</button>
+        <button type="button" data-time="1042"><span>17:22</span> Высота и тип</button>
+        <button type="button" data-time="1084"><span>18:04</span> Возврат в меню</button>
+        <button type="button" data-time="1132"><span>18:52</span> Бесконечная лестница</button>
+        <button type="button" data-time="1189"><span>19:49</span> Движение лифта</button>
+        <button type="button" data-time="1219"><span>20:19</span> Видимость</button>
+        <button type="button" data-time="1245"><span>20:45</span> Проверка посадки</button>
+        <button type="button" data-time="1285"><span>21:25</span> Первая трещина</button>
+        <button type="button" data-time="1308"><span>21:48</span> Подбор монеты</button>
+        <button type="button" data-time="1341"><span>22:21</span> Вращение монеты</button>
+        <button type="button" data-time="1381"><span>23:01</span> Скалы</button>
+        <button type="button" data-time="1394"><span>23:14</span> Магма</button>
+        <button type="button" data-time="1409"><span>23:29</span> Панель</button>
+        <button type="button" data-time="1426"><span>23:46</span> Переменные табло</button>
+        <button type="button" data-time="1495"><span>24:55</span> Клоны цифр</button>
+        <button type="button" data-time="1530"><span>25:30</span> Место на табло</button>
+        <button type="button" data-time="1573"><span>26:13</span> Выдели цифру</button>
+        <button type="button" data-time="1588"><span>26:28</span> Стартовый экран</button>
+        <button type="button" data-time="1621"><span>27:01</span> Проверяем игру</button>
+        <button type="button" data-time="1662"><span>27:42</span> Как работает главный цикл</button>
+        <button type="button" data-time="1703"><span>28:23</span> Настраиваем сложность</button>
       </div>
-      <p>Для проверки нажми зелёный флаг. Удерживай пробел и двигайся стрелками ← и →. Приземлись на первый островок справа и проверь, что монета засчиталась один раз. Сохрани проект для второй части.</p>
+      <p>Нажми флаг. Зажми пробел для прыжков, управляй стрелками ← и →. Проверь, что красная платформа разрушается, а монета засчитывается один раз. После проигрыша отпусти пробел и нажми снова. Сохранился ли рекорд?</p>
     </section>
-    <div class="d-flex flex-wrap gap-3 mb-4">
-      <a href="../../content/scratch/lessons/06-lava/assets.zip" download>Стартовый проект, рисунки и схема костюмов (ZIP)</a>
-      <a id="teacher-materials" hidden href="../../content/scratch/lessons/06-lava/Materials.zip" download>Проекты по этапам и шаги урока (ZIP)</a>
-    </div>
-    <section class="lesson-part" id="part-2" aria-labelledby="title-2">
-      <h2 class="h4" id="title-2">Часть 2. Камера, лава и рекорд <time datetime="PT7M23S">7:23</time></h2>
-      <div class="video-wrap mb-3">
-        <video controls playsinline preload="metadata" width="1440" height="810"
-               poster="/assets/video/lava-2.webp" src="/assets/video/lava-2.mp4"
-               aria-labelledby="title-2"></video>
-      </div>
-      <div class="scratch-chapters mb-4" role="group" aria-labelledby="title-2" data-part="2" data-video="/assets/video/lava-2.mp4">
-        <button type="button" data-time="0"><span>0:00</span> Продолжаем проект</button>
-        <button type="button" data-time="9"><span>0:09</span> Где найти камеру</button>
-        <button type="button" data-time="23.5"><span>0:23</span> Когда поднимать экран</button>
-        <button type="button" data-time="77"><span>1:17</span> Плавное движение камеры</button>
-        <button type="button" data-time="130.5"><span>2:10</span> Жёлтая платформа</button>
-        <button type="button" data-time="149.5"><span>2:29</span> Подъём лавы</button>
-        <button type="button" data-time="173"><span>2:53</span> Проверяем проигрыш</button>
-        <button type="button" data-time="197"><span>3:17</span> Ускорение лавы</button>
-        <button type="button" data-time="236.5"><span>3:56</span> Новый рекорд</button>
-        <button type="button" data-time="303"><span>5:03</span> Играем и проверяем счёт</button>
-        <button type="button" data-time="330"><span>5:30</span> Повторный старт</button>
-        <button type="button" data-time="349"><span>5:49</span> Как устроен главный цикл</button>
-        <button type="button" data-time="390"><span>6:30</span> Усложняем погоню</button>
-        <button type="button" data-time="420"><span>7:00</span> Возвращаем обычную сложность</button>
-      </div>
-      <p>Продолжай в своём проекте из первой части. Попробуй набрать 100 метров, затем начни заново и проверь рекорд. Задание со звёздочкой — измени отставание лавы со 157 до 120 шагов в двух местах. Как это повлияет на игру?</p>
-    </section>
-
+    <details class="lava-guide mb-4">
+      <summary>Сверить код по спрайтам</summary>
+      <p>Открой нужный спрайт. Каждая картинка — отдельный скрипт целиком. Нажми на неё, чтобы рассмотреть блоки в новой вкладке.</p>
+      <details>
+        <summary>Искра</summary>
+        <figure>
+          <figcaption>Бег</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b200.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b200.png" width="463" height="480" alt="Искра — Бег">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Прыжок</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b202.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b202.png" width="636" height="368" alt="Искра — Прыжок">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Гравитация</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b204.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b204.png" width="386" height="272" alt="Искра — Гравитация">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Камера</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b206.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b206.png" width="573" height="284" alt="Искра — Камера">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Подъём лавы</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b208.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b208.png" width="489" height="188" alt="Искра — Подъём лавы">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Новый рекорд</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b210.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b210.png" width="370" height="260" alt="Искра — Новый рекорд">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Основной цикл</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b212.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b212.png" width="1492" height="4361" alt="Искра — Основной цикл">
+          </a>
+        </figure>
+      </details>
+      <details>
+        <summary>Островки</summary>
+        <figure>
+          <figcaption>Создание клонов</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b7.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b7.png" width="312" height="381" alt="Островки — Создание клонов">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Приземление</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b9.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b9.png" width="396" height="272" alt="Островки — Приземление">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Взять монету</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b11.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b11.png" width="313" height="272" alt="Островки — Взять монету">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Логика клона</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b13.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b13.png" width="2105" height="5921" alt="Островки — Логика клона">
+          </a>
+        </figure>
+      </details>
+      <details>
+        <summary>Скалы</summary>
+        <figure>
+          <figcaption>Прокрутка фона</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b1.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b1.png" width="754" height="249" alt="Скалы — Прокрутка фона">
+          </a>
+        </figure>
+      </details>
+      <details>
+        <summary>Магма</summary>
+        <figure>
+          <figcaption>Движение лавы</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b359.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b359.png" width="873" height="321" alt="Магма — Движение лавы">
+          </a>
+        </figure>
+      </details>
+      <details>
+        <summary>Панель</summary>
+        <figure>
+          <figcaption>Видимость панели</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b370.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b370.png" width="328" height="393" alt="Панель — Видимость панели">
+          </a>
+        </figure>
+      </details>
+      <details>
+        <summary>Цифры</summary>
+        <figure>
+          <figcaption>Создание цифр</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b376.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b376.png" width="312" height="381" alt="Цифры — Создание цифр">
+          </a>
+        </figure>
+        <figure>
+          <figcaption>Выбор разряда</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b383.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b383.png" width="1238" height="1139" alt="Цифры — Выбор разряда">
+          </a>
+        </figure>
+      </details>
+      <details>
+        <summary>Заставка</summary>
+        <figure>
+          <figcaption>Меню и проигрыш</figcaption>
+          <a href="../../content/scratch/lessons/06-lava/code/b420.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="../../content/scratch/lessons/06-lava/code/b420.png" width="344" height="657" alt="Заставка — Меню и проигрыш">
+          </a>
+        </figure>
+      </details>
+    </details>
+    <p><a id="teacher-materials" hidden href="../../content/scratch/lessons/06-lava/Materials.zip" download>Для учителя — проекты по этапам (ZIP)</a></p>
   </div>
 </section>
 <div id="site-footer"></div>
