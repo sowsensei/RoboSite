@@ -566,6 +566,7 @@ class PortalTest(unittest.TestCase):
 
     def test_wordcraft_public_course(self):
         subprocess.run([sys.executable, 'scripts/build_wordcraft.py', '--check'], cwd=ROOT, check=True)
+        video_lessons = ('note', 'edit', 'font', 'paragraph', 'lists', 'replace', 'table', 'picture')
         path = '/api/courses/wordcraft'
         public = self.get(path)
         self.assertFalse(public['student'])
@@ -576,7 +577,7 @@ class PortalTest(unittest.TestCase):
                     html = response.read().decode()
                     self.assertIn(item['title'], html)
                     self.assertIn('data-course="wordcraft"', html)
-                    if item['id'] in ('wordcraft:note', 'wordcraft:edit'):
+                    if item['id'].split(':')[-1] in video_lessons:
                         slug = item['id'].split(':')[1]
                         self.assertLess(html.index('<video '), html.index('id="steps"'))
                         self.assertIn(f'src="assets/{slug}/{slug}.mp4"', html)
@@ -585,7 +586,7 @@ class PortalTest(unittest.TestCase):
                         self.assertEqual(html.count('data-start="'), 6)
                         self.assertEqual(html.count('data-film-chapter="'), 6)
                         self.assertNotIn('wc-locate', html)
-        for slug in ('note', 'edit'):
+        for slug in video_lessons:
             base = self.base + public['path'] + f'assets/{slug}/'
             video = base + slug + '.mp4'
             with self.client.open(urllib.request.Request(video, headers={'Range': 'bytes=0-63'})) as response:

@@ -24,10 +24,19 @@
 <article class="model-lesson" id="lesson">
 <div class="lesson-intro"><span class="lesson-label">Урок 05 · WordCraft</span>
 <h2>Поездка в музей</h2><div class="chips"><span>Основы</span><span>Маркеры и нумерация</span><span>45 минут</span></div></div>
-<nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
+<section id="video" class="intro-film wc-film" aria-labelledby="film-title">
+<h3 id="film-title">Видеоурок · 3:03 · без звука</h3>
+<video controls playsinline preload="metadata" width="1920" height="1080" poster="assets/lists/poster.jpg"
+ src="assets/lists/lists.mp4" aria-labelledby="film-title">
+<track kind="captions" label="Русский" srclang="ru" src="assets/lists/lists.vtt">
+</video>
+<div class="film-chapters" role="group" aria-label="Главы видео"><button type="button" data-start="0"><b>0:00</b>Два вида списков</button><button type="button" data-start="19"><b>0:19</b>Выделение строк</button><button type="button" data-start="40"><b>0:40</b>Маркеры</button><button type="button" data-start="60"><b>1:00</b>Нумерация</button><button type="button" data-start="95"><b>1:35</b>Новый пункт</button><button type="button" data-start="132"><b>2:12</b>Выход из списка</button></div>
+<p>Подсказки появляются рядом с курсором. Чтобы повторить действие, нажмите на название главы.</p>
+</section>
+<script type="module" src="/js/solidcraft/film.js?v=3"></script><nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
 <section id="start" class="model-card word-start">
-<div><span class="eyebrow">Задача</span><h3>Отделите список вещей от порядка действий</h3>
-<p>Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.</p><div class="word-files"><a class="download-project" href="assets/lists.docx" download>↓ Черновик · DOCX</a><a href="assets/lists-example.pdf">Посмотреть пример · PDF</a></div></div>
+<div><span class="eyebrow">Задача</span><h3>Оформите памятку для поездки в музей. Отметьте вещи маркерами, пронумеруйте действия и добавьте пропущенный шаг.</h3>
+<p>Скачайте черновик и откройте его в WordCraft. В нём два заголовка и по три строки под каждым. Оставьте заголовки отдельно.</p><div class="word-files"><a class="download-project" href="assets/lists.docx" download>↓ Черновик · DOCX</a><a href="assets/lists-example.pdf">Посмотреть пример · PDF</a></div></div>
 <div class="word-paper"><small>Исходный текст</small>Что взять
 Блокнот
 Карандаш
@@ -36,20 +45,38 @@
 Встретиться у входа
 Занять место в автобусе
 Пристегнуть ремень</div></section>
-<div id="steps"><section class="model-card step" id="step-1"><span class="step-number">1</span><div><h3>Главная → Абзац → Маркеры</h3><p>Выделите строки от «Блокнот» до «Воду». Включите маркеры. Если точка появилась у заголовка, отмените действие и выделите только вещи.</p></div></section><section class="model-card step" id="step-2"><span class="step-number">2</span><div><h3>Главная → Абзац → Нумерация</h3><p>Выделите три действия. Нажмите «Нумерация». Проверьте, что первая цифра стоит у встречи.</p></div></section><section class="model-card step" id="step-3"><span class="step-number">3</span><div><h3>Новый пункт</h3><p>Щёлкните после слова «входа» и нажмите Enter. Введите «Отметиться у руководителя». Для выхода из списка нажмите Enter на пустом пункте.</p></div></section></div>
+<div id="steps"><section class="model-card wc-repeat">
+<h3>Повторите в WordCraft</h3>
+<nav aria-label="Инструменты урока"><a href="#step-1"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 4H12V24H3ZM16 4H25V24H16ZM6 10H9M6 15H9M19 10H22M19 15H22"/></svg>Два списка</a><a href="#step-2"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 4L23 15L15 16L12 24Z M17 18L21 24"/></svg>Выделить</a><a href="#step-3"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 5H5M4 14H5M4 23H5M10 5H25M10 14H25M10 23H25"/></svg>Маркеры</a><a href="#step-4"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 4L5 3V8M3 12Q8 9 7 13L3 17H7M3 20H7L5 22Q9 25 3 25M11 5H25M11 14H25M11 23H25"/></svg>Нумерация</a><a href="#step-5"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 5H24M4 23H24M4 14H10M7 11V17M15 14H24"/></svg>Новый пункт</a><a href="#step-6"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 4H6M11 4H25M4 11H6M11 11H25M23 16V21H4M9 16L4 21L9 26"/></svg>Выход из списка</a></nav>
+<ol><li id="step-1"><span class="step-number">1</span>
+<div><h4>Выберите вид списка</h4><p>Под заголовком «Что взять» вещи можно перечислить в любом порядке. Для них подойдут маркеры. В разделе «Что сделать» важна последовательность действий, поэтому здесь нужны номера.</p>
+<a href="#video" data-film-chapter="1">▶ Повторить в видео · 0:00</a></div></li><li id="step-2"><span class="step-number">2</span>
+<div><h4>Выделите три вещи</h4><p>Поставьте указатель перед буквой «Б» в слове «Блокнот». Зажмите левую кнопку мыши и ведите указатель вниз до конца слова «Воду». Отпустите кнопку. Проверьте, что заголовки остались за пределами выделения.</p>
+<a href="#video" data-film-chapter="2">▶ Повторить в видео · 0:19</a></div></li><li id="step-3"><span class="step-number">3</span>
+<div><h4>Включите маркеры</h4><p>На вкладке «Главная» найдите группу «Абзац». Нажмите на значок с тремя точками и линиями слева от маленькой стрелки. Перед каждой вещью появится точка.</p>
+<a href="#video" data-film-chapter="3">▶ Повторить в видео · 0:40</a></div></li><li id="step-4"><span class="step-number">4</span>
+<div><h4>Пронумеруйте действия</h4><p>Выделите текст от начала слова «Встретиться» до конца слова «ремень». На вкладке «Главная» рядом с маркерами нажмите значок с цифрами и линиями. Проверьте, что «Встретиться у входа» получило номер 1.</p>
+<a href="#video" data-film-chapter="4">▶ Повторить в видео · 1:00</a></div></li><li id="step-5"><span class="step-number">5</span>
+<div><h4>Вставьте шаг в середину</h4><p>Щёлкните сразу после слова «входа» и нажмите Enter. В пустом пункте 2 напечатайте «Отметиться у руководителя». WordCraft сам присвоит следующим действиям номера 3 и 4.</p>
+<a href="#video" data-film-chapter="5">▶ Повторить в видео · 1:35</a></div></li><li id="step-6"><span class="step-number">6</span>
+<div><h4>Завершите список</h4><p>Щёлкните после слова «ремень» и нажмите Enter. Когда появится номер 5, оставьте пункт пустым и ещё раз нажмите Enter. Номер исчезнет. Напишите «Сбор в 9:00 у школы.» и проверьте, что строка начинается у левого края.</p>
+<a href="#video" data-film-chapter="6">▶ Повторить в видео · 2:12</a></div></li></ol>
+<details><summary>Что делать, если точка или номер появились у заголовка?</summary>
+<p>Сразу нажмите Ctrl + Z. Выделите только строки под заголовком и снова нажмите кнопку нужного списка. Если несколько строк получили один номер, проверьте, что каждый пункт начинается с отдельного абзаца. Для этого используйте Enter.</p></details>
+</section></div>
 <details class="model-card"><summary>Если что-то пошло не так</summary><p>Если редактор продолжает список после последнего пункта, нажмите Enter ещё раз на пустой строке.</p></details>
 <section class="practice-card" id="practice"><span class="eyebrow">Самостоятельная работа</span>
-<h3>Составьте рецепт со списком продуктов и порядком действий. Добавьте шаг в середину.</h3><details><summary>Как проверить результат</summary>
-<p>Сохраните файл, закройте и откройте его снова. Пристегнуть ремень стало четвёртым шагом. Если что-то изменилось, сравните копию с исходным текстом.</p></details></section>
+<h3>Составьте рецепт любимого блюда. Оформите продукты маркированным списком, а три шага приготовления пронумеруйте. Вставьте ещё один шаг после первого. Под списком отдельной строкой укажите время приготовления.</h3><details><summary>Показать подсказки и образец</summary>
+<p>Сверьте памятку с образцом. Вверху должно быть три маркера, внизу — четыре номера. «Пристегнуть ремень» стало четвёртым шагом. Оба заголовка и время сбора остались без маркеров и номеров.</p><a href="assets/lists/example.docx" download>Скачать образец · DOCX</a></details></section>
 <section class="model-card workshop-question"><h3>Как обновить номера после вставки шага?</h3>
 <div class="workshop-answers"><button type="button" data-correct="false" data-feedback="Попробуйте ещё раз. Редактор пересчитывает пункты нумерованного списка сам.">Набрать цифры вручную</button><button type="button" data-correct="true" data-feedback="Верно. Редактор пересчитывает пункты нумерованного списка сам.">Использовать автоматическую нумерацию</button></div><p role="status" hidden></p></section>
 <section id="review" class="model-card workshop-review" data-message="Проверка завершена. Для зачёта покажите файл преподавателю.">
-<h3>Самопроверка</h3><label><input type="checkbox"><span>Пристегнуть ремень стало четвёртым шагом</span></label>
+<h3>Самопроверка</h3><label><input type="checkbox"><span>В рецепте у каждого продукта есть маркер, у действий стоят номера от 1 до 4, а у времени приготовления номера нет.</span></label>
 <label><input type="checkbox"><span>Самостоятельное задание выполнено</span></label>
 <label><input type="checkbox"><span>Я могу найти и открыть сохранённую работу</span></label>
 <p role="status">Галочки для самопроверки. За весь раздел после зачёта преподавателем ученик получает 1 токен.</p></section>
 <section class="model-card" id="tools"><h3>Уроки по вкладкам</h3>
-<div class="word-tabs"><details><summary>Файл</summary><a href="index.html#steps">01 · Создание и сохранение</a><a href="pdf.html#steps">11 · DOCX и PDF</a><a href="event.html#steps">12 · Базовый проект</a><a href="final.html#steps">20 · Итоговый проект</a></details><details><summary>Главная</summary><a href="edit.html#steps">02 · Выделение и буфер обмена</a><a href="font.html#steps">03 · Шрифт и цвет</a><a href="paragraph.html#steps">04 · Абзац и интервалы</a><a href="lists.html#steps">05 · Маркеры и нумерация</a><a href="replace.html#steps">10 · Поиск и замена</a><a href="styles.html#steps">13 · Стили заголовков</a></details><details><summary>Вставка</summary><a href="table.html#steps">06 · Строки и столбцы</a><a href="picture.html#steps">07 · Рисунок в тексте</a><a href="break.html#steps">09 · Разрыв страницы</a><a href="numbers.html#steps">15 · Колонтитулы</a><a href="sources.html#steps">17 · Ссылки и сноски</a></details><details><summary>Макет</summary><a href="layout.html#steps">08 · Поля и ориентация</a><a href="wrap.html#steps">16 · Обтекание и подпись</a></details><details><summary>Ссылки</summary><a href="toc.html#steps">14 · Вставка и обновление</a><a href="sources.html#steps">17 · Ссылки и сноски</a></details><details><summary>Рецензирование</summary><a href="review.html#steps">18 · Комментарии и исправления</a><a href="draft.html#steps">19 · План и сборка</a><a href="final.html#steps">20 · Итоговый проект</a></details></div>
+<div class="word-tabs"><details><summary>Файл</summary><a href="index.html#steps">01 · Создание и сохранение</a><a href="pdf.html#steps">11 · DOCX и PDF</a><a href="event.html#steps">12 · Базовый проект</a><a href="final.html#steps">20 · Итоговый проект</a></details><details><summary>Главная</summary><a href="edit.html#steps">02 · Выделение и буфер обмена</a><a href="font.html#steps">03 · Шрифт и цвет</a><a href="paragraph.html#steps">04 · Выравнивание, отступы и интервалы</a><a href="lists.html#steps">05 · Маркеры и нумерация</a><a href="replace.html#steps">10 · Поиск и замена</a><a href="styles.html#steps">13 · Стили заголовков</a></details><details><summary>Вставка</summary><a href="table.html#steps">06 · Строки и столбцы</a><a href="picture.html#steps">07 · Рисунок в тексте</a><a href="break.html#steps">09 · Разрыв страницы</a><a href="numbers.html#steps">15 · Колонтитулы</a><a href="sources.html#steps">17 · Ссылки и сноски</a></details><details><summary>Макет</summary><a href="layout.html#steps">08 · Поля и ориентация</a><a href="wrap.html#steps">16 · Обтекание и подпись</a></details><details><summary>Ссылки</summary><a href="toc.html#steps">14 · Вставка и обновление</a><a href="sources.html#steps">17 · Ссылки и сноски</a></details><details><summary>Рецензирование</summary><a href="review.html#steps">18 · Комментарии и исправления</a><a href="draft.html#steps">19 · План и сборка</a><a href="final.html#steps">20 · Итоговый проект</a></details></div>
 <p>В Microsoft Word для Windows ищите команды на одноимённых вкладках. Для работы с изображением или таблицей сначала выделите объект. Названия отдельных кнопок могут отличаться.</p></section>
 <nav class="lesson-pager" aria-label="Переход между уроками"></nav>
 </article></div></main><div id="site-footer"></div>
