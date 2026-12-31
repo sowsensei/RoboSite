@@ -24,10 +24,19 @@
 <article class="model-lesson" id="lesson">
 <div class="lesson-intro"><span class="lesson-label">Урок 13 · WordCraft</span>
 <h2>Каркас доклада</h2><div class="chips"><span>Продвинутый уровень</span><span>Стили заголовков</span><span>45 минут</span></div></div>
-<nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
+<section id="video" class="intro-film wc-film" aria-labelledby="film-title">
+<h3 id="film-title">Видеоурок · 3:34 · без звука</h3>
+<video controls playsinline preload="metadata" width="1920" height="1080" poster="assets/styles/poster.jpg"
+ src="assets/styles/styles.mp4" aria-labelledby="film-title">
+<track kind="captions" label="Русский" srclang="ru" src="assets/styles/styles.vtt">
+</video>
+<div class="film-chapters" role="group" aria-label="Главы видео"><button type="button" data-start="0"><b>0:00</b>План доклада</button><button type="button" data-start="30"><b>0:30</b>Название документа</button><button type="button" data-start="55"><b>0:55</b>Разделы первого уровня</button><button type="button" data-start="86"><b>1:26</b>Подразделы второго уровня</button><button type="button" data-start="119"><b>1:59</b>Область навигации</button><button type="button" data-start="165"><b>2:45</b>Лишний заголовок</button></div>
+<p>Подсказки появляются рядом с курсором. Чтобы повторить действие, нажмите на название главы.</p>
+</section>
+<script type="module" src="/js/solidcraft/film.js?v=3"></script><nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
 <section id="start" class="model-card word-start">
-<div><span class="eyebrow">Задача</span><h3>Покажите структуру доклада с помощью стилей</h3>
-<p>Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.</p><div class="word-files"><a class="download-project" href="assets/styles.docx" download>↓ Черновик · DOCX</a><a href="assets/styles-example.pdf">Посмотреть пример · PDF</a></div></div>
+<div><span class="eyebrow">Задача</span><h3>Оформите доклад «Робот-доставщик» и проверьте его план в области навигации</h3>
+<p>Откройте черновик DOCX и сохраните рабочую копию. В нём восемь абзацев. Решите, какие из них называют весь доклад, его разделы и части этих разделов.</p><div class="word-files"><a class="download-project" href="assets/styles.docx" download>↓ Черновик · DOCX</a><a href="assets/styles-example.pdf">Посмотреть пример · PDF</a></div></div>
 <div class="word-paper"><small>Исходный текст</small>Робот-доставщик
 Конструкция
 Основание
@@ -36,15 +45,33 @@
 Датчик измеряет расстояние.
 Испытания
 На прямой робот проехал три метра.</div></section>
-<div id="steps"><section class="model-card step" id="step-1"><span class="step-number">1</span><div><h3>Главная → Стили</h3><p>Выделите название доклада и примените стиль названия или оформите его отдельно. Для «Конструкция» и «Испытания» выберите «Заголовок 1».</p></div></section><section class="model-card step" id="step-2"><span class="step-number">2</span><div><h3>Заголовок 2</h3><p>Назначьте этот стиль строкам «Основание» и «Датчики». Они описывают части конструкции. Остальные предложения оставьте в стиле «Обычный».</p></div></section><section class="model-card step" id="step-3"><span class="step-number">3</span><div><h3>Проверка уровня</h3><p>Поставьте курсор по очереди в раздел и подраздел. В галерее стилей проверьте, какой уровень выделен. Сохраните документ для следующего урока.</p></div></section></div>
-<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если текст под заголовком тоже стал крупным, выделите его и примените стиль «Обычный».</p></details>
+<div id="steps"><section class="model-card wc-repeat">
+<h3>Повторите в WordCraft</h3>
+<nav aria-label="Инструменты урока"><a href="#step-1"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 4H25V24H3ZM7 18L11 9L15 18M9 15H13M18 10H22M18 15H22"/></svg>Стили</a><a href="#step-2"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 9V4H22V9M14 4V19M10 19H18M3 24H25"/></svg>Заголовок</a><a href="#step-3"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 5V23M14 5V23M4 14H14M19 11L23 8V21M19 21H26"/></svg>Заголовок 1</a><a href="#step-4"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 5V23M13 5V23M3 14H13M18 11C19 5 28 8 25 13L18 21H26"/></svg>Заголовок 2</a><a href="#step-5"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 4H25V24H3ZM14 4V24M6 9H11M8 13H11M6 18H11M17 9H22M17 13H22"/></svg>Навигация</a><a href="#step-6"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M11 4L4 11L11 18 M4 11H17A7 7 0 0 1 17 25H13"/></svg>Отменить</a></nav>
+<ol><li id="step-1"><span class="step-number">1</span>
+<div><h4>Найдите стили на вкладке «Главная»</h4><p>В черновике все строки выглядят одинаково. Представьте, что объясняете устройство робота. «Конструкция» объединяет две темы — «Основание» и «Датчики». Чтобы показать эту связь в документе, найдите на вкладке «Главная» группу «Стили».</p>
+<a href="#video" data-film-chapter="1">▶ Повторить в видео · 0:00</a></div></li><li id="step-2"><span class="step-number">2</span>
+<div><h4>Оформите название доклада</h4><p>Щёлкните в строке «Робот-доставщик» и выберите «Заголовок» без номера. Стиль сразу изменит весь абзац. Выделять каждое слово отдельно не нужно.</p>
+<a href="#video" data-film-chapter="2">▶ Повторить в видео · 0:30</a></div></li><li id="step-3"><span class="step-number">3</span>
+<div><h4>Отметьте два основных раздела</h4><p>Щёлкните в слове «Конструкция» и выберите «Заголовок 1». Повторите это для строки «Испытания». Оба раздела находятся на первом уровне, поэтому для них нужен один и тот же стиль.</p>
+<a href="#video" data-film-chapter="3">▶ Повторить в видео · 0:55</a></div></li><li id="step-4"><span class="step-number">4</span>
+<div><h4>Покажите, что входит в конструкцию</h4><p>Щёлкните в слове «Основание» и выберите «Заголовок 2». Так же оформите строку «Датчики». Предложения о моторах, расстоянии и испытаниях оставьте в стиле «Обычный».</p>
+<a href="#video" data-film-chapter="4">▶ Повторить в видео · 1:26</a></div></li><li id="step-5"><span class="step-number">5</span>
+<div><h4>Проверьте план и перейдите к разделу</h4><p>На вкладке «Вид» включите «Область навигации». Слева откройте «Заголовки». Под «Конструкцией» с отступом должны стоять «Основание» и «Датчики». Нажмите слева «Испытания», затем «Конструкция». WordCraft прокрутит документ к выбранному разделу.</p>
+<a href="#video" data-film-chapter="5">▶ Повторить в видео · 1:59</a></div></li><li id="step-6"><span class="step-number">6</span>
+<div><h4>Найдите и исправьте лишний заголовок</h4><p>Вернитесь на вкладку «Главная». Для тренировки щёлкните в предложении о моторах и примените «Заголовок 2». Предложение появится в плане. Сразу нажмите Ctrl + Z. Проверьте, что строка исчезла из плана, а само предложение осталось в докладе.</p>
+<a href="#video" data-film-chapter="6">▶ Повторить в видео · 2:45</a></div></li></ol>
+<details><summary>Почему крупный полужирный текст не появился в плане?</summary>
+<p>Размер и начертание меняют внешний вид букв. Для плана WordCraft нужен уровень абзаца. Выберите «Заголовок 1» для раздела или «Заголовок 2» для подраздела. Эти же уровни пригодятся для оглавления в следующем уроке.</p></details>
+</section></div>
+<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если заметили лишнюю строку позже, щёлкните по ней в области навигации. На вкладке «Главная» найдите в галерее стилей «Обычный» и примените его к этому абзацу.</p></details>
 <section class="practice-card" id="practice"><span class="eyebrow">Самостоятельная работа</span>
-<h3>Добавьте подраздел «Питание» перед испытаниями и напишите одно предложение о батарее.</h3><details><summary>Как проверить результат</summary>
-<p>Сохраните файл, закройте и откройте его снова. Два основных раздела и три подраздела оформлены стилями. Если что-то изменилось, сравните копию с исходным текстом.</p></details></section>
-<section class="model-card workshop-question"><h3>Как показать, что датчики входят в раздел конструкции?</h3>
-<div class="workshop-answers"><button type="button" data-correct="true" data-feedback="Верно. Уровень стиля задаёт структуру для оглавления.">Задать второй уровень заголовка</button><button type="button" data-correct="false" data-feedback="Попробуйте ещё раз. Уровень стиля задаёт структуру для оглавления.">Уменьшить буквы вручную</button></div><p role="status" hidden></p></section>
+<h3>Перед разделом «Испытания» добавьте два отдельных абзаца. В первом напишите «Питание», во втором — «Батарея питает оба мотора». Назначьте первому такой же стиль, как у «Датчиков», а второму — «Обычный». Проверьте план и сохраните DOCX для следующего урока.</h3><details><summary>Показать подсказки и образец</summary>
+<p>В образце показан доклад до самостоятельной работы. Откройте DOCX, чтобы проверить стили, или сравните оформление с PDF. После практики в вашем плане появится ещё один подраздел.</p><a href="assets/styles/example.docx" download>Скачать образец · DOCX</a></details></section>
+<section class="model-card workshop-question"><h3>Как сделать «Питание» подразделом «Конструкции» наравне с «Датчиками»?</h3>
+<div class="workshop-answers"><button type="button" data-correct="true" data-feedback="Верно. Стиль второго уровня помещает подраздел внутрь предыдущего раздела первого уровня. Размер букв на уровень не влияет.">Применить к строке «Питание» стиль «Заголовок 2»</button><button type="button" data-correct="false" data-feedback="Попробуйте ещё раз. Стиль второго уровня помещает подраздел внутрь предыдущего раздела первого уровня. Размер букв на уровень не влияет.">Выбрать «Заголовок 1» и уменьшить размер букв</button></div><p role="status" hidden></p></section>
 <section id="review" class="model-card workshop-review" data-message="Проверка завершена. Для зачёта покажите файл преподавателю.">
-<h3>Самопроверка</h3><label><input type="checkbox"><span>Два основных раздела и три подраздела оформлены стилями</span></label>
+<h3>Самопроверка</h3><label><input type="checkbox"><span>В плане два раздела. Внутри «Конструкции» три подраздела — «Основание», «Датчики» и «Питание». Предложения из основного текста в план не попали.</span></label>
 <label><input type="checkbox"><span>Самостоятельное задание выполнено</span></label>
 <label><input type="checkbox"><span>Я могу найти и открыть сохранённую работу</span></label>
 <p role="status">Галочки для самопроверки. За весь раздел после зачёта преподавателем ученик получает 1 токен.</p></section>

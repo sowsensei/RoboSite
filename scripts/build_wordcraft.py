@@ -23,6 +23,52 @@ TABS = {
 }
 
 
+def event_starter(doc, draft):
+    from docx.shared import Cm, Pt, RGBColor
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    section = doc.sections[0]
+    section.left_margin = section.right_margin = Cm(2)
+    section.top_margin = section.bottom_margin = Cm(1.6)
+    lines = draft.splitlines()
+
+    def caption(text, size, color, before=0):
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(before)
+        run = p.add_run(text)
+        run.bold = True
+        run.font.size = Pt(size)
+        run.font.color.rgb = RGBColor.from_string(color)
+
+    caption(lines[0], 13, "266CBD")
+    doc.add_paragraph(lines[1])
+    doc.add_paragraph(lines[2])
+    caption(lines[3], 18, "19385F", 6)
+    table = doc.add_table(rows=0, cols=2)
+    table.autofit = False
+    table.columns[0].width, table.columns[1].width = Cm(4.5), Cm(12.5)
+    for i, line in enumerate(lines[4:-1]):
+        cells = table.add_row().cells
+        for j, text in enumerate(line.split(" ", 1)):
+            fill = OxmlElement("w:shd")
+            fill.set(qn("w:fill"), (("19385F", "265590")[i % 2] if not j else ("E5F0FF", "F2F7FE")[i % 2]))
+            cells[j]._tc.get_or_add_tcPr().append(fill)
+            p = cells[j].paragraphs[0]
+            p.paragraph_format.space_before = p.paragraph_format.space_after = Pt(8)
+            if not j:
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            else:
+                p.paragraph_format.left_indent = Cm(0.5)
+            run = p.add_run(text)
+            run.bold = not j
+            run.font.size = Pt(16)
+            run.font.color.rgb = RGBColor.from_string("19385F" if j else "FFFFFF")
+    caption(lines[-1], 14, "19385F", 16)
+
+
 def material(key, draft, refresh):
     path = ASSETS / (key + ".docx")
     if refresh:
@@ -33,17 +79,26 @@ def material(key, draft, refresh):
         doc.sections[0].page_height = Mm(297)
         doc.styles["Normal"].font.name = "Arial"
         doc.styles["Normal"].font.size = Pt(12)
-        for line in draft.split("\n"):
-            p = doc.add_paragraph(line)
-            if key == "toc":
-                if line in ("Конструкция", "Испытания"):
-                    p.style = "Heading 1"
-                elif line in ("Основание", "Датчики"):
-                    p.style = "Heading 2"
+        if key == "event":
+            event_starter(doc, draft)
+        else:
+            for line in draft.split("\n"):
+                p = doc.add_paragraph(line)
+                if key == "toc":
+                    if line in ("Конструкция", "Испытания"):
+                        p.style = "Heading 1"
+                    elif line in ("Основание", "Датчики"):
+                        p.style = "Heading 2"
         doc.save(path)
     with ZipFile(path) as archive:
         root = ElementTree.fromstring(archive.read("word/document.xml"))
-        lines = ["".join(p.itertext()) for p in root.findall(".//{*}p")]
+        lines = []
+        for block in root.find("./{*}body"):
+            if block.tag.endswith("}p"):
+                lines.append("".join(block.itertext()))
+            elif block.tag.endswith("}tbl"):
+                for row in block.findall("./{*}tr"):
+                    lines.append(" ".join("".join(cell.itertext()) for cell in row.findall("./{*}tc")))
         if "\n".join(lines) != draft:
             raise ValueError(f"Refresh {path} using --materials")
 
@@ -107,6 +162,10 @@ def video_steps(data):
         ("Разрыв страницы", "M5 10V3H23V10 M5 18V25H23V18 M2 14H5 M9 14H12 M16 14H19 M23 14H26"),
         ("Ctrl + Enter", "M2 5H26V23H2Z M6 9H8 M12 9H14 M18 9H20 M21 13V18H9 M12 15L9 18L12 21"),
         ("Ctrl + Home", "M4 4H24 M14 24V9 M7 16L14 9L21 16"),
+        ("Сохранить как", "M11 24H4V4H20L24 8V12 M9 4V11H19V4 M14 21L22 13L25 16L17 24L13 25Z"),
+        ("DOCX", "M5 3H17L23 9V25H5Z M17 3V9H23 M9 14H19 M9 18H19 M9 22H15"),
+        ("Экспорт PDF", "M15 3H5V25H23V15 M12 16L24 4 M16 4H24V12"),
+        ("Вложение", "M23 13L13 23A7 7 0 0 1 3 13L13 3A5 5 0 0 1 20 10L10 20A3 3 0 0 1 6 16L16 6"),
         ("Печать", "M7 10V3H21V10 M7 20H3V10H25V20H21 M7 16H21V25H7Z M20 13H21"),
         ("Рисунки", "M3 4H25V24H3Z M3 20L10 13L16 19L20 15L25 20 M20 9A2 2 0 1 1 16 9A2 2 0 1 1 20 9"),
         ("Угловой маркер", "M4 20V4H20 M11 11L21 21 M11 17V11H17 M19 19H25V25H19Z"),
@@ -116,6 +175,11 @@ def video_steps(data):
         ("Заменить все", "M3 6H24L20 2M3 14H24L20 10M3 22H24L20 18"),
         ("Пробелы", "M3 12V19H25V12M8 9H9M19 9H20"),
         ("Заменить", "M4 8H23L18 3 M24 20H5L10 25 M4 13V8 M24 15V20"),
+        ("Стили", "M3 4H25V24H3ZM7 18L11 9L15 18M9 15H13M18 10H22M18 15H22"),
+        ("Заголовок", "M6 9V4H22V9M14 4V19M10 19H18M3 24H25"),
+        ("Заголовок 1", "M4 5V23M14 5V23M4 14H14M19 11L23 8V21M19 21H26"),
+        ("Заголовок 2", "M3 5V23M13 5V23M3 14H13M18 11C19 5 28 8 25 13L18 21H26"),
+        ("Навигация", "M3 4H25V24H3ZM14 4V24M6 9H11M8 13H11M6 18H11M17 9H22M17 13H22"),
         ("Шрифт", "M2 23L10 4L18 23M5 16H15M1 23H6M15 23H20M24 13V23M24 18A4 5 0 1 0 24 19"),
         ("Размер", "M3 22L10 5L17 22M6 16H14M23 4V24M20 7L23 4L26 7M20 21L23 24L26 21"),
         ("Полужирный", "M7 4H15C23 4 23 14 15 14H7M7 14H16C25 14 25 24 16 24H7ZM7 4V24M10 4V24"),
@@ -161,8 +225,9 @@ def lesson(number, item, key, data):
         "Откройте свой проект из урока 19. Скачайте лист проверки." if number == 20 else
         "Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.")
     start = data.get("start", start)
+    draft_download = 'download="Черновик.docx"' if key == "pdf" else "download"
     files = "" if number == 1 else (
-        f'<a class="download-project" href="assets/{key}.docx" download>↓ '
+        f'<a class="download-project" href="assets/{key}.docx" {draft_download}>↓ '
         f'{"Лист проверки" if number == 20 else "Черновик"} · DOCX</a>')
     if key in ("picture", "event", "wrap", "draft"):
         files += '<a class="download-project" href="assets/robot.png" download>↓ Робот · PNG</a>'
@@ -177,6 +242,10 @@ def lesson(number, item, key, data):
             raise FileNotFoundError(example)
         hints = (f'<p>{escape(data["comparison"])}</p>'
                  f'<a href="assets/{example}" download>Скачать образец · DOCX</a>')
+        if key == "pdf":
+            hints = (f'<p>{escape(data["comparison"])}</p><div class="word-files">'
+                     f'<a href="assets/{example}" download="Встреча-16.docx">↓ Встреча-16.docx</a>'
+                     '<a href="assets/pdf-example.pdf" download="Встреча-16.pdf">↓ Встреча-16.pdf</a></div>')
     options = [(True, data["correct"]), (False, data["wrong"])]
     if number in (2, 3, 5, 8, 10, 11, 14, 16, 17, 20):
         options.reverse()
