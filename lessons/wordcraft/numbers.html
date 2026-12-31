@@ -24,24 +24,51 @@
 <article class="model-lesson" id="lesson">
 <div class="lesson-intro"><span class="lesson-label">Урок 15 · WordCraft</span>
 <h2>Каждой странице свой номер</h2><div class="chips"><span>Продвинутый уровень</span><span>Колонтитулы</span><span>45 минут</span></div></div>
-<nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
+<section id="video" class="intro-film wc-film" aria-labelledby="film-title">
+<h3 id="film-title">Видеоурок · 3:37 · без звука</h3>
+<video controls playsinline preload="metadata" width="1920" height="1080" poster="assets/numbers/poster.jpg"
+ src="assets/numbers/numbers.mp4" aria-labelledby="film-title">
+<track kind="captions" label="Русский" srclang="ru" src="assets/numbers/numbers.vtt">
+</video>
+<div class="film-chapters" role="group" aria-label="Главы видео"><button type="button" data-start="0"><b>0:00</b>Две страницы</button><button type="button" data-start="43"><b>0:43</b>Номер страницы</button><button type="button" data-start="82"><b>1:22</b>Верхний колонтитул</button><button type="button" data-start="108"><b>1:48</b>Название команды</button><button type="button" data-start="153"><b>2:33</b>Проверка двух листов</button><button type="button" data-start="196"><b>3:16</b>Правка колонтитула</button></div>
+<p>Подсказки появляются рядом с курсором. Чтобы повторить действие, нажмите на название главы.</p>
+</section>
+<script type="module" src="/js/solidcraft/film.js?v=3"></script><nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
 <section id="start" class="model-card word-start">
-<div><span class="eyebrow">Задача</span><h3>Добавьте повторяющуюся шапку и автоматические номера</h3>
-<p>Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.</p><div class="word-files"><a class="download-project" href="assets/numbers.docx" download>↓ Черновик · DOCX</a></div></div>
+<div><span class="eyebrow">Задача</span><h3>Добавьте название команды сверху и автоматический номер снизу на каждой странице журнала</h3>
+<p>Скачайте черновик «Наблюдения за моделью» и откройте его в WordCraft. В нём две записи на одном листе. Разместите каждый день на отдельной странице.</p><div class="word-files"><a class="download-project" href="assets/numbers.docx" download>↓ Черновик · DOCX</a><a href="assets/numbers-example.pdf">Посмотреть пример · PDF</a></div></div>
 <div class="word-paper"><small>Исходный текст</small>Наблюдения за моделью
 День первый
 Проехали по прямой.
 День второй
 Проверили поворот.</div></section>
-<div id="steps"><section class="model-card step" id="step-1"><span class="step-number">1</span><div><h3>Вставка → Разрыв страницы</h3><p>Разделите дни через Ctrl+Enter перед вторым днём. Проверьте, что видны два листа.</p></div></section><section class="model-card step" id="step-2"><span class="step-number">2</span><div><h3>Вставка → Номер страницы</h3><p>В группе колонтитулов добавьте автоматический номер снизу. Закройте режим редактирования колонтитула двойным щелчком по основному тексту.</p></div></section><section class="model-card step" id="step-3"><span class="step-number">3</span><div><h3>Вставка → Верхний колонтитул</h3><p>Добавьте название команды. Вернитесь к тексту и просмотрите оба листа. Верхняя надпись повторяется, числа различаются.</p></div></section></div>
-<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если все номера одинаковые, удалите вручную введённое число и вставьте поле номера страницы через вкладку «Вставка».</p></details>
+<div id="steps"><section class="model-card wc-repeat">
+<h3>Повторите в WordCraft</h3>
+<nav aria-label="Инструменты урока"><a href="#step-1"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 5H26V23H2Z M6 9H8 M12 9H14 M18 9H20 M21 13V18H9 M12 15L9 18L12 21"/></svg>Ctrl + Enter</a><a href="#step-2"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 2H18L23 7V26H5ZM18 2V7H23M12 17L15 15V23M12 23H18"/></svg>Номер страницы</a><a href="#step-3"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3H24V25H4ZM4 10H24M8 6.5H20M8 15H20M8 19H17"/></svg>Верхний колонтитул</a><a href="#step-4"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 4L23 15L15 16L12 24Z M17 18L21 24"/></svg>Выделить</a><a href="#step-5"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 10V3H21V10 M7 20H3V10H25V20H21 M7 16H21V25H7Z M20 13H21"/></svg>Печать</a><a href="#step-6"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3H24V25H4ZM4 10H24M4 18H24M8 6.5H20M12 21.5H16"/></svg>Колонтитулы</a></nav>
+<ol><li id="step-1"><span class="step-number">1</span>
+<div><h4>Разделите записи по дням</h4><p>Щёлкните в заголовке «День второй». Нажмите Home, чтобы поставить курсор перед первой буквой, затем Ctrl + Enter. Второй день начнётся на новом листе. Если виден только один лист, прокрутите документ к границе страниц.</p>
+<a href="#video" data-film-chapter="1">▶ Повторить в видео · 0:00</a></div></li><li id="step-2"><span class="step-number">2</span>
+<div><h4>Вставьте автоматический номер снизу</h4><p>Откройте вкладку «Вставка». В группе «Колонтитулы» нажмите «Номер страницы» → «Внизу страницы». В нижнем поле первого листа появится 1. WordCraft будет сам вычислять номер для каждой страницы.</p>
+<a href="#video" data-film-chapter="2">▶ Повторить в видео · 0:43</a></div></li><li id="step-3"><span class="step-number">3</span>
+<div><h4>Откройте верхний колонтитул</h4><p>На вкладке «Вставка» выберите «Верхний колонтитул» → «Пустой». Основной текст побледнеет. Если видны два листа, посмотрите на промежуток между ними. Над ним расположен нижний колонтитул первого листа с номером, а под ним — верхний колонтитул второго листа.</p>
+<a href="#video" data-film-chapter="3">▶ Повторить в видео · 1:22</a></div></li><li id="step-4"><span class="step-number">4</span>
+<div><h4>Введите название команды один раз</h4><p>Щёлкните внутри надписи [Type here]. Нажмите Home, затем Shift + End, чтобы выделить всю строку со скобками. Замените её названием команды, например Команда «Вектор». Нажмите Esc. Название станет бледнее, а основной текст снова будет доступен для правки.</p>
+<a href="#video" data-film-chapter="4">▶ Повторить в видео · 1:48</a></div></li><li id="step-5"><span class="step-number">5</span>
+<div><h4>Сравните оба листа перед печатью</h4><p>Нажмите Ctrl + P. Найдите название команды вверху первой страницы и цифру 1 внизу по центру. Стрелкой вправо рядом со счётчиком листов откройте вторую страницу. Наверху осталось то же название, а внизу появилась цифра 2. Нажмите Esc, чтобы вернуться без печати.</p>
+<a href="#video" data-film-chapter="5">▶ Повторить в видео · 2:33</a></div></li><li id="step-6"><span class="step-number">6</span>
+<div><h4>Измените общую надпись</h4><p>Дважды щёлкните в верхнем поле листа рядом с названием команды. Щёлкните в строке, нажмите Home и Shift + End. Введите название своей команды и нажмите Esc. Проверьте, что оно изменилось на обеих страницах.</p>
+<a href="#video" data-film-chapter="6">▶ Повторить в видео · 3:16</a></div></li></ol>
+<details><summary>Почему название повторяется, а номер меняется?</summary>
+<p>У страниц этого журнала общие колонтитулы. Обычный текст повторяется на каждом листе. Команда «Номер страницы» вставляет специальное поле, которое показывает номер текущего листа.</p></details>
+</section></div>
+<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если на всех листах стоит 1, дважды щёлкните в нижнем поле, удалите набранную вручную цифру и вернитесь к тексту. Выберите «Вставка» → «Номер страницы» → «Внизу страницы».</p></details>
 <section class="practice-card" id="practice"><span class="eyebrow">Самостоятельная работа</span>
-<h3>Перед вторым днём добавьте страницу со схемой маршрута. Проверьте номер последнего листа.</h3><details><summary>Как проверить результат</summary>
-<p>Сохраните файл, закройте и откройте его снова. На трёх листах номера идут от 1 до 3. Если что-то изменилось, сравните копию с исходным текстом.</p></details></section>
+<h3>Добавьте запись за третий день. В основном тексте нажмите Ctrl + End, затем Ctrl + Enter. Напишите «День третий» и на следующей строке опишите испытание. Откройте просмотр печати и проверьте, что название команды повторяется на всех трёх страницах, а последний лист получил номер 3.</h3><details><summary>Показать подсказки и образец</summary>
+<p>В образце до самостоятельной работы два листа. Сверьте положение названия и номера с PDF. Чтобы посмотреть, как устроены колонтитулы, откройте DOCX и дважды щёлкните в верхнем или нижнем поле.</p><a href="assets/numbers/example.docx" download>Скачать образец · DOCX</a></details></section>
 <section class="model-card workshop-question"><h3>Почему нельзя просто напечатать 1 в колонтитуле?</h3>
 <div class="workshop-answers"><button type="button" data-correct="true" data-feedback="Верно. Автоматическое поле вычисляет номер для каждой страницы.">Единица повторится на всех страницах раздела</button><button type="button" data-correct="false" data-feedback="Попробуйте ещё раз. Автоматическое поле вычисляет номер для каждой страницы.">Файл перестанет открываться</button></div><p role="status" hidden></p></section>
 <section id="review" class="model-card workshop-review" data-message="Проверка завершена. Для зачёта покажите файл преподавателю.">
-<h3>Самопроверка</h3><label><input type="checkbox"><span>На трёх листах номера идут от 1 до 3</span></label>
+<h3>Самопроверка</h3><label><input type="checkbox"><span>На всех трёх листах сверху видно одно название команды, снизу по порядку стоят 1, 2 и 3.</span></label>
 <label><input type="checkbox"><span>Самостоятельное задание выполнено</span></label>
 <label><input type="checkbox"><span>Я могу найти и открыть сохранённую работу</span></label>
 <p role="status">Галочки для самопроверки. За весь раздел после зачёта преподавателем ученик получает 1 токен.</p></section>

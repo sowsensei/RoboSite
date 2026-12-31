@@ -24,10 +24,19 @@
 <article class="model-lesson" id="lesson">
 <div class="lesson-intro"><span class="lesson-label">Урок 14 · WordCraft</span>
 <h2>Живое оглавление</h2><div class="chips"><span>Продвинутый уровень</span><span>Вставка и обновление</span><span>45 минут</span></div></div>
-<nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
+<section id="video" class="intro-film wc-film" aria-labelledby="film-title">
+<h3 id="film-title">Видеоурок · 3:40 · без звука</h3>
+<video controls playsinline preload="metadata" width="1920" height="1080" poster="assets/toc/poster.jpg"
+ src="assets/toc/toc.mp4" aria-labelledby="film-title">
+<track kind="captions" label="Русский" srclang="ru" src="assets/toc/toc.vtt">
+</video>
+<div class="film-chapters" role="group" aria-label="Главы видео"><button type="button" data-start="0"><b>0:00</b>Стили разделов</button><button type="button" data-start="36"><b>0:36</b>Место для оглавления</button><button type="button" data-start="60"><b>1:00</b>Автоматическое оглавление</button><button type="button" data-start="97"><b>1:37</b>Правка заголовка</button><button type="button" data-start="129"><b>2:09</b>Обновление названия</button><button type="button" data-start="149"><b>2:29</b>Обновление номера страницы</button></div>
+<p>Подсказки появляются рядом с курсором. Чтобы повторить действие, нажмите на название главы.</p>
+</section>
+<script type="module" src="/js/solidcraft/film.js?v=3"></script><nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
 <section id="start" class="model-card word-start">
-<div><span class="eyebrow">Задача</span><h3>Соберите оглавление из заголовков доклада</h3>
-<p>Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.</p><div class="word-files"><a class="download-project" href="assets/toc.docx" download>↓ Черновик · DOCX</a></div></div>
+<div><span class="eyebrow">Задача</span><h3>Соберите оглавление доклада и обновите его после переименования и переноса раздела</h3>
+<p>Для точного повторения скачайте черновик «Робот-доставщик». В нём уже расставлены стили из урока 13. Можно открыть и свой доклад. Если вы добавили «Питание», в списке будет ещё одна строка.</p><div class="word-files"><a class="download-project" href="assets/toc.docx" download>↓ Черновик · DOCX</a><a href="assets/toc-example.pdf">Посмотреть пример · PDF</a></div></div>
 <div class="word-paper"><small>Исходный текст</small>Робот-доставщик
 Конструкция
 Основание
@@ -36,15 +45,33 @@
 Датчик измеряет расстояние.
 Испытания
 Модель прошла маршрут.</div></section>
-<div id="steps"><section class="model-card step" id="step-1"><span class="step-number">1</span><div><h3>Главная → Стили</h3><p>Возьмите результат урока 13 или подготовленный черновик. Проверьте стили разделов. Перед «Конструкция» создайте пустой абзац со стилем «Обычный».</p></div></section><section class="model-card step" id="step-2"><span class="step-number">2</span><div><h3>Ссылки → Оглавление</h3><p>В пустом абзаце вставьте автоматическое оглавление. Сверьте его с текстом. Если строки нет, проверьте стиль исходного заголовка.</p></div></section><section class="model-card step" id="step-3"><span class="step-number">3</span><div><h3>Ссылки → Обновить таблицу</h3><p>Переименуйте «Испытания» в «Полевые испытания» в самом тексте. Выберите оглавление и обновите его целиком.</p></div></section></div>
-<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если в оглавлении нет раздела, выберите для него «Заголовок 1» и обновите всё оглавление, включая названия.</p></details>
+<div id="steps"><section class="model-card wc-repeat">
+<h3>Повторите в WordCraft</h3>
+<nav aria-label="Инструменты урока"><a href="#step-1"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 4H25V24H3ZM7 18L11 9L15 18M9 15H13M18 10H22M18 15H22"/></svg>Стили</a><a href="#step-2"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24 6V16H5 M12 9L5 16L12 23"/></svg>Enter</a><a href="#step-3"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 5H15M8 11H17M8 17H17M3 23H15M19 5H20M19 23H20M24 5H25M24 11H25M24 17H25M24 23H25"/></svg>Оглавление</a><a href="#step-4"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 4L23 15L15 16L12 24Z M17 18L21 24"/></svg>Выделить</a><a href="#step-5"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24 11A10 10 0 0 0 5 9M5 3V9H11M4 17A10 10 0 0 0 23 19M23 25V19H17"/></svg>Обновить таблицу</a><a href="#step-6"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 5H26V23H2Z M6 9H8 M12 9H14 M18 9H20 M21 13V18H9 M12 15L9 18L12 21"/></svg>Ctrl + Enter</a></nav>
+<ol><li id="step-1"><span class="step-number">1</span>
+<div><h4>Проверьте уровни заголовков</h4><p>Щёлкните в слове «Конструкция». На вкладке «Главная» в группе «Стили» должен быть выделен «Заголовок 1». Щёлкните в слове «Основание» и проверьте, что выбран «Заголовок 2». По этим стилям WordCraft отличает разделы и подразделы от основного текста.</p>
+<a href="#video" data-film-chapter="1">▶ Повторить в видео · 0:00</a></div></li><li id="step-2"><span class="step-number">2</span>
+<div><h4>Освободите место под названием</h4><p>Щёлкните в строке «Робот-доставщик», нажмите End, затем Enter. Оставьте курсор в новом пустом абзаце между названием и разделом «Конструкция». Если абзац унаследовал стиль заголовка, выберите «Обычный».</p>
+<a href="#video" data-film-chapter="2">▶ Повторить в видео · 0:36</a></div></li><li id="step-3"><span class="step-number">3</span>
+<div><h4>Вставьте оглавление двух уровней</h4><p>На вкладке «Ссылки» нажмите «Оглавление» и выберите «Автоматическое оглавление 2 (2 уровня)». Над списком может появиться Table of Contents — это английское название оглавления. В черновике получится четыре строки. «Основание» и «Датчики» стоят с отступом, номера страниц выровнены справа.</p>
+<a href="#video" data-film-chapter="3">▶ Повторить в видео · 1:00</a></div></li><li id="step-4"><span class="step-number">4</span>
+<div><h4>Переименуйте раздел в докладе</h4><p>Под оглавлением найдите синий заголовок «Испытания». Щёлкните внутри слова, нажмите Home, затем Shift + End. Введите «Полевые испытания». Сравните заголовок с последней строкой оглавления. В ней пока осталось прежнее название.</p>
+<a href="#video" data-film-chapter="4">▶ Повторить в видео · 1:37</a></div></li><li id="step-5"><span class="step-number">5</span>
+<div><h4>Обновите названия</h4><p>Щёлкните по строке «Испытания» в оглавлении. На вкладке «Ссылки» нажмите «Обновить таблицу» рядом с кнопкой «Оглавление». Теперь в списке должно появиться «Полевые испытания». Номер страницы пока остаётся прежним.</p>
+<a href="#video" data-film-chapter="5">▶ Повторить в видео · 2:09</a></div></li><li id="step-6"><span class="step-number">6</span>
+<div><h4>Проверьте номер после переноса</h4><p>Щёлкните в заголовке «Полевые испытания» в тексте доклада. Нажмите Home, затем Ctrl + Enter. Раздел начнётся на новом листе. Вернитесь в начало документа с помощью Ctrl + Home, щёлкните в оглавлении и снова нажмите «Ссылки» → «Обновить таблицу». В последней строке черновика цифра 1 сменится на 2.</p>
+<a href="#video" data-film-chapter="6">▶ Повторить в видео · 2:29</a></div></li></ol>
+<details><summary>Зачем обновлять оглавление дважды?</summary>
+<p>Первый раз мы изменили название, второй — расположение раздела. Если правок много, можно закончить их все и обновить оглавление один раз перед экспортом в PDF. Если редактор предложит выбор, после изменения заголовков обновите оглавление целиком.</p></details>
+</section></div>
+<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если раздел пропал, проверьте его стиль в тексте. В оглавление двух уровней входят «Заголовок 1» и «Заголовок 2». Исправьте стиль, щёлкните внутри оглавления и обновите таблицу.</p></details>
 <section class="practice-card" id="practice"><span class="eyebrow">Самостоятельная работа</span>
-<h3>Добавьте новый раздел «Выводы» и добейтесь его появления в оглавлении.</h3><details><summary>Как проверить результат</summary>
-<p>Сохраните файл, закройте и откройте его снова. Новый и переименованный разделы есть в оглавлении. Если что-то изменилось, сравните копию с исходным текстом.</p></details></section>
+<h3>В конце доклада добавьте отдельный абзац «Выводы» и примените «Заголовок 1». Под ним напишите одно предложение о результате испытаний в стиле «Обычный». Обновите оглавление. Убедитесь, что «Выводы» стоят на одном уровне с «Конструкцией», а предложение в список не попало.</h3><details><summary>Показать подсказки и образец</summary>
+<p>В образце до самостоятельной работы три строки ведут на первую страницу, а «Полевые испытания» — на вторую. Для тренировки обновления откройте DOCX. В PDF можно сверить номера с расположением разделов.</p><a href="assets/toc/example.docx" download>Скачать образец · DOCX</a></details></section>
 <section class="model-card workshop-question"><h3>Где переименовать раздел?</h3>
 <div class="workshop-answers"><button type="button" data-correct="false" data-feedback="Попробуйте ещё раз. При обновлении оглавление заново берёт названия из документа.">Внутри готового оглавления</button><button type="button" data-correct="true" data-feedback="Верно. При обновлении оглавление заново берёт названия из документа.">В заголовке основного текста</button></div><p role="status" hidden></p></section>
 <section id="review" class="model-card workshop-review" data-message="Проверка завершена. Для зачёта покажите файл преподавателю.">
-<h3>Самопроверка</h3><label><input type="checkbox"><span>Новый и переименованный разделы есть в оглавлении</span></label>
+<h3>Самопроверка</h3><label><input type="checkbox"><span>В оглавлении есть «Полевые испытания» и «Выводы». Номера совпадают со страницами разделов.</span></label>
 <label><input type="checkbox"><span>Самостоятельное задание выполнено</span></label>
 <label><input type="checkbox"><span>Я могу найти и открыть сохранённую работу</span></label>
 <p role="status">Галочки для самопроверки. За весь раздел после зачёта преподавателем ученик получает 1 токен.</p></section>

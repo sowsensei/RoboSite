@@ -84,7 +84,12 @@ def material(key, draft, refresh):
         else:
             for line in draft.split("\n"):
                 p = doc.add_paragraph(line)
-                if key == "toc":
+                if key == "numbers":
+                    if line == "Наблюдения за моделью":
+                        p.style = "Title"
+                    elif line.startswith("День "):
+                        p.style = "Heading 1"
+                elif key == "toc":
                     if line in ("Конструкция", "Испытания"):
                         p.style = "Heading 1"
                     elif line in ("Основание", "Датчики"):
@@ -179,6 +184,11 @@ def video_steps(data):
         ("Заголовок", "M6 9V4H22V9M14 4V19M10 19H18M3 24H25"),
         ("Заголовок 1", "M4 5V23M14 5V23M4 14H14M19 11L23 8V21M19 21H26"),
         ("Заголовок 2", "M3 5V23M13 5V23M3 14H13M18 11C19 5 28 8 25 13L18 21H26"),
+        ("Номер страницы", "M5 2H18L23 7V26H5ZM18 2V7H23M12 17L15 15V23M12 23H18"),
+        ("Верхний колонтитул", "M4 3H24V25H4ZM4 10H24M8 6.5H20M8 15H20M8 19H17"),
+        ("Колонтитулы", "M4 3H24V25H4ZM4 10H24M4 18H24M8 6.5H20M12 21.5H16"),
+        ("Оглавление", "M3 5H15M8 11H17M8 17H17M3 23H15M19 5H20M19 23H20M24 5H25M24 11H25M24 17H25M24 23H25"),
+        ("Обновить таблицу", "M24 11A10 10 0 0 0 5 9M5 3V9H11M4 17A10 10 0 0 0 23 19M23 25V19H17"),
         ("Навигация", "M3 4H25V24H3ZM14 4V24M6 9H11M8 13H11M6 18H11M17 9H22M17 13H22"),
         ("Шрифт", "M2 23L10 4L18 23M5 16H15M1 23H6M15 23H20M24 13V23M24 18A4 5 0 1 0 24 19"),
         ("Размер", "M3 22L10 5L17 22M6 16H14M23 4V24M20 7L23 4L26 7M20 21L23 24L26 21"),
