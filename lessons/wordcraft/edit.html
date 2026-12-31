@@ -24,22 +24,49 @@
 <article class="model-lesson" id="lesson">
 <div class="lesson-intro"><span class="lesson-label">Урок 02 · WordCraft</span>
 <h2>Приглашение без ошибок</h2><div class="chips"><span>Основы</span><span>Выделение и буфер обмена</span><span>45 минут</span></div></div>
-<nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
+<section id="video" class="intro-film wc-film" aria-labelledby="film-title">
+<h3 id="film-title">Видеоурок · 2:44 · без звука</h3>
+<video controls playsinline preload="metadata" width="1920" height="1080" poster="assets/edit/poster.jpg"
+ src="assets/edit/edit.mp4" aria-labelledby="film-title">
+<track kind="captions" label="Русский" srclang="ru" src="assets/edit/edit.vtt">
+</video>
+<div class="film-chapters" role="group" aria-label="Главы видео"><button type="button" data-start="0"><b>0:00</b>Выделение</button><button type="button" data-start="29"><b>0:29</b>Копирование</button><button type="button" data-start="48"><b>0:48</b>Вставка</button><button type="button" data-start="72"><b>1:12</b>Отмена</button><button type="button" data-start="84"><b>1:24</b>Перемещение</button><button type="button" data-start="133"><b>2:13</b>Замена цифр</button></div>
+<p>Подсказки появляются рядом с курсором. Чтобы повторить действие, нажмите на название главы.</p>
+</section>
+<script type="module" src="/js/solidcraft/film.js?v=3"></script><nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
 <section id="start" class="model-card word-start">
-<div><span class="eyebrow">Задача</span><h3>Перенесите адрес в конец приглашения и исправьте время</h3>
-<p>Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.</p><div class="word-files"><a class="download-project" href="assets/edit.docx" download>↓ Черновик · DOCX</a><a href="assets/edit-example.pdf">Посмотреть пример · PDF</a></div></div>
+<div><span class="eyebrow">Задача</span><h3>Сначала сделайте копию адреса, затем перенесите его в конец приглашения</h3>
+<p>Скачайте черновик и откройте его в WordCraft. Проверьте, что «Кабинет 12» стоит в первой строке.</p><div class="word-files"><a class="download-project" href="assets/edit.docx" download>↓ Черновик · DOCX</a><a href="assets/edit-example.pdf">Посмотреть пример · PDF</a></div></div>
 <div class="word-paper"><small>Исходный текст</small>Кабинет 12
 Приглашаем на показ роботов в пятницу.
 Начало в 14:00.</div></section>
-<div id="steps"><section class="model-card step" id="step-1"><span class="step-number">1</span><div><h3>Файл → Сохранить как</h3><p>Откройте черновик и создайте копию «Показ». Сначала убедитесь, что имя окна изменилось.</p></div></section><section class="model-card step" id="step-2"><span class="step-number">2</span><div><h3>Главная → Буфер обмена</h3><p>Протяните мышью по словам «Кабинет 12». Нажмите Ctrl+X. Щёлкните после времени, нажмите Enter и Ctrl+V. Удалите пустую строку в начале.</p></div></section><section class="model-card step" id="step-3"><span class="step-number">3</span><div><h3>Отмена</h3><p>Выделите только 14 и введите 16. Нажмите Ctrl+Z и проверьте, что вернулось 14. Снова введите 16 и сохраните.</p></div></section></div>
-<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если пропала лишняя строка, нажмите Ctrl+Z и повторите выделение без соседнего абзаца.</p></details>
+<div id="steps"><section class="model-card wc-repeat">
+<h3>Повторите в WordCraft</h3>
+<nav aria-label="Инструменты урока"><a href="#step-1"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 4L23 15L15 16L12 24Z M17 18L21 24"/></svg>Выделить</a><a href="#step-2"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 10H24V25H10Z M6 18H4V3H18V6"/></svg>Копировать</a><a href="#step-3"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 6H5V25H23V6H19 M10 3H18V9H10Z M10 14H18 M10 19H16"/></svg>Вставить</a><a href="#step-4"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M11 4L4 11L11 18 M4 11H17A7 7 0 0 1 17 25H13"/></svg>Отменить</a><a href="#step-5"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 20A4 4 0 1 1 2 20A4 4 0 1 1 10 20 M26 20A4 4 0 1 1 18 20A4 4 0 1 1 26 20 M9 17L23 3 M19 17L5 3"/></svg>Вырезать</a><a href="#step-6"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8H23L18 3 M24 20H5L10 25 M4 13V8 M24 15V20"/></svg>Заменить</a></nav>
+<ol><li id="step-1"><span class="step-number">1</span>
+<div><h4>Выделите адрес</h4><p>Поставьте указатель перед буквой «К». Зажмите левую кнопку мыши, протяните за цифру 2 и отпустите. Синим должна быть отмечена только фраза «Кабинет 12».</p>
+<a href="#video" data-film-chapter="1">▶ Повторить в видео · 0:00</a></div></li><li id="step-2"><span class="step-number">2</span>
+<div><h4>Скопируйте выделенное</h4><p>На вкладке «Главная» в группе «Буфер обмена» нажмите «Копировать» или используйте Ctrl+C. Строка останется на листе. Её копия теперь хранится в буфере обмена.</p>
+<a href="#video" data-film-chapter="2">▶ Повторить в видео · 0:29</a></div></li><li id="step-3"><span class="step-number">3</span>
+<div><h4>Вставьте копию</h4><p>Щёлкните после точки в строке «Начало в 14:00.». Нажмите Enter один раз, затем Ctrl+V. Теперь адрес есть и вверху, и внизу.</p>
+<a href="#video" data-film-chapter="3">▶ Повторить в видео · 0:48</a></div></li><li id="step-4"><span class="step-number">4</span>
+<div><h4>Отмените последнюю вставку</h4><p>Нажмите Ctrl+Z один раз. Нижняя копия исчезнет. Пустую строку внизу оставьте — туда мы перенесём адрес.</p>
+<a href="#video" data-film-chapter="4">▶ Повторить в видео · 1:12</a></div></li><li id="step-5"><span class="step-number">5</span>
+<div><h4>Перенесите адрес</h4><p>Снова выделите «Кабинет 12» вверху. На вкладке «Главная» нажмите «Вырезать» или Ctrl+X. Адрес исчезнет с листа. Нажмите Delete один раз, чтобы убрать пустую первую строку. Щёлкните в пустой строке под временем и нажмите Ctrl+V.</p>
+<a href="#video" data-film-chapter="5">▶ Повторить в видео · 1:24</a></div></li><li id="step-6"><span class="step-number">6</span>
+<div><h4>Исправьте время</h4><p>Выделите только цифры 14, остановившись перед двоеточием. Напечатайте 16. Проверьте, что получилось 16:00 и адрес встречается один раз, в самом низу.</p>
+<a href="#video" data-film-chapter="6">▶ Повторить в видео · 2:13</a></div></li></ol>
+<details><summary>Зачем нужен буфер обмена?</summary>
+<p>Это временное место для текста. Ctrl+C оставляет оригинал на листе, Ctrl+X убирает его. В обоих случаях Ctrl+V вставляет фрагмент туда, где мигает курсор. Следующее копирование заменит содержимое буфера.</p></details>
+</section></div>
+<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если вставка заменила часть текста, нажмите Ctrl+Z. Щёлкните один раз в месте вставки и проверьте, что выделение исчезло. Если после вырезания пропала нужная строка, отмените действие и выделите адрес заново.</p></details>
 <section class="practice-card" id="practice"><span class="eyebrow">Самостоятельная работа</span>
-<h3>Скопируйте приглашение ниже через Ctrl+C и Ctrl+V. Во втором варианте поменяйте только день.</h3><details><summary>Как проверить результат</summary>
-<p>Сохраните файл, закройте и откройте его снова. Адрес в конце, исходный файл сохранился. Если что-то изменилось, сравните копию с исходным текстом.</p></details></section>
+<h3>Сделайте второе приглашение под первым. В копии замените пятницу на субботу и кабинет 12 на кабинет 15. Первое приглашение оставьте без изменений.</h3><details><summary>Показать подсказки и образец</summary>
+<p>Выделите все три строки первого приглашения и нажмите Ctrl+C. Щёлкните после цифры 2 в адресе, дважды нажмите Enter и вставьте копию через Ctrl+V. Сравните первое приглашение с образцом, затем проверьте день и кабинет во втором.</p><a href="assets/edit/example.docx" download>Скачать образец · DOCX</a></details></section>
 <section class="model-card workshop-question"><h3>Как переместить текст без дубликата?</h3>
 <div class="workshop-answers"><button type="button" data-correct="false" data-feedback="Попробуйте ещё раз. Вырезание убирает выделенный фрагмент с прежнего места.">Скопировать и вставить</button><button type="button" data-correct="true" data-feedback="Верно. Вырезание убирает выделенный фрагмент с прежнего места.">Вырезать и вставить</button></div><p role="status" hidden></p></section>
 <section id="review" class="model-card workshop-review" data-message="Проверка завершена. Для зачёта покажите файл преподавателю.">
-<h3>Самопроверка</h3><label><input type="checkbox"><span>Адрес в конце, исходный файл сохранился</span></label>
+<h3>Самопроверка</h3><label><input type="checkbox"><span>В первом приглашении указано 16:00, а «Кабинет 12» встречается один раз внизу</span></label>
 <label><input type="checkbox"><span>Самостоятельное задание выполнено</span></label>
 <label><input type="checkbox"><span>Я могу найти и открыть сохранённую работу</span></label>
 <p role="status">Галочки для самопроверки. За весь раздел после зачёта преподавателем ученик получает 1 токен.</p></section>

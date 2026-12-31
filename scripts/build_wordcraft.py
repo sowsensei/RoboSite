@@ -82,18 +82,24 @@ def video_block(video):
 <script type="module" src="/js/solidcraft/film.js?v=3"></script>"""
 
 
-def first_steps(data):
-    tools = [
+def video_steps(data):
+    paths = dict([
         ("Лист", "M6 3H16L22 9V25H6Z M16 3V10H22 M10 15H18 M10 19H16"),
         ("Курсор", "M9 4H19 M14 4V24 M9 24H19"),
         ("Enter", "M24 6V16H5 M12 9L5 16L12 23"),
         ("Сохранить", "M4 4H20L24 8V24H4Z M9 4V11H19V4 M9 24V16H19V24"),
         ("Открыть", "M3 22V5H12L15 9H24V12 M3 22L7 12H26L22 22Z"),
         ("Выделить", "M6 4L23 15L15 16L12 24Z M17 18L21 24"),
-    ]
+        ("Копировать", "M10 10H24V25H10Z M6 18H4V3H18V6"),
+        ("Вставить", "M9 6H5V25H23V6H19 M10 3H18V9H10Z M10 14H18 M10 19H16"),
+        ("Отменить", "M11 4L4 11L11 18 M4 11H17A7 7 0 0 1 17 25H13"),
+        ("Вырезать", "M10 20A4 4 0 1 1 2 20A4 4 0 1 1 10 20 M26 20A4 4 0 1 1 18 20A4 4 0 1 1 26 20 M9 17L23 3 M19 17L5 3"),
+        ("Заменить", "M4 8H23L18 3 M24 20H5L10 25 M4 13V8 M24 15V20"),
+    ])
+    tools = [(name, paths[name]) for name in data["video"]["tools"]]
     chapters = data["video"]["chapters"]
     if len(tools) != len(data["steps"]) or len(tools) != len(chapters):
-        raise ValueError("Check first lesson tools and chapters")
+        raise ValueError("Check video lesson tools and chapters")
     icons, rows = [], []
     for i, ((label, path), (title, body), (time, _)) in enumerate(zip(tools, data["steps"], chapters), 1):
         icons.append(f'<a href="#step-{i}"><svg viewBox="0 0 28 28" aria-hidden="true">'
@@ -105,8 +111,8 @@ def first_steps(data):
 <h3>Повторите в WordCraft</h3>
 <nav aria-label="Инструменты урока">{"".join(icons)}</nav>
 <ol>{"".join(rows)}</ol>
-<details><summary>Как набрать двоеточие и исправить ошибку?</summary>
-<p>На стандартной русской раскладке удерживайте Shift и нажмите 6. Если печатаются английские буквы, нажмите ENG на панели задач Windows и выберите русский язык. Чтобы отменить последнее действие, нажмите Ctrl+Z.</p></details>
+<details><summary>{escape(data["tip"][0])}</summary>
+<p>{escape(data["tip"][1])}</p></details>
 </section>"""
 
 
@@ -117,21 +123,23 @@ def lesson(number, item, key, data):
     start = "В первой строке укажите место, во второй — день и время. В конце урока измените время встречи." if number == 1 else (
         "Откройте свой проект из урока 19. Скачайте лист проверки." if number == 20 else
         "Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.")
+    start = data.get("start", start)
     files = "" if number == 1 else (
         f'<a class="download-project" href="assets/{key}.docx" download>↓ '
         f'{"Лист проверки" if number == 20 else "Черновик"} · DOCX</a>')
     if key in ("picture", "event", "wrap", "draft"):
         files += '<a class="download-project" href="assets/robot.png" download>↓ Робот · PNG</a>'
-    steps = first_steps(data) if number == 1 else "".join(f'<section class="model-card step" id="step-{i}"><span class="step-number">{i}</span>'
+    steps = video_steps(data) if data.get("video") else "".join(f'<section class="model-card step" id="step-{i}"><span class="step-number">{i}</span>'
                     f'<div><h3>{escape(label)}</h3><p>{escape(body)}</p></div></section>'
                     for i, (label, body) in enumerate(data["steps"], 1))
     video = video_block(data["video"]) if data.get("video") else ""
     hints = ""
-    if number == 1:
-        if not (ASSETS / "note/example.docx").is_file():
-            raise FileNotFoundError("note/example.docx")
-        hints = ('<p>Откройте обе записки. В учебной должно быть 12:30, а в вашей — новое время встречи.</p>'
-                 '<a href="assets/note/example.docx" download>Скачать образец · DOCX</a>')
+    if video:
+        example = f'{key}/example.docx'
+        if not (ASSETS / example).is_file():
+            raise FileNotFoundError(example)
+        hints = (f'<p>{escape(data["comparison"])}</p>'
+                 f'<a href="assets/{example}" download>Скачать образец · DOCX</a>')
     options = [(True, data["correct"]), (False, data["wrong"])]
     if number in (2, 3, 5, 8, 10, 11, 14, 16, 17, 20):
         options.reverse()
