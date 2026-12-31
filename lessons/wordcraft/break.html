@@ -24,23 +24,50 @@
 <article class="model-lesson" id="lesson">
 <div class="lesson-intro"><span class="lesson-label">Урок 10 · WordCraft</span>
 <h2>Двухстраничная инструкция</h2><div class="chips"><span>Основы</span><span>Разрыв страницы</span><span>45 минут</span></div></div>
-<nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
+<section id="video" class="intro-film wc-film" aria-labelledby="film-title">
+<h3 id="film-title">Видеоурок · 3:33 · без звука</h3>
+<video controls playsinline preload="metadata" width="1920" height="1080" poster="assets/break/poster.jpg"
+ src="assets/break/break.mp4" aria-labelledby="film-title">
+<track kind="captions" label="Русский" srclang="ru" src="assets/break/break.vtt">
+</video>
+<div class="film-chapters" role="group" aria-label="Главы видео"><button type="button" data-start="0"><b>0:00</b>Что делает Enter</button><button type="button" data-start="33"><b>0:33</b>Пустой абзац и знак ¶</button><button type="button" data-start="60"><b>1:00</b>Разрыв через «Вставку»</button><button type="button" data-start="93"><b>1:33</b>Разрыв с клавиатуры</button><button type="button" data-start="115"><b>1:55</b>Правка первой страницы</button><button type="button" data-start="171"><b>2:51</b>Проверка двух страниц</button></div>
+<p>Подсказки появляются рядом с курсором. Чтобы повторить действие, нажмите на название главы.</p>
+</section>
+<script type="module" src="/js/solidcraft/film.js?v=3"></script><nav class="workshop-jumps" aria-label="В этом уроке"><a href="#start">Материалы</a><a href="#steps">Шаги</a><a href="#practice">Практика</a><a href="#review">Проверка</a><a href="#tools">Вкладки</a></nav>
 <section id="start" class="model-card word-start">
-<div><span class="eyebrow">Задача</span><h3>Начните сборку с новой страницы</h3>
-<p>Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.</p><div class="word-files"><a class="download-project" href="assets/break.docx" download>↓ Черновик · DOCX</a><a href="assets/break-example.pdf">Посмотреть пример · PDF</a></div></div>
+<div><span class="eyebrow">Задача</span><h3>Разделите инструкцию на две страницы. Дополните «Подготовку» так, чтобы «Сборка» осталась в начале второй страницы.</h3>
+<p>Скачайте черновик и откройте его в WordCraft. Сейчас «Подготовка» и «Сборка» находятся на одной странице. Сначала попробуйте обычный Enter, чтобы увидеть разницу.</p><div class="word-files"><a class="download-project" href="assets/break.docx" download>↓ Черновик · DOCX</a><a href="assets/break-example.pdf">Посмотреть пример · PDF</a></div></div>
 <div class="word-paper"><small>Исходный текст</small>Подготовка
 Проверьте комплект деталей и освободите стол.
 Сборка
 Соедините основание и две боковые стенки.</div></section>
-<div id="steps"><section class="model-card step" id="step-1"><span class="step-number">1</span><div><h3>Вставка → Разрыв страницы</h3><p>Щёлкните прямо перед словом «Сборка». Нажмите Ctrl+Enter. Второй раздел начнётся на следующей странице.</p></div></section><section class="model-card step" id="step-2"><span class="step-number">2</span><div><h3>Главная → Абзац → ¶</h3><p>Включите скрытые знаки и найдите границу страниц. Удалите случайные пустые абзацы, сохранив разрыв.</p></div></section><section class="model-card step" id="step-3"><span class="step-number">3</span><div><h3>Файл → Печать</h3><p>Добавьте в первый раздел строку «Приготовьте инструкцию». Откройте просмотр печати и найдите начало сборки.</p></div></section></div>
-<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если появился пустой лист, включите ¶ и проверьте, нет ли рядом двух разрывов страницы.</p></details>
+<div id="steps"><section class="model-card wc-repeat">
+<h3>Повторите в WordCraft</h3>
+<nav aria-label="Инструменты урока"><a href="#step-1"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24 6V16H5 M12 9L5 16L12 23"/></svg>Enter</a><a href="#step-2"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M24 4H11A6 6 0 0 0 11 16H14M14 4V24M20 4V24"/></svg>Абзац</a><a href="#step-3"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 10V3H23V10 M5 18V25H23V18 M2 14H5 M9 14H12 M16 14H19 M23 14H26"/></svg>Разрыв страницы</a><a href="#step-4"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 5H26V23H2Z M6 9H8 M12 9H14 M18 9H20 M21 13V18H9 M12 15L9 18L12 21"/></svg>Ctrl + Enter</a><a href="#step-5"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 4H24 M14 24V9 M7 16L14 9L21 16"/></svg>Ctrl + Home</a><a href="#step-6"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 10V3H21V10 M7 20H3V10H25V20H21 M7 16H21V25H7Z M20 13H21"/></svg>Печать</a></nav>
+<ol><li id="step-1"><span class="step-number">1</span>
+<div><h4>Проверьте, что делает Enter</h4><p>Щёлкните в начале третьей строки, прямо перед буквой «С» в слове «Сборка». Нажмите Enter один раз. Заголовок сдвинется вниз на одну строку и останется на той же странице. Оставьте курсор перед буквой «С».</p>
+<a href="#video" data-film-chapter="1">▶ Повторить в видео · 0:00</a></div></li><li id="step-2"><span class="step-number">2</span>
+<div><h4>Найдите и уберите пустой абзац</h4><p>На вкладке «Главная» в группе «Абзац» включите кнопку ¶. Знак ¶ в конце текста отмечает конец абзаца. Между частями инструкции он стоит один на пустой строке. Когда курсор перед буквой «С», нажмите Backspace один раз. Пустая строка исчезнет. Оставьте знаки включёнными.</p>
+<a href="#video" data-film-chapter="2">▶ Повторить в видео · 0:33</a></div></li><li id="step-3"><span class="step-number">3</span>
+<div><h4>Начните «Сборку» с новой страницы</h4><p>Убедитесь, что курсор стоит перед словом «Сборка». Откройте вкладку «Вставка». Слева в группе «Страницы» нажмите «Разрыв страницы». Заголовок и текст под ним перейдут на вторую страницу. Внизу слева появится «Страница 2 из 2».</p>
+<a href="#video" data-film-chapter="3">▶ Повторить в видео · 1:00</a></div></li><li id="step-4"><span class="step-number">4</span>
+<div><h4>Повторите с клавиатуры</h4><p>Чтобы попробовать второй способ, сначала отмените вставку разрыва сочетанием Ctrl + Z. Проверьте, что «Сборка» вернулась на первую страницу и курсор стоит перед буквой «С». Удерживая Ctrl, нажмите Enter один раз. Оба способа дают один результат. В дальнейшем выбирайте любой из них.</p>
+<a href="#video" data-film-chapter="4">▶ Повторить в видео · 1:33</a></div></li><li id="step-5"><span class="step-number">5</span>
+<div><h4>Дополните первую страницу</h4><p>Нажмите Ctrl + Home, чтобы вернуться в начало документа. Под текстом «Подготовки» найдите стрелку с пунктирной линией. Это разрыв страницы. Щёлкните сразу после точки в конце слова «стол». Нажмите Enter и напечатайте «Приготовьте инструкцию.» без кавычек. Разрыв переместится ниже. На вкладке «Главная» снова нажмите ¶, чтобы скрыть знаки.</p>
+<a href="#video" data-film-chapter="5">▶ Повторить в видео · 1:55</a></div></li><li id="step-6"><span class="step-number">6</span>
+<div><h4>Проверьте обе страницы</h4><p>Нажмите Ctrl + P. На первой странице найдите добавленное предложение. Под листом справа от номера страницы нажмите стрелку вправо. Вторая страница должна начинаться со слова «Сборка». Нажмите Esc, чтобы вернуться к документу без печати.</p>
+<a href="#video" data-film-chapter="6">▶ Повторить в видео · 2:51</a></div></li></ol>
+<details><summary>Почему не стоит нажимать Enter много раз?</summary>
+<p>Каждый Enter создаёт абзац. Когда вы дописываете текст выше, пустые абзацы тоже сдвигаются. Разрыв указывает, где начать следующую страницу. Так заголовок остаётся вверху, даже если длина предыдущей части меняется.</p></details>
+</section></div>
+<details class="model-card"><summary>Если что-то пошло не так</summary><p>Если между частями инструкции появился пустой лист, возможно, вы вставили два разрыва подряд. Если это было последним действием, нажмите Ctrl + Z один раз. Включите ¶ и проверьте, что перед «Сборкой» осталась одна пунктирная линия со стрелкой.</p></details>
 <section class="practice-card" id="practice"><span class="eyebrow">Самостоятельная работа</span>
-<h3>Сделайте двухстраничный рецепт. На первом листе продукты, на втором приготовление.</h3><details><summary>Как проверить результат</summary>
-<p>Сохраните файл, закройте и откройте его снова. После изменения введения сборка начинается со второго листа. Если что-то изменилось, сравните копию с исходным текстом.</p></details></section>
+<h3>Составьте рецепт на двух страницах. На первой напишите список продуктов, на второй — порядок приготовления. Добавьте в список ещё один продукт и проверьте, с чего начинается вторая страница.</h3><details><summary>Показать подсказки и образец</summary>
+<p>Сравните свой документ с инструкцией. В образце на первой странице три абзаца с текстом, а вторая начинается с заголовка «Сборка». В рецепте на его месте должен быть заголовок «Приготовление». Между частями нет пустого листа.</p><a href="assets/break/example.docx" download>Скачать образец · DOCX</a></details></section>
 <section class="model-card workshop-question"><h3>Как начать раздел с новой страницы?</h3>
-<div class="workshop-answers"><button type="button" data-correct="false" data-feedback="Попробуйте ещё раз. Обычный Enter создаёт абзац, который сдвинется при правке.">Несколько раз нажать Enter</button><button type="button" data-correct="true" data-feedback="Верно. Обычный Enter создаёт абзац, который сдвинется при правке.">Нажать Ctrl+Enter</button></div><p role="status" hidden></p></section>
+<div class="workshop-answers"><button type="button" data-correct="false" data-feedback="Попробуйте ещё раз. Ctrl + Enter вставляет разрыв страницы. Обычный Enter создаёт новый абзац.">Несколько раз нажать Enter</button><button type="button" data-correct="true" data-feedback="Верно. Ctrl + Enter вставляет разрыв страницы. Обычный Enter создаёт новый абзац.">Нажать Ctrl+Enter</button></div><p role="status" hidden></p></section>
 <section id="review" class="model-card workshop-review" data-message="Проверка завершена. Для зачёта покажите файл преподавателю.">
-<h3>Самопроверка</h3><label><input type="checkbox"><span>После изменения введения сборка начинается со второго листа</span></label>
+<h3>Самопроверка</h3><label><input type="checkbox"><span>После правки «Подготовки» в документе две страницы, вторая начинается со слова «Сборка»</span></label>
 <label><input type="checkbox"><span>Самостоятельное задание выполнено</span></label>
 <label><input type="checkbox"><span>Я могу найти и открыть сохранённую работу</span></label>
 <p role="status">Галочки для самопроверки. За весь раздел после зачёта преподавателем ученик получает 1 токен.</p></section>
