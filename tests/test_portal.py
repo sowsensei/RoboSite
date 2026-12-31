@@ -566,11 +566,13 @@ class PortalTest(unittest.TestCase):
 
     def test_wordcraft_public_course(self):
         subprocess.run([sys.executable, 'scripts/build_wordcraft.py', '--check'], cwd=ROOT, check=True)
-        video_lessons = ('note', 'edit', 'font', 'paragraph', 'lists', 'replace', 'table', 'picture')
+        video_lessons = ('note', 'edit', 'font', 'paragraph', 'lists', 'replace', 'table', 'picture', 'layout')
         path = '/api/courses/wordcraft'
         public = self.get(path)
         self.assertFalse(public['student'])
         self.assertEqual([len(g['items']) for g in public['groups']], [4] * 5)
+        order = [item['id'] for group in public['groups'] for item in group['items']]
+        self.assertEqual(order[:len(video_lessons)], ['wordcraft:' + slug for slug in video_lessons])
         for group in public['groups']:
             for item in group['items']:
                 with self.client.open(self.base + public['path'] + item['page']) as response:

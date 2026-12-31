@@ -485,6 +485,12 @@
               "skill": "Маркеры и нумерация"
             },
             {
+              "id": "wordcraft:replace",
+              "title": "Спасаем памятку",
+              "page": "replace.html",
+              "skill": "Поиск и замена"
+            },
+            {
               "id": "wordcraft:table",
               "title": "Расписание кружка",
               "page": "table.html",
@@ -495,12 +501,6 @@
               "title": "Паспорт робота",
               "page": "picture.html",
               "skill": "Рисунок в тексте"
-            },
-            {
-              "id": "wordcraft:layout",
-              "title": "Программа выставки",
-              "page": "layout.html",
-              "skill": "Поля и ориентация"
             }
           ]
         },
@@ -513,16 +513,16 @@
           },
           "items": [
             {
+              "id": "wordcraft:layout",
+              "title": "Программа выставки",
+              "page": "layout.html",
+              "skill": "Размер страницы, ориентация и поля"
+            },
+            {
               "id": "wordcraft:break",
               "title": "Двухстраничная инструкция",
               "page": "break.html",
               "skill": "Разрыв страницы"
-            },
-            {
-              "id": "wordcraft:replace",
-              "title": "Спасаем памятку",
-              "page": "replace.html",
-              "skill": "Поиск и замена"
             },
             {
               "id": "wordcraft:pdf",
