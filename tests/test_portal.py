@@ -567,7 +567,7 @@ class PortalTest(unittest.TestCase):
 
     def test_wordcraft_public_course(self):
         subprocess.run([sys.executable, 'scripts/build_wordcraft.py', '--check'], cwd=ROOT, check=True)
-        video_lessons = ('note', 'edit', 'font', 'paragraph', 'lists', 'replace', 'table', 'picture', 'layout', 'break', 'pdf', 'event', 'styles', 'toc', 'numbers', 'wrap', 'sources', 'review', 'draft')
+        video_lessons = ('note', 'edit', 'font', 'paragraph', 'lists', 'replace', 'table', 'picture', 'layout', 'break', 'pdf', 'event', 'styles', 'toc', 'numbers', 'wrap', 'sources', 'review', 'draft', 'final')
         path = '/api/courses/wordcraft'
         public = self.get(path)
         self.assertFalse(public['student'])

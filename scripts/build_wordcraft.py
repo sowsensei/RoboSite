@@ -126,7 +126,13 @@ def material(key, draft, refresh):
                     elif index == 1:
                         p.add_run().add_picture(str(ASSETS / "robot.png"), width=Mm(50))
                 p.add_run(line)
-                if key == "sources":
+                if key == "final":
+                    if index == 0:
+                        p.style = "Title"
+                    else:
+                        p.paragraph_format.space_before = Pt(14)
+                        p.runs[0].font.size = Pt(14)
+                elif key == "sources":
                     if index == 0:
                         p.style = "Title"
                     elif line == "Источники":
@@ -302,6 +308,8 @@ def lesson(number, item, key, data):
     files = "" if number == 1 else (
         f'<a class="download-project" href="assets/{key}.docx" {draft_download}>↓ '
         f'{"Лист проверки" if number == 20 else "Черновик"} · DOCX</a>')
+    if key == "final":
+        files = ('<a class="download-project" href="assets/draft/example.docx" download="Маршрут-v1.docx">↓ Маршрут-v1.docx</a>' + files)
     if key == "review":
         marked = ASSETS / "review/marked.docx"
         if not marked.is_file():
@@ -323,6 +331,10 @@ def lesson(number, item, key, data):
         if key == "draft":
             hints = (f'<p>{escape(data["comparison"])}</p>'
                      f'<a href="assets/{example}" download="Маршрут-образец-v1.docx">Скачать образец · DOCX</a>')
+        if key == "final":
+            hints = (f'<p>{escape(data["comparison"])}</p><div class="word-files">'
+                     f'<a href="assets/{example}" download="Маршрут-v2.docx">↓ Маршрут-v2.docx</a>'
+                     '<a href="assets/final-example.pdf" download="Маршрут-v2.pdf">↓ Маршрут-v2.pdf</a></div>')
         if key == "pdf":
             hints = (f'<p>{escape(data["comparison"])}</p><div class="word-files">'
                      f'<a href="assets/{example}" download="Встреча-16.docx">↓ Встреча-16.docx</a>'
