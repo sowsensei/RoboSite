@@ -2,6 +2,7 @@ import http.cookiejar
 import base64
 import io
 import zipfile
+from xml.etree import ElementTree
 from contextlib import closing
 import json
 import os
@@ -566,7 +567,7 @@ class PortalTest(unittest.TestCase):
 
     def test_wordcraft_public_course(self):
         subprocess.run([sys.executable, 'scripts/build_wordcraft.py', '--check'], cwd=ROOT, check=True)
-        video_lessons = ('note', 'edit', 'font', 'paragraph', 'lists', 'replace', 'table', 'picture', 'layout', 'break', 'pdf', 'event', 'styles', 'toc', 'numbers')
+        video_lessons = ('note', 'edit', 'font', 'paragraph', 'lists', 'replace', 'table', 'picture', 'layout', 'break', 'pdf', 'event', 'styles', 'toc', 'numbers', 'wrap', 'sources', 'review', 'draft')
         path = '/api/courses/wordcraft'
         public = self.get(path)
         self.assertFalse(public['student'])
@@ -598,6 +599,24 @@ class PortalTest(unittest.TestCase):
             for asset in ('poster.jpg', slug + '.vtt', 'example.docx'):
                 with self.client.open(base + asset) as response:
                     self.assertEqual(response.read(), (ROOT / 'lessons/wordcraft/assets' / slug / asset).read_bytes())
+        review = self.base + public['path'] + 'assets/review/'
+        for filename in ('marked.docx', 'example.docx'):
+            with self.client.open(review + filename) as response:
+                with zipfile.ZipFile(io.BytesIO(response.read())) as archive:
+                    doc = ElementTree.fromstring(archive.read('word/document.xml'))
+                    if filename == 'marked.docx':
+                        comments = ElementTree.fromstring(archive.read('word/comments.xml'))
+                        self.assertIn('В каком зале?', ''.join(comments.itertext()))
+                        self.assertEqual(len(doc.findall('.//{*}commentReference')), 1)
+                        self.assertEqual([''.join(n.itertext()).strip() for n in doc.findall('.//{*}ins')],
+                                         ['19:00', 'синем'])
+                        self.assertEqual(doc.findtext('.//{*}delText'), '15:00')
+                    else:
+                        for tag in ('ins', 'del', 'commentReference'):
+                            self.assertIsNone(doc.find('.//{*}' + tag))
+                        self.assertNotIn('word/comments.xml', archive.namelist())
+                        self.assertIn('в пятницу в 15:00', ''.join(doc.itertext()))
+                        self.assertIn('в синем зале', ''.join(doc.itertext()))
         with self.client.open(self.base + public['path'] + 'assets/edit.docx') as response:
             self.assertTrue(zipfile.is_zipfile(io.BytesIO(response.read())))
         with self.assertRaises(urllib.error.HTTPError) as error:

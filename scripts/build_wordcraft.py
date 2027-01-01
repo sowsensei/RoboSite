@@ -17,7 +17,8 @@ TABS = {
     "Файл": [1, 11, 12, 20],
     "Главная": [2, 3, 4, 5, 6, 13],
     "Вставка": [7, 8, 10, 15, 17],
-    "Макет": [9, 16],
+    "Макет": [9],
+    "Формат рисунка": [16],
     "Ссылки": [14, 17],
     "Рецензирование": [18, 19, 20],
 }
@@ -69,6 +70,39 @@ def event_starter(doc, draft):
     caption(lines[-1], 14, "19385F", 16)
 
 
+def project_starter(doc, draft):
+    from docx.shared import Mm, Pt, RGBColor
+    from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+
+    doc.styles["Normal"].font.size = Pt(13)
+    for line in draft.splitlines():
+        if line.startswith(("Вправо ", "Влево ", "Вверх ", "Вниз ")):
+            if line.startswith("Вправо "):
+                table = doc.add_table(rows=0, cols=2)
+                table.style = "Light Shading Accent 1"
+                table.columns[0].width, table.columns[1].width = Mm(38), Mm(108)
+            for cell, text in zip(table.add_row().cells, line.split(" ", 1)):
+                cell.text = text
+                fmt = cell.paragraphs[0].paragraph_format
+                fmt.space_before = fmt.space_after = Pt(6)
+            continue
+        if line in ("Подготовка поля", "Проверка маршрута"):
+            doc.paragraphs[-1].add_run().add_break(WD_BREAK.PAGE)
+        p = doc.add_paragraph(line)
+        if line == "Маршрут для робота":
+            p.style = "Title"
+        elif line == "Подготовка поля":
+            p.style = "Heading 1"
+        elif line.startswith("Рис. 1."):
+            picture = doc.paragraphs[-2]
+            picture.add_run().add_picture(str(ASSETS / "robot.png"), width=Mm(65))
+            picture.alignment = p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.runs[0].italic = True
+        elif line in ("Пробный маршрут", "Задание для пары", "Источники"):
+            p.runs[0].bold = True
+            p.runs[0].font.color.rgb = RGBColor.from_string("24528A")
+
+
 def material(key, draft, refresh):
     path = ASSETS / (key + ".docx")
     if refresh:
@@ -81,10 +115,23 @@ def material(key, draft, refresh):
         doc.styles["Normal"].font.size = Pt(12)
         if key == "event":
             event_starter(doc, draft)
+        elif key == "draft":
+            project_starter(doc, draft)
         else:
-            for line in draft.split("\n"):
-                p = doc.add_paragraph(line)
-                if key == "numbers":
+            for index, line in enumerate(draft.split("\n")):
+                p = doc.add_paragraph()
+                if key == "wrap":
+                    if index == 0:
+                        p.style = "Title"
+                    elif index == 1:
+                        p.add_run().add_picture(str(ASSETS / "robot.png"), width=Mm(50))
+                p.add_run(line)
+                if key == "sources":
+                    if index == 0:
+                        p.style = "Title"
+                    elif line == "Источники":
+                        p.style = "Heading 1"
+                elif key == "numbers":
                     if line == "Наблюдения за моделью":
                         p.style = "Title"
                     elif line.startswith("День "):
@@ -172,6 +219,9 @@ def video_steps(data):
         ("Экспорт PDF", "M15 3H5V25H23V15 M12 16L24 4 M16 4H24V12"),
         ("Вложение", "M23 13L13 23A7 7 0 0 1 3 13L13 3A5 5 0 0 1 20 10L10 20A3 3 0 0 1 6 16L16 6"),
         ("Печать", "M7 10V3H21V10 M7 20H3V10H25V20H21 M7 16H21V25H7Z M20 13H21"),
+        ("Квадрат", "M3 4H25M3 9H11M3 14H11M3 19H11M3 24H25M15 9H25V19H15Z"),
+        ("Перемещение", "M14 2V26M2 14H26M10 6L14 2L18 6M10 22L14 26L18 22M6 10L2 14L6 18M22 10L26 14L22 18"),
+        ("Сверху и снизу", "M3 3H25M3 25H25M7 8H21V20H7Z"),
         ("Рисунки", "M3 4H25V24H3Z M3 20L10 13L16 19L20 15L25 20 M20 9A2 2 0 1 1 16 9A2 2 0 1 1 20 9"),
         ("Угловой маркер", "M4 20V4H20 M11 11L21 21 M11 17V11H17 M19 19H25V25H19Z"),
         ("Подпись", "M4 3H24V17H4Z M7 23H21"),
@@ -187,6 +237,14 @@ def video_steps(data):
         ("Номер страницы", "M5 2H18L23 7V26H5ZM18 2V7H23M12 17L15 15V23M12 23H18"),
         ("Верхний колонтитул", "M4 3H24V25H4ZM4 10H24M8 6.5H20M8 15H20M8 19H17"),
         ("Колонтитулы", "M4 3H24V25H4ZM4 10H24M4 18H24M8 6.5H20M12 21.5H16"),
+        ("Гиперссылка", "M11 17L17 11M9 12L5 16A5 5 0 0 0 12 23L16 19M12 9L16 5A5 5 0 0 1 23 12L19 16"),
+        ("Сноска", "M3 16L8 4L13 16M5 12H11M18 6L21 3V11M18 11H24M3 20H15M3 24H24"),
+        ("Источники", "M14 7Q9 3 2 5V22Q9 20 14 24Q19 20 26 22V5Q19 3 14 7V24M6 10H10M18 10H22M6 15H10M18 15H22"),
+        ("Комментарий", "M3 4H25V19H13L7 25V19H3ZM8 9H20M8 14H16"),
+        ("Отслеживание", "M5 25V3H20L24 7V11M9 8H16M9 13H14M11 24L13 19L22 10L26 14L17 23Z"),
+        ("Замена", "M3 8H24L19 3M24 8L19 13M25 20H4L9 15M4 20L9 25"),
+        ("Отклонить", "M4 3H19L23 7V11M4 3V25H11M14 14L25 25M25 14L14 25"),
+        ("Принять", "M4 3H19L23 7V11M4 3V25H11M12 19L17 24L26 13"),
         ("Оглавление", "M3 5H15M8 11H17M8 17H17M3 23H15M19 5H20M19 23H20M24 5H25M24 11H25M24 17H25M24 23H25"),
         ("Обновить таблицу", "M24 11A10 10 0 0 0 5 9M5 3V9H11M4 17A10 10 0 0 0 23 19M23 25V19H17"),
         ("Навигация", "M3 4H25V24H3ZM14 4V24M6 9H11M8 13H11M6 18H11M17 9H22M17 13H22"),
@@ -230,15 +288,25 @@ def video_steps(data):
 def lesson(number, item, key, data):
     title = escape(item["title"])
     level = "Основы" if number <= 12 else "Продвинутый уровень"
-    draft = escape(data["draft"])
+    draft = escape(data.get("outline", data["draft"]))
     start = "В первой строке укажите место, во второй — день и время. В конце урока измените время встречи." if number == 1 else (
         "Откройте свой проект из урока 19. Скачайте лист проверки." if number == 20 else
         "Скачайте черновик. Откройте его в WordCraft и сохраните копию со своим именем.")
     start = data.get("start", start)
+    if data.get("address"):
+        address = escape(data["address"])
+        start += f' <code style="overflow-wrap:anywhere;user-select:all">{address}</code>'
     draft_download = 'download="Черновик.docx"' if key == "pdf" else "download"
+    if key == "draft":
+        draft_download = 'download="Маршрут-v1.docx"'
     files = "" if number == 1 else (
         f'<a class="download-project" href="assets/{key}.docx" {draft_download}>↓ '
         f'{"Лист проверки" if number == 20 else "Черновик"} · DOCX</a>')
+    if key == "review":
+        marked = ASSETS / "review/marked.docx"
+        if not marked.is_file():
+            raise FileNotFoundError(marked)
+        files += '<a class="download-project" href="assets/review/marked.docx" download="Встреча с правками.docx">↓ С правками · DOCX</a>'
     if key in ("picture", "event", "wrap", "draft"):
         files += '<a class="download-project" href="assets/robot.png" download>↓ Робот · PNG</a>'
     steps = video_steps(data) if data.get("video") else "".join(f'<section class="model-card step" id="step-{i}"><span class="step-number">{i}</span>'
@@ -252,6 +320,9 @@ def lesson(number, item, key, data):
             raise FileNotFoundError(example)
         hints = (f'<p>{escape(data["comparison"])}</p>'
                  f'<a href="assets/{example}" download>Скачать образец · DOCX</a>')
+        if key == "draft":
+            hints = (f'<p>{escape(data["comparison"])}</p>'
+                     f'<a href="assets/{example}" download="Маршрут-образец-v1.docx">Скачать образец · DOCX</a>')
         if key == "pdf":
             hints = (f'<p>{escape(data["comparison"])}</p><div class="word-files">'
                      f'<a href="assets/{example}" download="Встреча-16.docx">↓ Встреча-16.docx</a>'
@@ -295,7 +366,7 @@ def lesson(number, item, key, data):
 <section id="start" class="model-card word-start">
 <div><span class="eyebrow">Задача</span><h3>{escape(data["goal"])}</h3>
 <p>{start}</p><div class="word-files">{files}{sample}</div></div>
-<div class="word-paper"><small>{"Образец" if number == 1 else "Лист проверки" if number == 20 else "Исходный текст"}</small>{draft}</div></section>
+<div class="word-paper"><small>{"Образец" if number == 1 else "Лист проверки" if number == 20 else "План проекта" if "outline" in data else "Исходный текст"}</small>{draft}</div></section>
 <div id="steps">{steps}</div>
 <details class="model-card"><summary>Если что-то пошло не так</summary><p>{escape(data["help"])}</p></details>
 <section class="practice-card" id="practice"><span class="eyebrow">Самостоятельная работа</span>
